@@ -617,10 +617,6 @@ export default function Rag() {
               <br />
               <span className="bg-[linear-gradient(100deg,#9BE7B9_0%,#5EDBC4_45%,#2EC4B6_100%)] bg-clip-text text-transparent">사내망 RAG 구축</span>
             </h1>
-            <p className="mt-4 max-w-[34em] text-[13.5px] leading-[1.7] text-[#8FA3B7]">
-              <b className="font-semibold text-[#C9F2E8]">RAG(검색 증강 생성)란?</b> AI가 답하기 전에 우리 회사 문서에서 관련 내용을 먼저
-              찾아보고, 그 내용을 근거로 답하게 하는 방법입니다. 문서에 없는 내용은 지어내지 않습니다.
-            </p>
             <p className="mt-6 inline-block rounded-md border-2 border-[#F2A39C] px-4 py-2 text-[17px] md:text-[19px] font-bold text-[#FFC2BB]">
               4주 뒤, 실무 RAG 포트폴리오 완성
             </p>
@@ -729,6 +725,12 @@ export default function Rag() {
 
       {/* SYSTEM */}
       <Section label="완성하는 시스템" sub="문서를 지식으로, 질문을 답으로, 그리고 사내 서버로">
+        <div className="mb-8 max-w-[44em] rounded-xl border border-[#CDEBE3] bg-[#EEF9F5] px-5 py-4 md:px-6 md:py-5">
+          <p className="text-[15px] leading-[1.75] text-[#2B3646]">
+            <b className="font-bold text-[#0F7A6F]">RAG(검색 증강 생성)란?</b> AI가 답하기 전에 우리 회사 문서에서 관련 내용을 먼저 찾아보고, 그
+            내용을 근거로 답하게 하는 방법입니다. 문서에 없는 내용은 지어내지 않습니다.
+          </p>
+        </div>
         <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-12">
           4주 동안 아래 두 흐름을 차례로 만들고, 마지막 회차에 사내 서버로 옮깁니다. 칸마다 적힌 회차에서 직접 실습합니다.
         </p>

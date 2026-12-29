@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/rag", "destination": "/rag.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }

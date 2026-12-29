@@ -550,8 +550,11 @@ export default function Rag() {
               <br />
               사내망 RAG 구축
             </h1>
-            <p className="mt-7 text-[17px] md:text-[19px] leading-[1.75] text-[#3B4656] max-w-[28em]">
-              외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 세웁니다. 4주 뒤에는 이 채팅 화면이 여러분 PC에서 돌아갑니다.
+            <p className="mt-6 inline-block rounded-md border-2 border-[#C8372D] px-4 py-2 text-[17px] md:text-[19px] font-bold text-[#C8372D]">
+              4주 뒤, 실무 RAG 포트폴리오 완성
+            </p>
+            <p className="mt-6 text-[17px] md:text-[19px] leading-[1.75] text-[#3B4656] max-w-[28em]">
+              외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 세웁니다. 4주 뒤에는 이 채팅 화면이 여러분 PC에서 돌아가고, 그 결과물이 그대로 포트폴리오가 됩니다.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-6">
               <a href="#apply-form" onClick={openForm} className={`${primaryBtn} px-7 py-4 text-[16px]`}>

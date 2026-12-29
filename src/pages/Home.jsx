@@ -37,6 +37,23 @@ const PAST = [
   },
 ];
 
+const VALUES = [
+  ["<", "본질 (O)", "OPENING"],
+  ["/", "지능 (I)", "INTELLIGENCE"],
+  [">", "성장 (G)", "GROWTH"],
+];
+
+const CAREERS = [
+  "패스트캠퍼스 백엔드 부트캠프 강의",
+  "광주인공지능사관학교 강의",
+  "한국전력공사 In-House 코딩교육",
+  "소프트웨어마이스터고 산학협력교사",
+  "스마트인재개발원 교육부장",
+  "한양대학교 ERICA 온라인 강의",
+  "대학 및 기업체 다수 강의",
+  "인공지능·정보기술개발 직업능력개발훈련교사",
+];
+
 const WHAT = [
   ["라이브 과정", "실시간으로 함께 만들고, 회차마다 결과물이 남는 소수 정원 과정"],
   ["온라인 강의", "인프런과 패스트캠퍼스에서 Java, Spring, Spring AI 강의 운영"],
@@ -63,6 +80,9 @@ export default function Home() {
             </a>
             <a href="#past" className="hidden sm:inline text-[#5B6676] hover:text-[#0E1A2B]">
               지난 과정
+            </a>
+            <a href="#b2b" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">
+              위탁교육 문의
             </a>
             <a
               href={KAKAO_CHANNEL_URL}
@@ -208,9 +228,37 @@ export default function Home() {
       </section>
 
       {/* ABOUT */}
-      <section className="max-w-[1120px] mx-auto px-5 md:px-8 py-16 md:py-24">
+      <section id="about" className="scroll-mt-20 max-w-[1120px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <SectionHead title="이츠코딩을 소개합니다" sub="가르치는 사람이 직접 만들어 보고 가르칩니다" />
-        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-12">
+
+        {/* 브랜드 */}
+        <div className="rounded-lg bg-[#0E1A2B] text-white px-6 py-10 md:px-12 md:py-14">
+          <h3 className="text-[30px] md:text-[44px] font-black leading-[1.2] tracking-[-0.025em]">
+            영향력 있는 개발자가
+            <br />
+            <span className="text-[#5EDBC4]">세상을 바꾼다</span>
+          </h3>
+          <p className="mt-5 max-w-[36em] text-[16px] md:text-[17px] leading-[1.8] text-[#C9D3DE]">
+            코딩은 단순한 기술이 아니라 세상을 바꾸는 가장 강력한 언어입니다. IT'S CODING은 그 언어에 AI라는 지능을 더해 당신의
+            영향력을 완성합니다.
+          </p>
+          <ul className="mt-9 grid sm:grid-cols-3 gap-3">
+            {VALUES.map(([mark, ko, en]) => (
+              <li key={en} className="flex items-center gap-4 rounded-md border border-white/15 px-5 py-4">
+                <span className="text-[30px] font-black leading-none text-[#5EDBC4] w-5 text-center" aria-hidden="true">
+                  {mark}
+                </span>
+                <span>
+                  <span className="block text-[17px] font-bold">{ko}</span>
+                  <span className="block text-[12px] tracking-[0.08em] text-[#8FA0B5]">{en}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* 강사 */}
+        <div className="mt-14 grid lg:grid-cols-[1fr_1.15fr] gap-12">
           <div className="flex gap-6 items-start">
             <img src="/park.jpg" alt="박매일 강사" className="w-32 h-[154px] md:w-40 md:h-48 object-cover rounded-md shrink-0" />
             <div>
@@ -236,32 +284,75 @@ export default function Home() {
                   </a>
                 ))}
               </div>
-            </div>
-          </div>
-          <div>
-            <ul className="border-t-2 border-[#0E1A2B]">
-              {WHAT.map(([t, d]) => (
-                <li key={t} className="border-b border-[#D5DAE1] py-5 grid sm:grid-cols-[140px_1fr] gap-x-6 gap-y-1">
-                  <p className="text-[16px] font-bold">{t}</p>
-                  <p className="text-[15px] leading-[1.7] text-[#3B4656]">{d}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 flex items-center gap-5 rounded-md bg-[#F4F6F9] p-5">
-              <img
-                src="/rag/book-springai.png"
-                width="496"
-                height="637"
-                alt="Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문 표지"
-                className="w-[72px] h-auto rounded-[2px] border border-[#E3E7EC]"
-                loading="lazy"
-              />
-              <div>
-                <p className="text-[13px] text-[#5B6676]">강사 저서, 이지스퍼블리싱</p>
-                <p className="mt-1 text-[16px] font-bold leading-snug">Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문</p>
+              <div className="mt-6 flex items-center gap-4 rounded-md bg-[#F4F6F9] p-4">
+                <img
+                  src="/rag/book-springai.png"
+                  width="496"
+                  height="637"
+                  alt="Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문 표지"
+                  className="w-[60px] h-auto rounded-[2px] border border-[#E3E7EC]"
+                />
+                <div>
+                  <p className="text-[12.5px] text-[#5B6676]">강사 저서, 이지스퍼블리싱</p>
+                  <p className="mt-0.5 text-[15px] font-bold leading-snug">Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문</p>
+                </div>
               </div>
             </div>
           </div>
+          <div>
+            <h3 className="text-[20px] font-bold">
+              강사 경력 <span className="text-[#138A7E]">20년</span>
+            </h3>
+            <ul className="mt-4 grid sm:grid-cols-2 gap-2.5">
+              {CAREERS.map((c) => (
+                <li key={c} className="flex items-start gap-3 rounded-md border border-[#E3E7EC] bg-white px-4 py-3.5 text-[15px] leading-[1.5] text-[#2B3646]">
+                  <svg viewBox="0 0 20 20" className="mt-[2px] h-[18px] w-[18px] shrink-0 text-[#2EC4B6]" aria-hidden="true">
+                    <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M6.3 10.2l2.5 2.4 4.9-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* 하는 일 */}
+        <ul className="mt-14 grid md:grid-cols-3 border-t-2 border-[#0E1A2B]">
+          {WHAT.map(([t, d]) => (
+            <li key={t} className="border-b md:border-b-0 border-[#D5DAE1] py-6 md:pr-8">
+              <p className="text-[17px] font-bold">{t}</p>
+              <p className="mt-2 text-[15px] leading-[1.7] text-[#3B4656]">{d}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* B2B */}
+      <section id="b2b" className="scroll-mt-20 bg-[#E9F7F3] border-y border-[#CDEBE3]">
+        <div className="max-w-[1120px] mx-auto px-5 md:px-8 py-14 md:py-16 grid md:grid-cols-[1fr_auto] gap-8 items-center">
+          <div>
+            <h2 className="text-[26px] md:text-[32px] font-black tracking-[-0.02em]">위탁교육 문의</h2>
+            <p className="mt-3 max-w-[38em] text-[16px] leading-[1.75] text-[#2B3646]">
+              학교, 공공기관, 기업에 맞춘 AI·백엔드 교육을 기획하고 직접 진행합니다. Spring AI 에이전트, 사내망 RAG, Java·Spring
+              백엔드 과정을 대상과 기간에 맞게 구성해 드립니다.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {["학교·직업계고 출강", "공공기관 사내 교육", "기업 In-House 교육", "부트캠프 위탁 운영"].map((t) => (
+                <li key={t} className="rounded-md bg-white px-3 py-1.5 text-[13.5px] text-[#2B3646] border border-[#CDEBE3]">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a
+            href={KAKAO_CHANNEL_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="justify-self-start md:justify-self-end inline-flex items-center rounded-md bg-[#FEE500] px-7 py-4 text-[16px] font-bold text-[#191919] hover:bg-[#F5DC00]"
+          >
+            카카오톡으로 위탁교육 문의
+          </a>
         </div>
       </section>
 
@@ -277,6 +368,9 @@ export default function Home() {
           <div className="flex md:flex-col gap-4 md:gap-2 md:text-right">
             <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[#0E1A2B] hover:underline">
               카카오톡 상담
+            </a>
+            <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[#0E1A2B] hover:underline">
+              위탁교육 문의
             </a>
             <a href="mailto:bitcocom@empas.com" className="text-[#0E1A2B] hover:underline">
               이메일 문의

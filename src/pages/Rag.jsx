@@ -4,9 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
  * 이 부분만 바꾸면 페이지 전체에 반영됩니다.
  * ------------------------------------------------------------------ */
 const KAKAO_CHANNEL_URL = "https://pf.kakao.com/_xccHmG";
-// 새 강의용 구글 폼 주소를 넣으세요. 비워 두면 신청 버튼이 카카오톡 상담으로 연결됩니다.
-const FORM_URL = "";
-const APPLY_URL = FORM_URL || KAKAO_CHANNEL_URL;
+// 신청서는 이 페이지 안에서 받고, 제출하면 api/apply.js가 강사 메일로 보냅니다.
 
 const COURSE = {
   cohort: "1기",
@@ -300,8 +298,153 @@ function LiveChat() {
   );
 }
 
+
+/* 수강 신청서: 제출하면 /api/apply 가 강사 메일로 보냅니다 */
+function ApplyForm({ onClose }) {
+  const [f, setF] = useState({ name: "", phone: "", email: "", company: "", receipt: "현금영수증", bizNo: "", message: "", agree: false, website: "" });
+  const [status, setStatus] = useState("idle"); // idle | sending | done | error
+  const [error, setError] = useState("");
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setStatus("sending");
+    setError("");
+    try {
+      const r = await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...f, course: `${COURSE.cohort} 비용 없는 사내망 RAG 구축 라이브` }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || "신청을 보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+      setStatus("done");
+    } catch (err) {
+      setError(err.message);
+      setStatus("error");
+    }
+  };
+
+  const field = "mt-2 w-full rounded-md border border-[#C9D0DA] bg-white px-4 py-3 text-[16px] text-[#0E1A2B] placeholder:text-[#8A94A3] focus:outline-none focus:border-[#0E1A2B] focus:ring-2 focus:ring-[#C8372D]/30";
+  const label = "block text-[14px] font-semibold text-[#0E1A2B]";
+
+  if (status === "done") {
+    return (
+      <div className="rounded-md border-2 border-[#0E1A2B] bg-white px-8 py-10" role="status">
+        <p className="text-[24px] font-black text-[#0E1A2B]">신청이 접수됐습니다</p>
+        <p className="mt-3 text-[16px] leading-[1.75] text-[#3B4656]">
+          {f.name}님, 신청해 주셔서 감사합니다. 24시간 안에 {f.email}로 입금 계좌와 설치 점검표를 보내 드립니다. 메일이 오지 않으면
+          카카오톡으로 알려 주세요.
+        </p>
+        <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="mt-6 inline-block text-[15px] font-semibold text-[#0E1A2B] underline underline-offset-4">
+          카카오톡 상담 열기
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="rounded-md border-2 border-[#0E1A2B] bg-white px-6 py-8 md:px-10 md:py-10" noValidate={false}>
+      <div className="flex items-start justify-between gap-6">
+        <div>
+          <p className="text-[24px] font-black text-[#0E1A2B]">수강 신청서</p>
+          <p className="mt-2 text-[15px] text-[#5B6676]">{COURSE.cohort}, {COURSE.period}. 별표(*)는 꼭 적어 주세요.</p>
+        </div>
+        <button type="button" onClick={onClose} className="shrink-0 text-[15px] text-[#5B6676] underline underline-offset-4 hover:text-[#0E1A2B]">
+          닫기
+        </button>
+      </div>
+
+      <div className="mt-8 grid md:grid-cols-2 gap-x-6 gap-y-5">
+        <label className={label}>
+          이름 *
+          <input className={field} value={f.name} onChange={set("name")} required maxLength={40} autoComplete="name" placeholder="홍길동" />
+        </label>
+        <label className={label}>
+          연락처 *
+          <input className={field} value={f.phone} onChange={set("phone")} required inputMode="tel" maxLength={30} autoComplete="tel" placeholder="010-1234-5678" />
+        </label>
+        <label className={label}>
+          이메일 *
+          <input className={field} type="email" value={f.email} onChange={set("email")} required maxLength={120} autoComplete="email" placeholder="hong@example.com" />
+        </label>
+        <label className={label}>
+          회사명 (선택)
+          <input className={field} value={f.company} onChange={set("company")} maxLength={80} autoComplete="organization" placeholder="회사 교육비로 결제하실 때" />
+        </label>
+      </div>
+
+      <fieldset className="mt-6">
+        <legend className={label}>증빙 *</legend>
+        <div className="mt-3 flex flex-wrap gap-3">
+          {["현금영수증", "세금계산서", "필요 없음"].map((r) => (
+            <label key={r} className={`cursor-pointer rounded-md border px-4 py-2.5 text-[15px] ${f.receipt === r ? "border-[#0E1A2B] bg-[#0E1A2B] text-white" : "border-[#C9D0DA] text-[#2A3545]"}`}>
+              <input type="radio" name="receipt" value={r} checked={f.receipt === r} onChange={set("receipt")} className="sr-only" />
+              {r}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {f.receipt === "세금계산서" && (
+        <label className={`${label} mt-5`}>
+          사업자등록번호 *
+          <input className={field} value={f.bizNo} onChange={set("bizNo")} required maxLength={20} placeholder="000-00-00000" />
+        </label>
+      )}
+
+      <label className={`${label} mt-6`}>
+        궁금한 점 (선택)
+        <textarea className={`${field} min-h-[96px]`} value={f.message} onChange={set("message")} maxLength={1000} placeholder="PC 사양, 일정 등 미리 묻고 싶은 내용" />
+      </label>
+
+      {/* 사람에게는 보이지 않는 칸 (자동 등록 방지) */}
+      <div className="hidden" aria-hidden="true">
+        <label>
+          웹사이트
+          <input tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} />
+        </label>
+      </div>
+
+      <div className="mt-7 rounded-md bg-[#F4F6F9] px-5 py-4 text-[13px] leading-[1.7] text-[#4A5566]">
+        <p className="font-semibold text-[#0E1A2B]">개인정보 수집·이용 안내</p>
+        <p className="mt-1">
+          수집 항목: 이름, 연락처, 이메일, 회사명, 사업자등록번호. 이용 목적: 수강 신청 접수, 입금과 증빙 안내, 강의 운영 연락. 보유 기간:
+          과정 종료 후 1년 (세금 증빙 기록은 관련 법령이 정한 기간). 동의하지 않으실 수 있으며, 이 경우 신청이 접수되지 않습니다.
+        </p>
+      </div>
+      <label className="mt-4 flex items-start gap-3 text-[15px] text-[#0E1A2B] cursor-pointer">
+        <input type="checkbox" checked={f.agree} onChange={set("agree")} required className="mt-1 w-5 h-5 accent-[#C8372D]" />
+        개인정보 수집·이용에 동의합니다. *
+      </label>
+
+      {status === "error" && (
+        <p className="mt-5 text-[15px] font-semibold text-[#C8372D]" role="alert">
+          {error}
+        </p>
+      )}
+
+      <div className="mt-8 flex flex-wrap items-center gap-5">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="inline-flex items-center justify-center rounded-md bg-[#C8372D] text-white font-semibold px-8 py-4 text-[16px] hover:bg-[#A82C23] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E1A2B]"
+        >
+          {status === "sending" ? "보내는 중…" : "신청서 보내기"}
+        </button>
+        <p className="text-[14px] text-[#5B6676]">보내시면 24시간 안에 입금 안내 메일을 드립니다.</p>
+      </div>
+    </form>
+  );
+}
+
 export default function Rag() {
   const [zoom, setZoom] = useState(null);
+  const [formOpen, setFormOpen] = useState(false);
+  const openForm = (e) => {
+    if (e) e.preventDefault();
+    setFormOpen(true);
+    setTimeout(() => document.getElementById("apply-form")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
+  };
 
   useEffect(() => {
     const prevTitle = document.title;
@@ -342,7 +485,7 @@ export default function Rag() {
             <a href="#screens" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">실습 화면</a>
             <a href="#schedule" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">커리큘럼</a>
             <a href="#apply" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">수강 안내</a>
-            <a href={APPLY_URL} target="_blank" rel="noreferrer" className={`${primaryBtn} px-4 py-2`}>
+            <a href="#apply-form" onClick={openForm} className={`${primaryBtn} px-4 py-2`}>
               수강 신청
             </a>
           </div>
@@ -376,7 +519,7 @@ export default function Rag() {
               외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 세웁니다. 4주 뒤에는 이 채팅 화면이 여러분 PC에서 돌아갑니다.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-6">
-              <a href={APPLY_URL} target="_blank" rel="noreferrer" className={`${primaryBtn} px-7 py-4 text-[16px]`}>
+              <a href="#apply-form" onClick={openForm} className={`${primaryBtn} px-7 py-4 text-[16px]`}>
                 수강 신청하기
               </a>
               <a
@@ -652,9 +795,8 @@ export default function Rag() {
             <p className="mt-1 text-[13px] text-[#8A94A3]">1기만 런칭가로 받고, 2기부터는 정가로 운영합니다.</p>
           </div>
           <a
-            href={APPLY_URL}
-            target="_blank"
-            rel="noreferrer"
+            href="#apply-form"
+            onClick={openForm}
             className="justify-self-start md:justify-self-end px-8 py-4 rounded-md bg-[#C8372D] text-white text-[16px] font-semibold hover:bg-[#A82C23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             수강 신청하기
@@ -664,6 +806,19 @@ export default function Rag() {
           {COURSE.periodNote} 개강 전에 취소하면 전액 환불합니다. 강의가 시작된 뒤에는 환불되지 않습니다. 최소 인원이 모이지
           않아 폐강하면 전액 환불합니다.
         </p>
+        <div id="apply-form" className="scroll-mt-24 mt-10">
+          {formOpen ? (
+            <ApplyForm onClose={() => setFormOpen(false)} />
+          ) : (
+            <button
+              type="button"
+              onClick={openForm}
+              className="w-full rounded-md border-2 border-dashed border-[#C9D0DA] bg-white px-6 py-6 text-[16px] font-semibold text-[#0E1A2B] hover:border-[#0E1A2B]"
+            >
+              신청서 열기
+            </button>
+          )}
+        </div>
       </Section>
 
       {/* FAQ */}
@@ -709,7 +864,7 @@ export default function Rag() {
           <p className="text-[12px] text-[#8A94A3] line-through">정가 {won(COURSE.listPrice)}</p>
           <p className="text-[17px] font-bold text-[#C8372D]">1기 {won(COURSE.price)}</p>
         </div>
-        <a href={APPLY_URL} target="_blank" rel="noreferrer" className={`${primaryBtn} px-6 py-3 text-[15px]`}>
+        <a href="#apply-form" onClick={openForm} className={`${primaryBtn} px-6 py-3 text-[15px]`}>
           수강 신청하기
         </a>
       </div>

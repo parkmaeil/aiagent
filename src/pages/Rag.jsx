@@ -603,7 +603,7 @@ export default function Rag() {
               외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 세웁니다. 4주 뒤에는 이 채팅 화면이 여러분 PC에서 돌아가고, 그 결과물이 그대로 포트폴리오가 됩니다.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-6">
-              <a href="#apply-form" onClick={openForm} className={`${primaryBtn} px-7 py-4 text-[16px]`}>
+              <a href="#apply-form" onClick={openForm} className={`${primaryBtn} !bg-[#C8372D] hover:!bg-[#A82C23] focus-visible:!outline-[#C8372D] px-7 py-4 text-[16px]`}>
                 수강 신청하기
               </a>
               <a

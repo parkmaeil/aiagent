@@ -16,7 +16,8 @@ const COURSE = {
   time: "저녁 8시 – 10시",
   sessions: "4주 8회, 총 16시간",
   seats: "20명 (최소 8명 개강)",
-  price: 200000,
+  price: 200000, // 1기 런칭가
+  listPrice: 400000, // 정가 (2기부터 적용)
 };
 
 const won = (n) => n.toLocaleString("ko-KR") + "원";
@@ -249,7 +250,7 @@ function LiveChat() {
             <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
           </div>
           <span className="text-[12px] text-[#5B6676]">localhost:8080 RAG 채팅</span>
-          <span className="text-[12px] text-[#0A8F6A] font-semibold">qwen3-4b</span>
+          <span className="text-[12px] text-[#C8372D] font-semibold">qwen3-4b</span>
         </div>
         <div ref={boxRef} className="h-[360px] md:h-[400px] overflow-y-auto px-5 py-5 space-y-3 bg-white" aria-live="polite">
           {shown.map((m, i) =>
@@ -312,7 +313,7 @@ export default function Rag() {
   }, []);
 
   const primaryBtn =
-    "inline-flex items-center justify-center rounded-md bg-[#0E1A2B] text-white font-semibold hover:bg-[#1B2C44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8F6A]";
+    "inline-flex items-center justify-center rounded-md bg-[#C8372D] text-white font-semibold hover:bg-[#A82C23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8372D]";
 
   return (
     <div
@@ -352,7 +353,7 @@ export default function Rag() {
         <div className="relative max-w-6xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-14 md:pb-20 grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-16 items-center">
           <div>
             <p className="text-[14px] text-[#5B6676] mb-6">
-              이츠코딩 라이브 {COURSE.cohort} 모집 중 <span className="text-[#0A8F6A]">●</span> 선착순 20명
+              이츠코딩 라이브 {COURSE.cohort} 모집 중 <span className="text-[#C8372D]">●</span> 선착순 20명
             </p>
             <h1 className="text-[42px] leading-[1.2] md:text-[64px] md:leading-[1.14] font-black text-[#0E1A2B] tracking-[-0.025em]" style={SERIF}>
               비용 없는
@@ -374,7 +375,9 @@ export default function Rag() {
               </a>
             </div>
             <p className="mt-8 text-[14px] text-[#5B6676]">
-              {won(COURSE.price)}, {COURSE.sessions}, {COURSE.days} 저녁
+              <span className="line-through text-[#8A94A3]">정가 {won(COURSE.listPrice)}</span>
+              <span className="ml-3 font-semibold text-[#C8372D]">1기 런칭가 {won(COURSE.price)}</span>
+              <span className="block mt-1">{COURSE.sessions}, {COURSE.days} 저녁</span>
             </p>
           </div>
           <LiveChat />
@@ -415,7 +418,7 @@ export default function Rag() {
               <tr className="border-b border-[#D5DAE1]">
                 <th className="py-3 pr-4 font-normal text-[13px] text-[#5B6676] w-[22%]">구분</th>
                 <th className="py-3 pr-4 font-normal text-[13px] text-[#5B6676] w-[33%]">흔한 RAG 강의</th>
-                <th className="py-3 font-semibold text-[13px] text-[#0A8F6A]">이 과정</th>
+                <th className="py-3 font-semibold text-[13px] text-[#C8372D]">이 과정</th>
               </tr>
             </thead>
             <tbody>
@@ -442,7 +445,7 @@ export default function Rag() {
               <button
                 type="button"
                 onClick={() => setZoom(s)}
-                className="block w-full rounded-lg border border-[#C9D0DA] bg-white overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8F6A]"
+                className="block w-full rounded-lg border border-[#C9D0DA] bg-white overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8372D]"
                 aria-label={`${s.title} 크게 보기`}
               >
                 <img src={s.src} alt={s.caption} width={s.w} height={s.h} loading="lazy" className="w-full h-56 object-cover object-top" />
@@ -499,7 +502,7 @@ export default function Rag() {
           {SESSIONS.map((s, i) => (
             <li key={s.date} className="grid md:grid-cols-[72px_1fr_220px] gap-x-6 gap-y-3 px-5 md:px-6 py-7 border-b border-[#D5DAE1]">
               <div className="flex md:block items-baseline gap-3">
-                <span className="text-[30px] font-black text-[#0A8F6A] leading-none" style={SERIF}>
+                <span className="text-[30px] font-black text-[#C8372D] leading-none" style={SERIF}>
                   {i + 1}
                 </span>
                 <span className="md:block md:mt-2 text-[13px] text-[#5B6676]">{s.date}</span>
@@ -537,7 +540,7 @@ export default function Rag() {
             <ul className="space-y-3">
               {FOR_WHOM.map((t) => (
                 <li key={t} className="text-[15px] leading-[1.7] text-[#3B4656] pl-5 relative">
-                  <span className="absolute left-0 top-[0.75em] w-2 h-px bg-[#0A8F6A]" />
+                  <span className="absolute left-0 top-[0.75em] w-2 h-px bg-[#C8372D]" />
                   {t}
                 </li>
               ))}
@@ -610,18 +613,23 @@ export default function Rag() {
             <p className="text-[15px] text-[#AEB8C6]">
               {COURSE.cohort}, {COURSE.period}
             </p>
+            <p className="mt-3 text-[15px] text-[#AEB8C6]">
+              <span className="line-through">정가 {won(COURSE.listPrice)}</span>
+              <span className="ml-3 inline-block rounded-sm bg-[#C8372D] text-white text-[13px] font-semibold px-2 py-0.5">50% 런칭 할인</span>
+            </p>
             <p className="mt-2 text-[38px] md:text-[46px] font-black tracking-[-0.01em]" style={SERIF}>
               {won(COURSE.price)}
             </p>
             <p className="mt-2 text-[15px] text-[#AEB8C6]">
               {COURSE.sessions}, 정원 20명, 녹화본과 실습 자료 제공
             </p>
+            <p className="mt-1 text-[13px] text-[#8A94A3]">1기만 런칭가로 받고, 2기부터는 정가로 운영합니다.</p>
           </div>
           <a
             href={APPLY_URL}
             target="_blank"
             rel="noreferrer"
-            className="justify-self-start md:justify-self-end px-8 py-4 rounded-md bg-white text-[#0E1A2B] text-[16px] font-semibold hover:bg-[#E9EEF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00C897]"
+            className="justify-self-start md:justify-self-end px-8 py-4 rounded-md bg-[#C8372D] text-white text-[16px] font-semibold hover:bg-[#A82C23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             수강 신청하기
           </a>
@@ -637,7 +645,7 @@ export default function Rag() {
         <div className="border-t border-[#D5DAE1]">
           {FAQ.map(([q, a]) => (
             <details key={q} className="group border-b border-[#D5DAE1]">
-              <summary className="list-none cursor-pointer py-5 flex items-center justify-between gap-6 text-[16px] font-semibold text-[#0E1A2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A8F6A]">
+              <summary className="list-none cursor-pointer py-5 flex items-center justify-between gap-6 text-[16px] font-semibold text-[#0E1A2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C8372D]">
                 {q}
                 <span className="text-[#8A94A3] text-[20px] font-light transition-transform group-open:rotate-45" aria-hidden="true">
                   +
@@ -672,8 +680,8 @@ export default function Rag() {
       {/* 모바일 하단 신청 바 */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#D5DAE1] px-5 py-3 flex items-center justify-between gap-4">
         <div className="leading-tight">
-          <p className="text-[12px] text-[#5B6676]">{COURSE.cohort}, 선착순 20명</p>
-          <p className="text-[17px] font-bold text-[#0E1A2B]">{won(COURSE.price)}</p>
+          <p className="text-[12px] text-[#8A94A3] line-through">정가 {won(COURSE.listPrice)}</p>
+          <p className="text-[17px] font-bold text-[#C8372D]">1기 {won(COURSE.price)}</p>
         </div>
         <a href={APPLY_URL} target="_blank" rel="noreferrer" className={`${primaryBtn} px-6 py-3 text-[15px]`}>
           수강 신청하기

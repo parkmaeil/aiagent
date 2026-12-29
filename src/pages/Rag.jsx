@@ -161,6 +161,12 @@ const PREP = [
   ["선수 지식", "Java와 Spring 기초. Python은 몰라도 됩니다."],
 ];
 
+const BENEFITS = [
+  ["강의 교안 PDF", "8회 동안 쓰는 슬라이드와 실습 자료를 PDF로 드립니다. 강의가 끝난 뒤에도 실무에서 다시 펴 볼 수 있습니다."],
+  ["Spring AI 교재 50% 할인", "박매일 강사가 쓴 이지스퍼블리싱 Spring AI 교재를 절반 가격에 구입하실 수 있습니다."],
+  ["인프런 강의 50% 쿠폰 3장", "박매일 강사의 인프런 강의 가운데 듣고 싶은 강의 3개를 골라 주시면 50% 할인 쿠폰을 드립니다."],
+];
+
 const STEPS = [
   ["신청서를 씁니다", "이름, 연락처, 이메일, 필요한 증빙(현금영수증 또는 세금계산서)을 적습니다."],
   ["안내 메일을 받습니다", "24시간 안에 입금 계좌와 설치 점검표를 보내 드립니다."],
@@ -603,6 +609,20 @@ export default function Rag() {
         </div>
       </Section>
 
+      {/* BENEFITS */}
+      <Section label="수강생 혜택" sub="신청하신 분께 세 가지를 더 드립니다">
+        <ul className="grid md:grid-cols-3 gap-8 md:gap-10">
+          {BENEFITS.map(([t, d]) => (
+            <li key={t} className="border-t-2 border-[#C8372D] pt-5">
+              <p className="text-[19px] font-bold text-[#0E1A2B] leading-snug" style={SERIF}>
+                {t}
+              </p>
+              <p className="mt-3 text-[15px] leading-[1.75] text-[#4A5566]">{d}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       {/* APPLY */}
       <Section id="apply" label="수강 안내" sub="신청부터 확정까지 세 단계입니다">
         <ol className="grid md:grid-cols-3 gap-8 md:gap-10 mb-14">
@@ -627,7 +647,7 @@ export default function Rag() {
               {won(COURSE.price)}
             </p>
             <p className="mt-2 text-[15px] text-[#AEB8C6]">
-              {COURSE.sessions}, 정원 20명, 녹화본과 실습 자료 제공
+              {COURSE.sessions}, 정원 20명, 녹화본과 교안 PDF 제공
             </p>
             <p className="mt-1 text-[13px] text-[#8A94A3]">1기만 런칭가로 받고, 2기부터는 정가로 운영합니다.</p>
           </div>
@@ -641,7 +661,7 @@ export default function Rag() {
           </a>
         </div>
         <p className="mt-5 text-[13px] leading-[1.7] text-[#5B6676] max-w-[44em]">
-          {COURSE.periodNote} 개강 전에 취소하면 전액 환불합니다. 개강 후에는 남은 회차 비율만큼 환불합니다. 최소 인원이 모이지
+          {COURSE.periodNote} 개강 전에 취소하면 전액 환불합니다. 강의가 시작된 뒤에는 환불되지 않습니다. 최소 인원이 모이지
           않아 폐강하면 전액 환불합니다.
         </p>
       </Section>

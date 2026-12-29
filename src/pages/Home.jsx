@@ -79,7 +79,7 @@ const CAREERS = [
 const HISTORY_STATS = [
   ["2004년", "첫 대학 강의"],
   ["12년", "IT교육센터 운영 및 컨설팅"],
-  ["14개", "인프런 온라인 강의"],
+  ["9,231명", "인프런 수강생 (2026년 12월)"],
   ["5개", "국가 자격 (기사, 교원, 훈련교사)"],
 ];
 
@@ -596,6 +596,27 @@ export default function Home() {
       {/* REVIEWS */}
       <section id="reviews" className="scroll-mt-20 max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <SectionHead title="수강생 후기" sub="박매일 강사의 인프런 강의 수강평을 그대로 옮겼습니다" />
+        <div className="-mt-4 mb-10 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-xl border border-[#E2E8EC] bg-[#F4F7F6] px-6 py-5">
+          {[
+            ["9,231명", "인프런 수강생"],
+            ["705개", "수강평"],
+            ["98%", "만족도"],
+          ].map(([n, l]) => (
+            <p key={l} className="flex items-baseline gap-2">
+              <span className="text-[26px] md:text-[30px] font-black tracking-[-0.02em] text-[#0B1A2A]">{n}</span>
+              <span className="text-[14px] text-[#5B6676]">{l}</span>
+            </p>
+          ))}
+          <span className="text-[12.5px] text-[#8A94A3]">2026년 12월 기준</span>
+          <a
+            href="https://www.inflearn.com/users/75499/@bitcocom"
+            target="_blank"
+            rel="noreferrer"
+            className="sm:ml-auto text-[14.5px] font-semibold text-[#0B1A2A] underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0B1A2A]"
+          >
+            인프런에서 전체 수강평 보기
+          </a>
+        </div>
         <div className="grid md:grid-cols-3 gap-4">
           {REVIEWS.map((r, i) => (
             <figure
@@ -640,7 +661,7 @@ export default function Home() {
                   </p>
                   <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
                     {[
-                      ["인프런 강의", "https://www.inflearn.com/search?s=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
+                      ["인프런 강의", "https://www.inflearn.com/users/75499/@bitcocom"],
                       ["패스트캠퍼스 강의", "https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
                     ].map(([t, h]) => (
                       <a

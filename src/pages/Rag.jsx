@@ -899,7 +899,7 @@ export default function Rag() {
             </p>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
               {[
-                ["인프런 강의", "https://www.inflearn.com/search?s=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
+                ["인프런 강의", "https://www.inflearn.com/users/75499/@bitcocom"],
                 ["패스트캠퍼스 강의", "https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
               ].map(([t, h]) => (
                 <a

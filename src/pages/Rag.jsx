@@ -1102,7 +1102,8 @@ export default function Rag() {
             <img src="/itscoding-logo-white.svg" alt="이츠코딩" className="h-7 w-auto mb-4" />
             <p>상호명 이츠코딩, 대표 박매일, 사업자등록번호 485-42-01156</p>
             <p>광주 서구 금호동 1110, 010-7504-1975, bitcocom@empas.com</p>
-            <p className="mt-3 text-[12px] text-[#5F7286]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
+            <p className="mt-3 text-[13px] font-semibold text-[#C9F2E8]">영향력 있는 개발자, AI로 일하는 기업</p>
+            <p className="mt-1 text-[12px] text-[#5F7286]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
           </div>
           <div className="flex md:flex-col gap-4 md:gap-2 md:text-right">
             <a href="/" className="text-white hover:underline">

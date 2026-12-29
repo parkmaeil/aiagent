@@ -275,14 +275,14 @@ export default function Home() {
                 온라인 콘텐츠 개발·공급, 기업 컨설팅
               </p>
               <h1 className="mt-6 text-[42px] leading-[1.16] md:text-[72px] md:leading-[1.08] font-black tracking-[-0.035em]">
-                영향력 있는
+                영향력 있는{" "}
+                <br className="md:hidden" />
+                개발자,
                 <br />
-                개발자가
-                <br />
-                <span className="bg-[linear-gradient(100deg,#9BE7B9_0%,#5EDBC4_45%,#2EC4B6_100%)] bg-clip-text text-transparent">세상을 바꾼다</span>
+                <span className="bg-[linear-gradient(100deg,#9BE7B9_0%,#5EDBC4_45%,#2EC4B6_100%)] bg-clip-text text-transparent">AI로 일하는 기업</span>
               </h1>
               <p className="mt-7 max-w-[30em] text-[16.5px] md:text-[18px] leading-[1.8] text-[#B7C5D3]">
-                코딩은 세상을 바꾸는 가장 강력한 언어입니다. 이츠코딩은 그 언어에 AI라는 지능을 더해 AI·백엔드 온라인 콘텐츠를 만들어
+                개발자에게는 AI 시대에 통하는 실력을, 기업에는 AI로 일하는 방법을 만듭니다. 이츠코딩은 AI·백엔드 온라인 콘텐츠를 개발해
                 공급하고, 기업의 AI 도입을 컨설팅합니다.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -356,7 +356,7 @@ export default function Home() {
 
       {/* VALUES */}
       <section className="max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
-        <SectionHead title="이츠코딩이 일하는 방식" sub="로고의 세 기호에 담은 약속입니다" />
+        <SectionHead title="이츠코딩이 일하는 방식" sub="개발자의 영향력과 기업의 AI 전환, 로고의 세 기호에 담은 약속입니다" />
         <ol className="grid md:grid-cols-3 gap-px bg-[#E2E8EC] rounded-xl overflow-hidden border border-[#E2E8EC]">
           {VALUES.map(([mark, ko, en, d]) => (
             <li key={en} className="bg-white p-7 md:p-9">
@@ -749,7 +749,7 @@ export default function Home() {
         <div aria-hidden="true" className="absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#2EC4B6] opacity-20 blur-[110px]" />
         <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 pt-16 md:pt-24 pb-10 grid md:grid-cols-[1fr_auto] gap-8 items-end">
           <div>
-            <SectionHead dark title="기업 컨설팅·위탁교육 문의" sub="기업의 AI 도입을 함께 설계하고, 학교·기관·기업에 맞춘 교육을 직접 진행합니다" />
+            <SectionHead dark title="기업 컨설팅·위탁교육 문의" sub="AI로 일하는 기업, 이츠코딩이 함께 설계합니다. 학교·기관·기업에 맞춘 교육도 직접 진행합니다" />
             <p className="-mt-4 max-w-[38em] text-[16px] leading-[1.75] text-[#C9D3DE]">
               Spring AI 에이전트, 사내망 RAG, Java·Spring 백엔드를 기업 상황과 대상, 기간에 맞게 구성해 드립니다.
             </p>
@@ -801,7 +801,8 @@ export default function Home() {
             <img src="/itscoding-logo-white.svg" alt="이츠코딩" className="h-7 w-auto mb-4" />
             <p>상호명 이츠코딩, 대표 박매일, 사업자등록번호 485-42-01156</p>
             <p>광주 서구 금호동 1110, 010-7504-1975, bitcocom@empas.com</p>
-            <p className="mt-3 text-[12px] text-[#5F7286]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
+            <p className="mt-3 text-[13px] font-semibold text-[#C9F2E8]">영향력 있는 개발자, AI로 일하는 기업</p>
+            <p className="mt-1 text-[12px] text-[#5F7286]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
           </div>
           <div className="flex md:flex-col gap-4 md:gap-2 md:text-right">
             <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-white hover:underline">

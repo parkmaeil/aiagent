@@ -235,26 +235,18 @@ export default function Home() {
                 {t}
               </a>
             ))}
-            <a
-              href={KAKAO_CHANNEL_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="whitespace-nowrap rounded-md bg-[#FEE500] px-3 py-2 text-[13.5px] md:px-4 md:text-[14px] font-semibold text-[#191919] hover:bg-[#F5DC00]"
-            >
-              카카오톡 상담
-            </a>
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
-              className="md:hidden -mr-2 grid h-10 w-10 place-items-center rounded-md text-[#0B1A2A] hover:bg-[#F1F4F7]"
+              className="md:hidden -mr-2 grid h-10 w-10 place-items-center rounded-md text-[#2EC4B6] hover:bg-[#EEF9F5]"
             >
-              <span className="relative block h-[14px] w-[20px]" aria-hidden="true">
-                <span className={`absolute left-0 h-[2px] w-full rounded bg-current transition-all ${menuOpen ? "top-[6px] rotate-45" : "top-0"}`} />
-                <span className={`absolute left-0 top-[6px] h-[2px] w-full rounded bg-current transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
-                <span className={`absolute left-0 h-[2px] w-full rounded bg-current transition-all ${menuOpen ? "top-[6px] -rotate-45" : "top-[12px]"}`} />
+              <span className="relative block h-[16px] w-[22px]" aria-hidden="true">
+                <span className={`absolute left-0 h-[2.5px] w-full rounded bg-current transition-all ${menuOpen ? "top-[7px] rotate-45" : "top-0"}`} />
+                <span className={`absolute left-0 top-[7px] h-[2.5px] w-full rounded bg-current transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
+                <span className={`absolute left-0 h-[2.5px] w-full rounded bg-current transition-all ${menuOpen ? "top-[7px] -rotate-45" : "top-[14px]"}`} />
               </span>
             </button>
           </nav>

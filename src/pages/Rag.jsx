@@ -131,6 +131,52 @@ const SESSIONS = [
   },
 ];
 
+const PIPELINES = [
+  {
+    title: "문서를 지식으로",
+    desc: "문서를 넣으면 검색할 수 있는 지식 조각으로 바꿔 저장합니다",
+    steps: [
+      { s: "5회", t: "사내 문서 폴더", d: "md, docx, pdf, hwp, hwpx 다섯 형식을 읽습니다." },
+      { s: "5회", t: "바뀐 문서만 처리", d: "해시를 비교해 새로 들어오거나 고친 문서만 다시 처리합니다." },
+      { s: "5회", t: "개인정보 마스킹", d: "주민등록번호, 카드번호, API 키를 저장 전에 가립니다." },
+      { s: "5회", t: "150토큰 청크", d: "검색하기 좋은 길이로 문서를 자릅니다." },
+      { s: "3, 5회", t: "한국어 임베딩", d: "ko-sroberta(ONNX)가 조각마다 768차원 벡터를 만듭니다." },
+      { s: "3, 5회", t: "Redis Stack 저장", d: "벡터와 문서 정보를 담고 Redis Insight로 확인합니다." },
+    ],
+  },
+  {
+    title: "질문을 답으로",
+    desc: "질문이 들어오면 관련 조각을 찾아 근거로 답합니다",
+    steps: [
+      { s: "6회", t: "가드와 대화 메모리", d: "들어온 질문을 먼저 점검하고, 앞선 대화를 함께 읽습니다." },
+      { s: "6, 7회", t: "질문 압축", d: "대화 맥락을 담아 검색하기 좋은 한 문장으로 다듬습니다." },
+      { s: "6회", t: "벡터 검색", d: "유사도 0.70 이상인 조각을 최대 3개까지 찾습니다." },
+      { s: "4, 7회", t: "프롬프트 조립", d: "찾은 조각을 근거로 넣고, 없는 내용은 답하지 않게 합니다." },
+      { s: "2, 4회", t: "qwen3-4b 답변", d: "Ollama 로컬 LLM이 GPU 없는 PC에서 답을 만들고, 근거 문서를 함께 보여 줍니다." },
+    ],
+  },
+];
+
+const PARTS = [
+  ["전자정부 RAG 템플릿 5.1.0", "문서 처리, 검색, 답변을 묶은 공공 표준 애플리케이션", "Spring Boot 3.5, Spring AI 1.1.8"],
+  ["Ollama + qwen3-4b", "답변을 만드는 로컬 LLM, 인터넷과 API 키 없이 동작", "포트 11434"],
+  ["ko-sroberta (ONNX)", "한국어 문장을 벡터로 바꾸는 임베딩 모델", "768차원"],
+  ["Redis Stack", "벡터 검색, 문서 정보, 대화 기록 저장소", "docker compose"],
+];
+
+const DEPLOY = [
+  ["인터넷 PC에서 준비", "실행 파일(jar)을 빌드하고, Docker 이미지를 파일로 저장합니다."],
+  ["반입 묶음 만들기", "jar, Docker 이미지, GGUF 모델, ONNX 임베딩 파일을 체크리스트로 빠짐없이 챙깁니다."],
+  ["사내 서버에서 실행", "인터넷 없이 올리고, 우리 회사 문서로 바꾼 챗봇을 시연합니다."],
+];
+
+const PORTFOLIO = [
+  ["우리 회사 문서로 답하는 챗봇", "호텔 매뉴얼 대신 내 문서를 넣어 돌아가는 RAG 시스템"],
+  ["시스템 구성도", "부품과 데이터 흐름을 설명할 수 있는 한 장짜리 구성도"],
+  ["진단 기록과 수정 전후 비교표", "엉뚱한 답의 원인을 찾고 품질을 끌어올린 과정"],
+  ["사내 서버 배포 묶음", "폐쇄망에 그대로 옮길 수 있는 파일과 반입 체크리스트"],
+];
+
 const SHOTS = [
   { src: "/rag/chat.png", w: 720, h: 642, title: "RAG 채팅 화면", caption: "호텔 매뉴얼에 적힌 셔틀 시간을 그대로 찾아 답합니다." },
   { src: "/rag/redis-keys.png", w: 953, h: 568, title: "벡터 DB 안쪽", caption: "문서 조각(embedding), 문서 정보(docmeta), 대화 기록(chat)이 쌓인 모습입니다." },
@@ -653,36 +699,89 @@ export default function Rag() {
       </Section>
 
       {/* SYSTEM */}
-      <Section label="완성하는 시스템" sub="내 PC에서 만들어 사내 서버로 옮깁니다">
-        <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-10">
-          입력부터 답변까지 아래 세 덩어리로 이루어지고, 부품은 모두 무료로 씁니다.
+      <Section label="완성하는 시스템" sub="문서를 지식으로, 질문을 답으로, 그리고 사내 서버로">
+        <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-12">
+          4주 동안 아래 두 흐름을 차례로 만들고, 마지막 회차에 사내 서버로 옮깁니다. 칸마다 적힌 회차에서 직접 실습합니다.
         </p>
-        <div className="border border-[#C9D0DA] rounded-md">
-          <div className="grid md:grid-cols-[1fr_1.4fr_1fr] divide-y md:divide-y-0 md:divide-x divide-[#D5DAE1]">
-            <div className="p-6">
-              <p className="text-[13px] text-[#5B6676] mb-2">입력</p>
-              <p className="font-semibold text-[#0E1A2B]">사내 문서 폴더</p>
-              <p className="text-[14px] text-[#5B6676] mt-1">md, docx, pdf, hwp, hwpx</p>
+
+        <div className="space-y-12">
+          {PIPELINES.map((pl) => (
+            <div key={pl.title}>
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
+                <h3 className="text-[21px] md:text-[23px] font-bold text-[#0E1A2B]" style={SERIF}>
+                  {pl.title}
+                </h3>
+                <p className="text-[15px] text-[#5B6676]">{pl.desc}</p>
+              </div>
+              <ol className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
+                {pl.steps.map((st, i) => {
+                  const last = i === pl.steps.length - 1;
+                  return (
+                    <li
+                      key={st.t}
+                      className={`rounded-md border px-5 py-5 ${last ? "border-[#0E1A2B] bg-[#0E1A2B]" : "border-[#C9D0DA] bg-white"}`}
+                    >
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className={`text-[22px] font-black leading-none ${last ? "text-white" : "text-[#C8372D]"}`}>{i + 1}</span>
+                        <span className={`text-[12.5px] font-semibold ${last ? "text-[#F2A39C]" : "text-[#5B6676]"}`}>{st.s} 실습</span>
+                      </div>
+                      <p className={`mt-3 text-[17px] font-bold leading-snug ${last ? "text-white" : "text-[#0E1A2B]"}`}>{st.t}</p>
+                      <p className={`mt-1.5 text-[14.5px] leading-[1.65] ${last ? "text-[#D5DAE1]" : "text-[#4A5566]"}`}>{st.d}</p>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
-            <div className="p-6 bg-[#F4F6F9]">
-              <p className="text-[13px] text-[#5B6676] mb-2">애플리케이션</p>
-              <p className="font-semibold text-[#0E1A2B]">전자정부 RAG 템플릿 5.1.0</p>
-              <p className="text-[14px] text-[#5B6676] mt-1 leading-relaxed">
-                Spring Boot 3.5, Spring AI 1.1.8
-                <br />
-                문서 처리, 임베딩, 검색, 답변 생성
-              </p>
-            </div>
-            <div className="p-6">
-              <p className="text-[13px] text-[#5B6676] mb-2">로컬 부품</p>
-              <p className="font-semibold text-[#0E1A2B]">Ollama (qwen3-4b)</p>
-              <p className="text-[14px] text-[#5B6676] mt-1">답변 생성</p>
-              <p className="font-semibold text-[#0E1A2B] mt-4">Redis Stack</p>
-              <p className="text-[14px] text-[#5B6676] mt-1">벡터 검색과 대화 기록</p>
-              <p className="font-semibold text-[#0E1A2B] mt-4">ko-sroberta (ONNX)</p>
-              <p className="text-[14px] text-[#5B6676] mt-1">한국어 임베딩</p>
-            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 grid md:grid-cols-2 gap-10 md:gap-12">
+          <div>
+            <h3 className="text-[21px] font-bold text-[#0E1A2B] mb-5" style={SERIF}>
+              쓰는 부품, 모두 무료입니다
+            </h3>
+            <dl className="border-t-2 border-[#0E1A2B]">
+              {PARTS.map(([n, r, c]) => (
+                <div key={n} className="border-b border-[#D5DAE1] py-4">
+                  <dt className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <span className="text-[16px] font-bold text-[#0E1A2B]">{n}</span>
+                    <span className="text-[13px] text-[#5B6676]">{c}</span>
+                  </dt>
+                  <dd className="mt-1 text-[14.5px] leading-[1.6] text-[#3B4656]">{r}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
+          <div>
+            <h3 className="text-[21px] font-bold text-[#0E1A2B] mb-5" style={SERIF}>
+              인터넷 없는 사내 서버로 옮기기
+            </h3>
+            <ol className="border-l-2 border-[#C8372D] pl-6 space-y-5">
+              {DEPLOY.map(([t, d]) => (
+                <li key={t}>
+                  <p className="text-[16px] font-bold text-[#0E1A2B]">{t}</p>
+                  <p className="mt-1 text-[14.5px] leading-[1.65] text-[#3B4656]">{d}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <div className="mt-14 rounded-md bg-[#F4F6F9] px-6 py-7 md:px-8">
+          <h3 className="text-[20px] font-bold text-[#0E1A2B]" style={SERIF}>
+            수료할 때 손에 남는 포트폴리오
+          </h3>
+          <ul className="mt-5 grid sm:grid-cols-2 gap-x-10 gap-y-4">
+            {PORTFOLIO.map(([t, d]) => (
+              <li key={t} className="flex gap-3">
+                <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#C8372D]" aria-hidden="true" />
+                <div>
+                  <p className="text-[16px] font-bold text-[#0E1A2B]">{t}</p>
+                  <p className="mt-0.5 text-[14.5px] leading-[1.6] text-[#3B4656]">{d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 

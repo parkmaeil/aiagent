@@ -3,12 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import Chat from './pages/Chat.jsx'
+import Rag from './pages/Rag.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
    <BrowserRouter>
       <Routes>
         <Route path="" element={<Chat />} />
+        <Route path="rag" element={<Rag />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

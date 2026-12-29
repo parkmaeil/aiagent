@@ -56,13 +56,13 @@ const NEXT = {
   demo: "https://youtu.be/YoUFRIFQV-c",
 };
 
-// 실제로 진행한 과정만 넣습니다. 비어 있으면 "지난 교육 과정" 섹션과 메뉴가 보이지 않습니다.
+// 실제로 진행한 과정만 넣습니다. 비어 있으면 "지난 기업 컨설팅 교육" 섹션과 메뉴가 보이지 않습니다.
 const PAST = [];
 
 const VALUES = [
   ["<", "본질", "OPENING", "원리부터 이해하고 코드로 표현합니다. 콘텐츠를 만들 때도, 기업을 도울 때도 왜 그렇게 동작하는지에서 시작합니다."],
   ["/", "지능", "INTELLIGENCE", "기술에 AI를 더합니다. Spring AI 에이전트와 RAG로 기업과 개발자가 혼자 하기 어렵던 일을 해내도록 돕습니다."],
-  [">", "성장", "GROWTH", "콘텐츠를 보고, 컨설팅을 받고, 과정을 마치면 실제로 돌아가는 결과물이 남아 다음 단계로 이어집니다."],
+  [">", "성장", "GROWTH", "콘텐츠를 보고, 컨설팅을 받고, 교육을 마치면 실제로 돌아가는 결과물이 남아 다음 단계로 이어집니다."],
 ];
 
 const CAREERS = [
@@ -223,7 +223,7 @@ export default function Home() {
               히스토리
             </a>
             <a href="#inquiry-form" onClick={openInquiry} className="hidden md:inline text-[#5B6676] hover:text-[#0B1A2A]">
-              컨설팅·교육 문의
+              기업 문의
             </a>
             <a
               href={KAKAO_CHANNEL_URL}
@@ -290,14 +290,14 @@ export default function Home() {
                   href="#open"
                   className="inline-flex items-center rounded-md bg-[#5EDBC4] px-7 py-4 text-[16px] font-bold text-[#0B1A2A] hover:bg-[#7EE6D2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  모집 중인 과정 보기
+                  컨설팅 교육 신청하기
                 </a>
                 <a
                   href="#inquiry-form"
                   onClick={openInquiry}
                   className="inline-flex items-center rounded-md border border-white/25 px-6 py-4 text-[16px] font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  기업 컨설팅 문의
+                  기업 문의
                 </a>
               </div>
             </div>
@@ -429,7 +429,7 @@ export default function Home() {
                       </p>
                       <p className="mt-1 text-[36px] font-black leading-none tracking-[-0.02em]">{c.price}</p>
                       <span className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-[#C8372D] px-6 py-4 text-[16px] font-semibold text-white group-hover:bg-[#A82C23]">
-                        과정 자세히 보고 신청하기
+                        자세히 보고 신청하기
                       </span>
                     </div>
                   </div>
@@ -578,8 +578,8 @@ export default function Home() {
             </ul>
           </details>
           <div className="rounded-xl bg-[#FFF9C4] p-6 md:p-7">
-            <p className="text-[18px] font-bold">다음 과정 소식 받기</p>
-            <p className="mt-2 text-[15px] leading-[1.7] text-[#3B4656]">카카오톡 채널을 추가하시면 새 교육 과정이 열릴 때 가장 먼저 알려 드립니다.</p>
+            <p className="text-[18px] font-bold">다음 교육 소식 받기</p>
+            <p className="mt-2 text-[15px] leading-[1.7] text-[#3B4656]">카카오톡 채널을 추가하시면 새 컨설팅 교육이 열릴 때 가장 먼저 알려 드립니다.</p>
             <a
               href={KAKAO_CHANNEL_URL}
               target="_blank"
@@ -808,7 +808,7 @@ export default function Home() {
               카카오톡 상담
             </a>
             <a href="#inquiry-form" onClick={openInquiry} className="text-white hover:underline">
-              컨설팅·교육 문의
+              기업 문의
             </a>
             <a href="mailto:bitcocom@empas.com" className="text-white hover:underline">
               이메일 문의
@@ -875,7 +875,7 @@ function InquiryForm({ onClose }) {
     <form onSubmit={submit} className="rounded-md border border-[#CDEBE3] bg-white px-6 py-8 md:px-10 md:py-10" noValidate>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[24px] font-black">컨설팅·위탁교육 문의서</p>
+          <p className="text-[24px] font-black">기업 컨설팅·위탁교육 문의서</p>
           <p className="mt-1 text-[14px] text-[#5B6676]">* 표시는 꼭 적어 주세요. 확인 후 담당자께 직접 연락드립니다.</p>
         </div>
         <button type="button" onClick={onClose} className="text-[14px] text-[#5B6676] hover:text-[#0E1A2B]">

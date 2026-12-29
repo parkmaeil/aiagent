@@ -9,6 +9,9 @@
  *   APPLY_FROM      (선택) 보내는 사람. 기본값 "이츠코딩 수강신청 <onboarding@resend.dev>"
  *                   Resend에서 도메인(itscoding.kr)을 인증하기 전에는 기본값을 쓰고,
  *                   이때 받는 메일은 Resend 가입 메일과 같아야 합니다.
+ *   APPLY_BANK_INFO (선택) 접수 완료 화면에 보여 줄 입금 계좌
+ *                   예: 카카오뱅크 3333-00-0000000 (예금주 홍길동)
+ *                   비워 두면 "메일로 안내" 문구가 나옵니다.
  */
 
 const MAX = { name: 40, phone: 30, email: 120, region: 40, receipt: 20, message: 1000 };
@@ -105,7 +108,8 @@ export default async function handler(req, res) {
     return res.status(502).json({ ok: false, error: "접수 메일을 보내지 못했습니다. 잠시 뒤 다시 시도하거나 카카오톡으로 신청해 주세요." });
   }
 
-  return res.status(200).json({ ok: true });
+  // 접수가 끝난 신청자에게만 입금 계좌를 알려 줍니다 (코드나 페이지 소스에는 남지 않음)
+  return res.status(200).json({ ok: true, bank: clean(process.env.APPLY_BANK_INFO, 200) || null });
 }
 
 function safeJson(s) {

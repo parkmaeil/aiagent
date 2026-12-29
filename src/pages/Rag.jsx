@@ -167,7 +167,7 @@ const BENEFITS = [
 
 const STEPS = [
   ["신청서를 씁니다", "이름, 연락처, 이메일, 지역을 적고 현금영수증이 필요한지 고릅니다."],
-  ["안내 메일을 받습니다", "24시간 안에 입금 계좌와 설치 점검표를 보내 드립니다."],
+  ["입금합니다", "신청서를 보내면 바로 입금 계좌가 나옵니다. 신청 후 3일 안에 신청자 이름으로 입금해 주세요."],
   ["수강이 확정됩니다", "입금을 확인하면 확정 문자를 보내고, 적어 주신 전화번호로 현금영수증을 발행합니다."],
 ];
 
@@ -304,6 +304,8 @@ function ApplyForm({ onClose }) {
   const [f, setF] = useState({ name: "", phone: "", email: "", region: "", receipt: "현금영수증", message: "", agree: false, website: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | done | error
   const [error, setError] = useState("");
+  const [bank, setBank] = useState(null);
+  const [copied, setCopied] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
 
   const submit = async (e) => {
@@ -318,6 +320,7 @@ function ApplyForm({ onClose }) {
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || "신청을 보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+      setBank(j.bank || null);
       setStatus("done");
     } catch (err) {
       setError(err.message);
@@ -329,13 +332,50 @@ function ApplyForm({ onClose }) {
   const label = "block text-[14px] font-semibold text-[#0E1A2B]";
 
   if (status === "done") {
+    const copy = async () => {
+      try {
+        await navigator.clipboard.writeText(bank);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      } catch {
+        setCopied(false);
+      }
+    };
     return (
-      <div className="rounded-md border-2 border-[#0E1A2B] bg-white px-8 py-10" role="status">
+      <div className="rounded-md border-2 border-[#0E1A2B] bg-white px-6 py-8 md:px-10 md:py-10" role="status">
         <p className="text-[24px] font-black text-[#0E1A2B]">신청이 접수됐습니다</p>
-        <p className="mt-3 text-[16px] leading-[1.75] text-[#3B4656]">
-          {f.name}님, 신청해 주셔서 감사합니다. 24시간 안에 {f.email}로 입금 계좌와 설치 점검표를 보내 드립니다. 메일이 오지 않으면
-          카카오톡으로 알려 주세요.
-        </p>
+        {bank ? (
+          <>
+            <p className="mt-3 text-[16px] leading-[1.75] text-[#3B4656]">
+              {f.name}님, 신청해 주셔서 감사합니다. 아래 계좌로 <b className="text-[#0E1A2B]">신청 후 3일 안에</b> 입금해 주세요. 입금자명은 신청하신 이름({f.name})으로 해 주세요.
+            </p>
+            <div className="mt-6 rounded-md bg-[#F4F6F9] px-5 py-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="text-[13px] text-[#5B6676]">입금 계좌</p>
+                <p className="mt-1 text-[18px] md:text-[20px] font-bold text-[#0E1A2B] break-all">{bank}</p>
+                <p className="mt-2 text-[15px] text-[#0E1A2B]">
+                  입금액 <b className="text-[#C8372D]">{won(COURSE.price)}</b>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={copy}
+                className="rounded-md border border-[#0E1A2B] px-4 py-2.5 text-[15px] font-semibold text-[#0E1A2B] hover:bg-[#0E1A2B] hover:text-white"
+              >
+                {copied ? "복사했습니다" : "계좌 복사"}
+              </button>
+            </div>
+            <p className="mt-5 text-[15px] leading-[1.75] text-[#3B4656]">
+              입금을 확인하면 {f.phone}로 확정 문자를 보내 드립니다.
+              {f.receipt === "현금영수증" ? " 현금영수증도 이 번호로 발행합니다." : ""} 설치 점검표는 {f.email}로 보내 드립니다.
+            </p>
+          </>
+        ) : (
+          <p className="mt-3 text-[16px] leading-[1.75] text-[#3B4656]">
+            {f.name}님, 신청해 주셔서 감사합니다. 24시간 안에 {f.email}로 입금 계좌와 설치 점검표를 보내 드립니다. 메일이 오지 않으면
+            카카오톡으로 알려 주세요.
+          </p>
+        )}
         <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="mt-6 inline-block text-[15px] font-semibold text-[#0E1A2B] underline underline-offset-4">
           카카오톡 상담 열기
         </a>
@@ -426,7 +466,7 @@ function ApplyForm({ onClose }) {
         >
           {status === "sending" ? "보내는 중…" : "신청서 보내기"}
         </button>
-        <p className="text-[14px] text-[#5B6676]">보내시면 24시간 안에 입금 안내 메일을 드립니다.</p>
+        <p className="text-[14px] text-[#5B6676]">보내시면 바로 입금 계좌를 알려 드립니다.</p>
       </div>
     </form>
   );

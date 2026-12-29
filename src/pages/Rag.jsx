@@ -36,11 +36,12 @@ const DEMO = [
 ];
 
 const SPEC = [
-  ["기간", COURSE.period],
-  ["요일과 시간", "화, 목 저녁 8시 – 10시"],
+  ["기간", "2027.1.12 – 2.4"],
+  ["요일과 시간", "화·목 저녁 8–10시"],
   ["구성", COURSE.sessions],
+  ["대상", "재직자, 일반인, 학생"],
   ["정원", COURSE.seats],
-  ["방식", "실시간 온라인, 녹화본 제공"],
+  ["방식", "실시간 온라인, 녹화본"],
 ];
 
 const SESSIONS = [
@@ -609,7 +610,7 @@ export default function Rag() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13.5px] text-[#C9F2E8]">
               <span className="h-2 w-2 rounded-full bg-[#5EDBC4] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
-              이츠코딩 기업 컨설팅 교육 {COURSE.cohort} 모집 중, 재직자·일반인·학생 참여 가능
+              {COURSE.cohort} 모집 중 · API 요금 0원, 문서 외부 전송 0건
             </p>
             <h1 className="mt-6 text-[44px] leading-[1.14] md:text-[68px] md:leading-[1.08] font-black tracking-[-0.035em]" style={SERIF}>
               비용 없는
@@ -648,9 +649,9 @@ export default function Rag() {
 
         {/* SPEC */}
         <div className="relative max-w-[1160px] mx-auto px-5 md:px-8">
-        <dl className="grid grid-cols-2 md:grid-cols-5 border-t border-white/10">
+        <dl className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t border-white/10">
           {SPEC.map(([k, v], i) => (
-            <div key={k} className={`py-5 md:py-7 pr-4 ${i > 0 ? "md:border-l md:border-white/10 md:pl-6" : ""}`}>
+            <div key={k} className={`py-5 md:py-7 pr-4 ${i > 0 ? "lg:border-l lg:border-white/10 lg:pl-5" : ""}`}>
               <dt className="text-[13px] text-[#8FA3B7]">{k}</dt>
               <dd className="mt-1.5 text-[15.5px] font-bold text-white leading-snug">{v}</dd>
             </div>

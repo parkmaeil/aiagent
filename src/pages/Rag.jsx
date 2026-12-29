@@ -508,7 +508,7 @@ function ApplyForm({ onClose }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center justify-center rounded-md bg-[#C8372D] text-white font-semibold px-8 py-4 text-[16px] hover:bg-[#A82C23] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E1A2B]"
+          className="inline-flex items-center justify-center rounded-md bg-[#47852A] text-white font-semibold px-8 py-4 text-[16px] hover:bg-[#3D7A24] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E1A2B]"
         >
           {status === "sending" ? "보내는 중…" : "신청서 보내기"}
         </button>
@@ -549,7 +549,7 @@ export default function Rag() {
   }, []);
 
   const primaryBtn =
-    "inline-flex items-center justify-center rounded-md bg-[#C8372D] text-white font-semibold hover:bg-[#A82C23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8372D]";
+    "inline-flex items-center justify-center rounded-md bg-[#47852A] text-white font-semibold hover:bg-[#3D7A24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#47852A]";
 
   return (
     <div
@@ -591,7 +591,7 @@ export default function Rag() {
             <p className="text-[14px] text-[#5B6676] mb-6">
               이츠코딩 라이브 {COURSE.cohort} 모집 중 <span className="text-[#C8372D]">●</span> 선착순 20명
             </p>
-            <h1 className="text-[42px] leading-[1.2] md:text-[64px] md:leading-[1.14] font-black text-[#0E1A2B] tracking-[-0.025em]" style={SERIF}>
+            <h1 className="text-[42px] leading-[1.2] md:text-[64px] md:leading-[1.14] font-black text-[#47852A] tracking-[-0.025em]" style={SERIF}>
               비용 없는
               <br />
               사내망 RAG 구축
@@ -1001,7 +1001,7 @@ export default function Rag() {
           <a
             href="#apply-form"
             onClick={openForm}
-            className="justify-self-start md:justify-self-end px-8 py-4 rounded-md bg-[#C8372D] text-white text-[16px] font-semibold hover:bg-[#A82C23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="justify-self-start md:justify-self-end px-8 py-4 rounded-md bg-[#47852A] text-white text-[16px] font-semibold hover:bg-[#3D7A24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             수강 신청하기
           </a>

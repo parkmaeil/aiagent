@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 
 /* ------------------------------------------------------------------
@@ -179,6 +179,20 @@ function DDay({ start }) {
 
 export default function Home() {
   const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+  const MENU = [
+    ["컨설팅 교육 신청", "#open"],
+    ["다음 교육", "#next"],
+    ...(PAST.length > 0 ? [["지난 과정", "#past"]] : []),
+    ["히스토리", "#history"],
+    ["기업 문의", "#inquiry-form"],
+  ];
   const openInquiry = (e) => {
     e?.preventDefault();
     setInquiryOpen(true);
@@ -210,31 +224,62 @@ export default function Home() {
           <Link to="/" aria-label="이츠코딩 홈">
             <img src="/itscoding-logo.svg" alt="이츠코딩" className="h-8 w-auto" />
           </Link>
-          <nav className="flex items-center gap-6 text-[14px]">
-            <a href="#open" className="hidden sm:inline text-[#5B6676] hover:text-[#0B1A2A]">
-              컨설팅 교육 신청
-            </a>
-            {PAST.length > 0 && (
-              <a href="#past" className="hidden sm:inline text-[#5B6676] hover:text-[#0B1A2A]">
-                지난 과정
+          <nav className="flex items-center gap-2 md:gap-6 text-[14px]" aria-label="주 메뉴">
+            {MENU.map(([t, h]) => (
+              <a
+                key={t}
+                href={h}
+                onClick={h === "#inquiry-form" ? openInquiry : undefined}
+                className="hidden md:inline text-[#5B6676] hover:text-[#0B1A2A]"
+              >
+                {t}
               </a>
-            )}
-            <a href="#history" className="hidden lg:inline text-[#5B6676] hover:text-[#0B1A2A]">
-              히스토리
-            </a>
-            <a href="#inquiry-form" onClick={openInquiry} className="hidden md:inline text-[#5B6676] hover:text-[#0B1A2A]">
-              기업 문의
-            </a>
+            ))}
             <a
               href={KAKAO_CHANNEL_URL}
               target="_blank"
               rel="noreferrer"
-              className="rounded-md bg-[#FEE500] px-4 py-2 font-semibold text-[#191919] hover:bg-[#F5DC00]"
+              className="whitespace-nowrap rounded-md bg-[#FEE500] px-3 py-2 text-[13.5px] md:px-4 md:text-[14px] font-semibold text-[#191919] hover:bg-[#F5DC00]"
             >
               카카오톡 상담
             </a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
+              className="md:hidden -mr-2 grid h-10 w-10 place-items-center rounded-md text-[#0B1A2A] hover:bg-[#F1F4F7]"
+            >
+              <span className="relative block h-[14px] w-[20px]" aria-hidden="true">
+                <span className={`absolute left-0 h-[2px] w-full rounded bg-current transition-all ${menuOpen ? "top-[6px] rotate-45" : "top-0"}`} />
+                <span className={`absolute left-0 top-[6px] h-[2px] w-full rounded bg-current transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
+                <span className={`absolute left-0 h-[2px] w-full rounded bg-current transition-all ${menuOpen ? "top-[6px] -rotate-45" : "top-[12px]"}`} />
+              </span>
+            </button>
           </nav>
         </div>
+        {menuOpen && (
+          <div id="mobile-menu" className="md:hidden border-t border-[#E2E8EC] bg-white">
+            <ul className="px-5 py-2">
+              {MENU.map(([t, h]) => (
+                <li key={t} className="border-b last:border-b-0 border-[#EEF1F4]">
+                  <a
+                    href={h}
+                    onClick={(e) => {
+                      setMenuOpen(false);
+                      if (h === "#inquiry-form") openInquiry(e);
+                    }}
+                    className="flex items-center justify-between py-4 text-[16px] font-semibold text-[#0B1A2A]"
+                  >
+                    {t}
+                    <span className="text-[#8A94A3]" aria-hidden="true">›</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </header>
 
       {/* HERO */}

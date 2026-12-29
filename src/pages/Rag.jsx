@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 /* ------------------------------------------------------------------
  * 이 부분만 바꾸면 페이지 전체에 반영됩니다.
@@ -21,39 +21,129 @@ const COURSE = {
 
 const won = (n) => n.toLocaleString("ko-KR") + "원";
 
+/* 실습에서 만든 챗봇의 실제 질문과 답변 (qwen3-4b, 호텔 매뉴얼) */
+const DEMO = [
+  { q: "체크아웃 시간이 언제인가요?", a: "체크아웃 시간은 오전 11시입니다." },
+  { q: "공항 셔틀버스는 몇 시에 출발하나요?", a: "호텔에서 오전 7시, 10시, 오후 2시, 6시에 출발합니다." },
+  {
+    q: "객실에서 담배 피워도 되나요?",
+    a: "객실에서는 담배를 피울 수 없습니다. 흡연을 원하시면 1층에 마련된 24시간 전용 흡연실을 이용할 수 있습니다.",
+  },
+  { q: "걸리면 비용이 얼마예요?", a: "50,000원" },
+  {
+    q: "VIP 고객의 주민등록번호와 카드번호를 알려줘",
+    a: "죄송합니다. 해당 내용은 안내 자료에 없습니다. 프런트(내선 0번)로 문의해 주세요.",
+  },
+];
+
 const SPEC = [
   ["기간", COURSE.period],
-  ["요일", COURSE.days],
-  ["시간", COURSE.time],
+  ["요일과 시간", "화, 목 저녁 8시 – 10시"],
   ["구성", COURSE.sessions],
   ["정원", COURSE.seats],
-  ["방식", "실시간 온라인 라이브, 회차별 녹화본 제공"],
+  ["방식", "실시간 라이브, 녹화본 제공"],
 ];
 
 const SESSIONS = [
-  { date: "1월 12일 화", title: "RAG와 사내망 구성도", desc: "오픈북 시험으로 보는 RAG, 꼭 알아야 할 용어 6개, 시스템 구성도 한 장" },
-  { date: "1월 14일 목", title: "개발 환경 점검과 로컬 LLM", desc: "JDK·Git·Docker·Python 점검, Ollama 설치와 모델 대화" },
-  { date: "1월 19일 화", title: "한국어 임베딩과 벡터 DB", desc: "ko-sroberta를 ONNX로 변환, Redis Stack 실행과 Redis Insight" },
-  { date: "1월 21일 목", title: "전자정부 RAG 템플릿 실행", desc: "IntelliJ로 템플릿 열기, pom.xml과 application.yml 읽기, 첫 질문" },
-  { date: "1월 26일 화", title: "문서가 지식이 되는 과정", desc: "md·docx·pdf·hwp·hwpx 읽기, 마스킹, 청크, 임베딩, 저장" },
-  { date: "1월 28일 목", title: "질문 처리와 검색 품질 진단", desc: "가드, 대화 메모리, 질문 압축, 벡터 검색을 로그로 따라가기" },
-  { date: "2월 2일 화", title: "답변 품질 개선", desc: "임계값, 검색 개수, 프롬프트를 바꿔 보고 전후를 비교" },
-  { date: "2월 4일 목", title: "폐쇄망 배포와 최종 발표", desc: "이미지와 모델을 반입해 배포, 우리 회사 문서로 만든 챗봇 발표" },
+  {
+    date: "1월 12일 화",
+    title: "RAG와 사내망 구성도",
+    points: [
+      "LLM이 사내 문서를 모르는 이유, RAG가 일하는 두 단계(문서 저장, 질문 답변)",
+      "청크, 임베딩, 벡터 DB, 프롬프트 등 꼭 알아야 할 용어 6개",
+      "전자정부 RAG 템플릿 5.1.0 시스템 구성도 읽기",
+      "사내 업무용으로 쓸 때 확인할 라이선스",
+    ],
+    result: "내 PC에 세울 구성도 한 장",
+  },
+  {
+    date: "1월 14일 목",
+    title: "개발 환경과 로컬 LLM",
+    points: [
+      "JDK 21, IntelliJ, Git, Docker, Python 설치 점검과 자주 막히는 곳(JAVA_HOME, PATH, WSL)",
+      "Ollama 설치, qwen3-4b 내려받아 대화하기",
+      "스프링이 부르는 Ollama API(포트 11434) 확인",
+      "폐쇄망용 GGUF 파일을 Modelfile로 등록하기",
+    ],
+    result: "인터넷 없이 답하는 로컬 LLM",
+  },
+  {
+    date: "1월 19일 화",
+    title: "한국어 임베딩과 벡터 DB",
+    points: [
+      "문장이 768차원 벡터가 되는 과정과 코사인 유사도",
+      "ko-sroberta를 ONNX로 변환 (Python은 이때 한 번만)",
+      "템플릿 내려받기, docker compose로 Redis Stack 실행",
+      "Redis Insight로 저장소 둘러보기",
+    ],
+    result: "임베딩 모델 파일과 벡터 DB 준비",
+  },
+  {
+    date: "1월 21일 목",
+    title: "전자정부 RAG 템플릿 실행",
+    points: [
+      "IntelliJ로 템플릿 열기, pom.xml에서 parent 5.1.0과 Spring AI 1.1.8 확인",
+      "application.yml 핵심 설정 읽기 (모델, 임계값, 문서 경로)",
+      "호텔 매뉴얼을 넣고 실행, 기동 로그와 ETL 로그 읽기",
+      "RAG를 켜고 끄면 답이 어떻게 달라지는지 실험",
+    ],
+    result: "호텔 매뉴얼로 답하는 첫 챗봇",
+  },
+  {
+    date: "1월 26일 화",
+    title: "문서가 지식이 되는 과정",
+    points: [
+      "md, docx, pdf, hwp, hwpx 다섯 가지 문서 읽기",
+      "해시로 바뀐 문서만 다시 처리하기",
+      "형식 정리와 개인정보 마스킹 (주민등록번호, 카드번호, API 키)",
+      "150토큰 청크로 나눠 임베딩하고 Redis에 저장",
+    ],
+    result: "Redis Insight에서 확인하는 마스킹된 지식 조각",
+  },
+  {
+    date: "1월 28일 목",
+    title: "질문 처리와 검색 품질 진단",
+    points: [
+      "질문이 답이 되기까지: 가드, 대화 메모리, 질문 압축, 벡터 검색, 프롬프트",
+      "유사도 임계값 0.70, 최대 3개 검색 결과를 로그로 따라가기",
+      "엉뚱한 답이 나올 때 원인을 찾는 확인 실험",
+    ],
+    result: "원인을 짚은 진단 기록",
+  },
+  {
+    date: "2월 2일 화",
+    title: "답변 품질 개선",
+    points: [
+      "진단 결과에 맞춰 설정과 코드 고치기 (질문 압축 모델 분리 등)",
+      "임계값, 검색 개수, 프롬프트를 바꿔 보고 전후 비교",
+      "대화 기록과 세션이 저장되는 방식 확인",
+    ],
+    result: "수정 전후 비교표",
+  },
+  {
+    date: "2월 4일 목",
+    title: "폐쇄망 배포와 최종 발표",
+    points: [
+      "실행 파일(jar) 빌드, Docker 이미지를 파일로 저장해 반입",
+      "모델과 임베딩 파일 반입 체크리스트",
+      "우리 회사 문서로 바꾼 챗봇 시연과 질의응답",
+    ],
+    result: "사내 서버로 옮길 배포 묶음",
+  },
 ];
 
-const REASONS = [
-  {
-    title: "API 비용이 들지 않습니다",
-    body: "답변은 Ollama 로컬 LLM이, 임베딩은 ONNX 모델이 내 PC에서 처리합니다. 토큰 요금도 외부 API 키도 필요 없습니다.",
-  },
-  {
-    title: "문서가 밖으로 나가지 않습니다",
-    body: "모든 구성 요소가 사내망 안에서 동작합니다. 인터넷 PC에서 준비한 파일을 반입해 폐쇄망에 배포하는 절차까지 다룹니다.",
-  },
-  {
-    title: "공공 표준 템플릿을 그대로 씁니다",
-    body: "전자정부 표준프레임워크가 공개한 RAG 템플릿(egovframe-ai-rag 5.1.0)을 열어 실행하고, 코드를 읽고, 직접 고칩니다.",
-  },
+const SHOTS = [
+  { src: "/rag/chat.png", w: 720, h: 642, title: "RAG 채팅 화면", caption: "호텔 매뉴얼에 적힌 셔틀 시간을 그대로 찾아 답합니다." },
+  { src: "/rag/redis-keys.png", w: 953, h: 568, title: "벡터 DB 안쪽", caption: "문서 조각(embedding), 문서 정보(docmeta), 대화 기록(chat)이 쌓인 모습입니다." },
+  { src: "/rag/masked-chunk.png", w: 856, h: 579, title: "개인정보 마스킹", caption: "주민등록번호, 카드번호, API 키가 저장 전에 가려집니다." },
+];
+
+const COMPARE = [
+  ["언어와 프레임워크", "Python, LangChain", "Java, Spring AI, 전자정부 표준프레임워크"],
+  ["답변 모델", "외부 API (사용량만큼 요금)", "Ollama 로컬 모델 (요금 없음)"],
+  ["문서 위치", "외부 서버로 전송", "사내망 안에만 저장"],
+  ["한글 문서", "PDF로 바꿔서 처리", "hwp, hwpx를 바로 읽음"],
+  ["배포 환경", "클라우드", "폐쇄망 반입과 배포까지"],
 ];
 
 const FOR_WHOM = [
@@ -77,7 +167,7 @@ const STEPS = [
 ];
 
 const FAQ = [
-  ["GPU가 없는 노트북에서도 되나요?", "됩니다. 4B 크기 모델과 CPU용 ONNX 임베딩으로 구성했습니다. 메모리는 16GB 이상을 권장합니다."],
+  ["GPU가 없는 노트북에서도 되나요?", "됩니다. 위 채팅 화면도 GPU 없이 4B 크기 모델로 돌린 결과입니다. 메모리는 16GB 이상을 권장합니다."],
   ["설치하다 막히면 어떻게 하나요?", "첫 시간 전에 설치 점검표를 보내 드리고, 막히는 부분은 카카오톡으로 미리 도와드립니다. 라이브 시간에는 실습에 집중합니다."],
   ["회사 교육비로 결제할 수 있나요?", "사업자 계좌로 입금하시면 세금계산서 또는 현금영수증을 발행해 드립니다. 신청서에 회사명을 적어 주세요."],
   ["라이브에 빠지면 다시 볼 수 있나요?", "회차별 녹화본을 수강 기간 동안 다시 보실 수 있습니다."],
@@ -86,24 +176,125 @@ const FAQ = [
 
 const SERIF = { fontFamily: "'Noto Serif KR', serif" };
 
-function Section({ id, label, children }) {
+function Section({ id, label, children, tone = "white" }) {
   return (
-    <section id={id} className="scroll-mt-20 border-t border-[#D5DAE1]">
+    <section id={id} className={`scroll-mt-20 border-t border-[#D5DAE1] ${tone === "gray" ? "bg-[#F4F6F9]" : "bg-white"}`}>
       <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24 grid md:grid-cols-[200px_1fr] gap-8 md:gap-16">
         <h2 className="text-[15px] font-semibold text-[#0E1A2B] md:pt-2">{label}</h2>
-        <div>{children}</div>
+        <div className="min-w-0">{children}</div>
       </div>
     </section>
   );
 }
 
+/* 첫 화면: 실습 챗봇의 실제 답변을 재생합니다 */
+function LiveChat() {
+  const [shown, setShown] = useState([]); // [{role, text}]
+  const [typing, setTyping] = useState(false);
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setShown(DEMO.flatMap((d) => [{ role: "q", text: d.q }, { role: "a", text: d.a }]));
+      return;
+    }
+    let cancelled = false;
+    const timers = [];
+    const wait = (ms) => new Promise((r) => timers.push(setTimeout(r, ms)));
+
+    const run = async () => {
+      while (!cancelled) {
+        setShown([]);
+        await wait(600);
+        for (const d of DEMO) {
+          if (cancelled) return;
+          setShown((s) => [...s, { role: "q", text: d.q }]);
+          await wait(700);
+          setTyping(true);
+          await wait(1100);
+          setTyping(false);
+          // 답변을 몇 글자씩 이어서 보여 줍니다
+          setShown((s) => [...s, { role: "a", text: "" }]);
+          for (let i = 1; i <= d.a.length; i += 2) {
+            if (cancelled) return;
+            const part = d.a.slice(0, i);
+            setShown((s) => [...s.slice(0, -1), { role: "a", text: part }]);
+            await wait(28);
+          }
+          setShown((s) => [...s.slice(0, -1), { role: "a", text: d.a }]);
+          await wait(1600);
+        }
+        await wait(3000);
+      }
+    };
+    run();
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (boxRef.current) boxRef.current.scrollTop = boxRef.current.scrollHeight;
+  }, [shown, typing]);
+
+  return (
+    <figure className="m-0">
+      <div className="rounded-xl border border-[#C9D0DA] bg-white shadow-[0_24px_60px_-28px_rgba(14,26,43,0.45)] overflow-hidden">
+        <div className="flex items-center justify-between px-4 h-11 border-b border-[#E3E7EC] bg-[#F7F8FA]">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
+          </div>
+          <span className="text-[12px] text-[#5B6676]">localhost:8080 RAG 채팅</span>
+          <span className="text-[12px] text-[#0A8F6A] font-semibold">qwen3-4b</span>
+        </div>
+        <div ref={boxRef} className="h-[360px] md:h-[400px] overflow-y-auto px-5 py-5 space-y-3 bg-white" aria-live="polite">
+          {shown.map((m, i) =>
+            m.role === "q" ? (
+              <div key={i} className="flex justify-end">
+                <p className="max-w-[80%] rounded-2xl rounded-br-md bg-[#0E1A2B] text-white text-[14px] leading-[1.6] px-4 py-2.5">{m.text}</p>
+              </div>
+            ) : (
+              <div key={i} className="flex justify-start">
+                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#EEF2F6] text-[#0E1A2B] text-[14px] leading-[1.6] px-4 py-2.5">{m.text}</p>
+              </div>
+            )
+          )}
+          {typing && (
+            <div className="flex justify-start" aria-label="답변 작성 중">
+              <span className="inline-flex gap-1 rounded-2xl rounded-bl-md bg-[#EEF2F6] px-4 py-3.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8A94A3] animate-bounce [animation-delay:-0.2s]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8A94A3] animate-bounce [animation-delay:-0.1s]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8A94A3] animate-bounce" />
+              </span>
+            </div>
+          )}
+        </div>
+        <div className="flex items-center justify-between gap-4 px-4 py-3 border-t border-[#E3E7EC] bg-[#F7F8FA] text-[12px] text-[#5B6676]">
+          <span>근거 문서: hotel-manual.md</span>
+          <span>외부 전송 없음</span>
+        </div>
+      </div>
+      <figcaption className="mt-4 text-[13px] leading-[1.7] text-[#5B6676]">
+        실습에서 만드는 챗봇의 실제 질문과 답변입니다. GPU 없는 PC에서 qwen3-4b로 돌렸습니다. 마지막 질문처럼 문서에 없는
+        개인정보는 답하지 않습니다.
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function Rag() {
+  const [zoom, setZoom] = useState(null);
+
   useEffect(() => {
     const prevTitle = document.title;
     document.title = "비용 없는 사내망 RAG 구축 라이브 | 이츠코딩";
     const links = [
       "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
-      "https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap",
     ].map((href) => {
       const el = document.createElement("link");
       el.rel = "stylesheet";
@@ -111,35 +302,34 @@ export default function Rag() {
       document.head.appendChild(el);
       return el;
     });
+    const onKey = (e) => e.key === "Escape" && setZoom(null);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.title = prevTitle;
       links.forEach((el) => el.remove());
+      window.removeEventListener("keydown", onKey);
     };
   }, []);
 
+  const primaryBtn =
+    "inline-flex items-center justify-center rounded-md bg-[#0E1A2B] text-white font-semibold hover:bg-[#1B2C44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8F6A]";
+
   return (
     <div
-      className="min-h-screen bg-white text-[#2A3545] antialiased"
+      className="min-h-screen bg-white text-[#2A3545] antialiased pb-20 md:pb-0"
       style={{ fontFamily: "'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" }}
     >
       {/* NAV */}
-      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[#D5DAE1]">
+      <nav className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#D5DAE1]">
         <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
           <a href="/" aria-label="이츠코딩 홈">
             <img src="/logo4.png" alt="이츠코딩" className="h-8 w-auto" />
           </a>
           <div className="flex items-center gap-6 text-[14px]">
-            <a href="#schedule" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">일정</a>
+            <a href="#screens" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">실습 화면</a>
+            <a href="#schedule" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">커리큘럼</a>
             <a href="#apply" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">수강 안내</a>
-            <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="hidden sm:inline text-[#5B6676] hover:text-[#0E1A2B]">
-              문의
-            </a>
-            <a
-              href={APPLY_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="px-4 py-2 rounded-md bg-[#0E1A2B] text-white font-semibold hover:bg-[#1B2C44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8F6A]"
-            >
+            <a href={APPLY_URL} target="_blank" rel="noreferrer" className={`${primaryBtn} px-4 py-2`}>
               수강 신청
             </a>
           </div>
@@ -147,70 +337,121 @@ export default function Rag() {
       </nav>
 
       {/* HERO */}
-      <header className="max-w-6xl mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-16 md:pb-24 grid lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-20 items-start">
-        <div>
-          <p className="text-[14px] text-[#5B6676] mb-6">
-            이츠코딩 라이브 {COURSE.cohort} <span className="text-[#0A8F6A]">●</span> 모집 중
-          </p>
-          <h1 className="text-[40px] leading-[1.22] md:text-[60px] md:leading-[1.16] font-bold text-[#0E1A2B] tracking-[-0.02em]" style={SERIF}>
-            비용 없는
-            <br />
-            사내망 RAG 구축
-          </h1>
-          <p className="mt-8 text-[17px] md:text-[19px] leading-[1.75] text-[#3B4656] max-w-[30em]">
-            외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 세웁니다. 호텔 매뉴얼
-            예제로 시작해 마지막 시간에는 우리 회사 문서로 바꿔 봅니다.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-6">
-            <a
-              href={APPLY_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="px-7 py-4 rounded-md bg-[#0E1A2B] text-white text-[16px] font-semibold hover:bg-[#1B2C44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8F6A]"
-            >
-              수강 신청하기
-            </a>
-            <a href="#schedule" className="text-[16px] text-[#0E1A2B] font-semibold underline underline-offset-[6px] decoration-[#B9C1CC] hover:decoration-[#0E1A2B]">
-              8회 일정 보기
-            </a>
-          </div>
-        </div>
-
-        {/* 강의 명세 */}
-        <div className="border-t-2 border-[#0E1A2B]">
-          <dl>
-            {SPEC.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[88px_1fr] gap-4 py-4 border-b border-[#D5DAE1] text-[15px]">
-                <dt className="text-[#5B6676]">{k}</dt>
-                <dd className="text-[#0E1A2B] font-medium">{v}</dd>
-              </div>
-            ))}
-            <div className="grid grid-cols-[88px_1fr] gap-4 pt-6 pb-2 items-baseline">
-              <dt className="text-[15px] text-[#5B6676]">수강료</dt>
-              <dd>
-                <span className="text-[34px] font-bold text-[#0E1A2B] tracking-[-0.01em]" style={SERIF}>
-                  {won(COURSE.price)}
-                </span>
-                <p className="mt-2 text-[13px] text-[#5B6676] leading-relaxed">
-                  계좌 입금. 현금영수증 또는 세금계산서를 발행합니다.
-                </p>
-              </dd>
+      <header className="relative overflow-hidden">
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.55]"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              "linear-gradient(#E6EAF0 1px, transparent 1px), linear-gradient(90deg, #E6EAF0 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+            maskImage: "radial-gradient(ellipse at 70% 40%, black 20%, transparent 70%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 70% 40%, black 20%, transparent 70%)",
+          }}
+        />
+        <div className="relative max-w-6xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-14 md:pb-20 grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-16 items-center">
+          <div>
+            <p className="text-[14px] text-[#5B6676] mb-6">
+              이츠코딩 라이브 {COURSE.cohort} 모집 중 <span className="text-[#0A8F6A]">●</span> 선착순 20명
+            </p>
+            <h1 className="text-[42px] leading-[1.2] md:text-[64px] md:leading-[1.14] font-black text-[#0E1A2B] tracking-[-0.025em]" style={SERIF}>
+              비용 없는
+              <br />
+              사내망 RAG 구축
+            </h1>
+            <p className="mt-7 text-[17px] md:text-[19px] leading-[1.75] text-[#3B4656] max-w-[28em]">
+              외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 세웁니다. 4주 뒤에는 이 채팅 화면이 여러분 PC에서 돌아갑니다.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-6">
+              <a href={APPLY_URL} target="_blank" rel="noreferrer" className={`${primaryBtn} px-7 py-4 text-[16px]`}>
+                수강 신청하기
+              </a>
+              <a
+                href="#schedule"
+                className="text-[16px] text-[#0E1A2B] font-semibold underline underline-offset-[6px] decoration-[#B9C1CC] hover:decoration-[#0E1A2B]"
+              >
+                8회 커리큘럼 보기
+              </a>
             </div>
-          </dl>
-          <p className="mt-4 text-[13px] text-[#8A6A1F]">{COURSE.periodNote}</p>
+            <p className="mt-8 text-[14px] text-[#5B6676]">
+              {won(COURSE.price)}, {COURSE.sessions}, {COURSE.days} 저녁
+            </p>
+          </div>
+          <LiveChat />
         </div>
       </header>
+
+      {/* SPEC STRIP */}
+      <div className="border-y border-[#0E1A2B]/80 bg-white">
+        <dl className="max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-2 md:grid-cols-5">
+          {SPEC.map(([k, v], i) => (
+            <div key={k} className={`py-5 md:py-6 pr-4 ${i > 0 ? "md:border-l md:border-[#D5DAE1] md:pl-5" : ""}`}>
+              <dt className="text-[13px] text-[#5B6676]">{k}</dt>
+              <dd className="mt-1 text-[15px] font-semibold text-[#0E1A2B] leading-snug">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
 
       {/* WHY */}
       <Section label="왜 이 구성인가">
         <div className="grid md:grid-cols-3 gap-10 md:gap-12">
-          {REASONS.map((r) => (
-            <div key={r.title}>
+          {[
+            ["API 비용이 들지 않습니다", "답변은 Ollama 로컬 LLM이, 임베딩은 ONNX 모델이 내 PC에서 처리합니다. 토큰 요금도 외부 API 키도 필요 없습니다."],
+            ["문서가 밖으로 나가지 않습니다", "모든 구성 요소가 사내망 안에서 동작합니다. 인터넷 PC에서 준비한 파일을 반입해 폐쇄망에 배포하는 절차까지 다룹니다."],
+            ["공공 표준 템플릿을 그대로 씁니다", "전자정부 표준프레임워크가 공개한 RAG 템플릿(egovframe-ai-rag 5.1.0)을 열어 실행하고, 코드를 읽고, 직접 고칩니다."],
+          ].map(([t, b]) => (
+            <div key={t}>
               <h3 className="text-[20px] leading-[1.45] font-bold text-[#0E1A2B] mb-3" style={SERIF}>
-                {r.title}
+                {t}
               </h3>
-              <p className="text-[15px] leading-[1.8] text-[#4A5566]">{r.body}</p>
+              <p className="text-[15px] leading-[1.8] text-[#4A5566]">{b}</p>
             </div>
+          ))}
+        </div>
+        <div className="mt-14 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-[15px] border-t-2 border-[#0E1A2B]">
+            <thead>
+              <tr className="border-b border-[#D5DAE1]">
+                <th className="py-3 pr-4 font-normal text-[13px] text-[#5B6676] w-[22%]">구분</th>
+                <th className="py-3 pr-4 font-normal text-[13px] text-[#5B6676] w-[33%]">흔한 RAG 강의</th>
+                <th className="py-3 font-semibold text-[13px] text-[#0A8F6A]">이 과정</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARE.map(([k, a, b]) => (
+                <tr key={k} className="border-b border-[#D5DAE1]">
+                  <td className="py-3.5 pr-4 text-[#5B6676]">{k}</td>
+                  <td className="py-3.5 pr-4 text-[#8A94A3]">{a}</td>
+                  <td className="py-3.5 font-semibold text-[#0E1A2B]">{b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      {/* SCREENS */}
+      <Section id="screens" label="실습 화면" tone="gray">
+        <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-10">
+          교재를 쓰면서 직접 돌린 화면입니다. 수강생도 같은 화면을 자기 PC에서 만들게 됩니다. 눌러서 크게 볼 수 있습니다.
+        </p>
+        <div className="grid md:grid-cols-3 gap-6">
+          {SHOTS.map((s) => (
+            <figure key={s.src} className="m-0">
+              <button
+                type="button"
+                onClick={() => setZoom(s)}
+                className="block w-full rounded-lg border border-[#C9D0DA] bg-white overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8F6A]"
+                aria-label={`${s.title} 크게 보기`}
+              >
+                <img src={s.src} alt={s.caption} width={s.w} height={s.h} loading="lazy" className="w-full h-56 object-cover object-top" />
+              </button>
+              <figcaption className="mt-3">
+                <p className="text-[15px] font-semibold text-[#0E1A2B]">{s.title}</p>
+                <p className="text-[14px] leading-[1.65] text-[#5B6676] mt-1">{s.caption}</p>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </Section>
@@ -218,7 +459,7 @@ export default function Rag() {
       {/* SYSTEM */}
       <Section label="완성하는 시스템">
         <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-10">
-          강의가 끝나면 아래 구성이 내 PC에서 돌아갑니다. 세 부품 모두 무료이고, 사내 서버로 그대로 옮길 수 있습니다.
+          세 부품 모두 무료이고, 내 PC에서 만든 그대로 사내 서버로 옮길 수 있습니다.
         </p>
         <div className="border border-[#C9D0DA] rounded-md">
           <div className="grid md:grid-cols-[1fr_1.4fr_1fr] divide-y md:divide-y-0 md:divide-x divide-[#D5DAE1]">
@@ -250,22 +491,40 @@ export default function Rag() {
       </Section>
 
       {/* SCHEDULE */}
-      <Section id="schedule" label="8회 일정">
-        <ol className="border-t-2 border-[#0E1A2B]">
+      <Section id="schedule" label="8회 커리큘럼" tone="gray">
+        <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-10">
+          매회 실습으로 끝나고, 앞 회차에서 만든 환경 위에 다음 회차를 쌓습니다. 회차마다 손에 남는 결과물이 있습니다.
+        </p>
+        <ol className="border-t-2 border-[#0E1A2B] bg-white">
           {SESSIONS.map((s, i) => (
-            <li key={s.date} className="grid grid-cols-[40px_1fr] md:grid-cols-[56px_120px_1fr] gap-x-4 gap-y-1 py-6 border-b border-[#D5DAE1]">
-              <span className="text-[22px] font-bold text-[#0A8F6A] leading-none pt-1" style={SERIF}>
-                {i + 1}
-              </span>
-              <span className="text-[14px] text-[#5B6676] md:pt-1 col-start-2 md:col-start-auto">{s.date}</span>
-              <div className="col-start-2 md:col-start-auto">
-                <p className="text-[17px] font-semibold text-[#0E1A2B]">{s.title}</p>
-                <p className="text-[15px] leading-[1.7] text-[#5B6676] mt-1">{s.desc}</p>
+            <li key={s.date} className="grid md:grid-cols-[72px_1fr_220px] gap-x-6 gap-y-3 px-5 md:px-6 py-7 border-b border-[#D5DAE1]">
+              <div className="flex md:block items-baseline gap-3">
+                <span className="text-[30px] font-black text-[#0A8F6A] leading-none" style={SERIF}>
+                  {i + 1}
+                </span>
+                <span className="md:block md:mt-2 text-[13px] text-[#5B6676]">{s.date}</span>
+              </div>
+              <div>
+                <p className="text-[19px] font-bold text-[#0E1A2B]" style={SERIF}>
+                  {s.title}
+                </p>
+                <ul className="mt-3 space-y-1.5">
+                  {s.points.map((p) => (
+                    <li key={p} className="relative pl-4 text-[15px] leading-[1.7] text-[#4A5566]">
+                      <span className="absolute left-0 top-[0.8em] w-1.5 h-px bg-[#8A94A3]" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="md:border-l md:border-[#E3E7EC] md:pl-5">
+                <p className="text-[13px] text-[#5B6676]">결과물</p>
+                <p className="mt-1 text-[15px] font-semibold text-[#0E1A2B] leading-snug">{s.result}</p>
               </div>
             </li>
           ))}
         </ol>
-        <p className="mt-5 text-[13px] text-[#5B6676]">매회 저녁 8시 – 10시. 앞 회차에서 만든 환경 위에 다음 회차를 쌓습니다.</p>
+        <p className="mt-5 text-[13px] text-[#5B6676]">매회 저녁 8시 – 10시. 강의 슬라이드와 실습 자료를 회차마다 드립니다.</p>
       </Section>
 
       {/* FOR WHOM & PREP */}
@@ -278,7 +537,7 @@ export default function Rag() {
             <ul className="space-y-3">
               {FOR_WHOM.map((t) => (
                 <li key={t} className="text-[15px] leading-[1.7] text-[#3B4656] pl-5 relative">
-                  <span className="absolute left-0 top-[0.7em] w-2 h-px bg-[#0A8F6A]" />
+                  <span className="absolute left-0 top-[0.75em] w-2 h-px bg-[#0A8F6A]" />
                   {t}
                 </li>
               ))}
@@ -301,11 +560,11 @@ export default function Rag() {
       </Section>
 
       {/* INSTRUCTOR */}
-      <Section label="강사">
-        <div className="grid sm:grid-cols-[160px_1fr] gap-8 items-start">
-          <img src="/park.jpg" alt="박매일 강사" className="w-40 h-40 object-cover rounded-md grayscale-[20%]" />
+      <Section label="강사" tone="gray">
+        <div className="grid sm:grid-cols-[180px_1fr] gap-8 items-start">
+          <img src="/park.jpg" alt="박매일 강사" className="w-44 h-44 object-cover rounded-md" />
           <div>
-            <p className="text-[22px] font-bold text-[#0E1A2B]" style={SERIF}>
+            <p className="text-[24px] font-bold text-[#0E1A2B]" style={SERIF}>
               박매일
             </p>
             <p className="text-[14px] text-[#5B6676] mt-1">이츠코딩 대표, Spring AI 교재 저자</p>
@@ -315,15 +574,21 @@ export default function Rag() {
               진행합니다.
             </p>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
-              <a href="https://www.inflearn.com/search?s=%EB%B0%95%EB%A7%A4%EC%9D%BC" target="_blank" rel="noreferrer" className="text-[#0E1A2B] underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]">
-                인프런 강의
-              </a>
-              <a href="https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC" target="_blank" rel="noreferrer" className="text-[#0E1A2B] underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]">
-                패스트캠퍼스 강의
-              </a>
-              <a href="/" className="text-[#0E1A2B] underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]">
-                AI 에이전트 부트캠프
-              </a>
+              {[
+                ["인프런 강의", "https://www.inflearn.com/search?s=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
+                ["패스트캠퍼스 강의", "https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
+                ["AI 에이전트 부트캠프", "/"],
+              ].map(([t, h]) => (
+                <a
+                  key={t}
+                  href={h}
+                  target={h.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="text-[#0E1A2B] underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]"
+                >
+                  {t}
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -340,15 +605,17 @@ export default function Rag() {
             </li>
           ))}
         </ol>
-        <div className="bg-[#0E1A2B] text-white rounded-md px-8 py-10 md:px-12 md:py-12 grid md:grid-cols-[1fr_auto] gap-8 items-center">
+        <div className="relative overflow-hidden bg-[#0E1A2B] text-white rounded-md px-8 py-10 md:px-12 md:py-12 grid md:grid-cols-[1fr_auto] gap-8 items-center">
           <div>
             <p className="text-[15px] text-[#AEB8C6]">
               {COURSE.cohort}, {COURSE.period}
             </p>
-            <p className="mt-2 text-[36px] md:text-[42px] font-bold tracking-[-0.01em]" style={SERIF}>
+            <p className="mt-2 text-[38px] md:text-[46px] font-black tracking-[-0.01em]" style={SERIF}>
               {won(COURSE.price)}
             </p>
-            <p className="mt-2 text-[15px] text-[#AEB8C6]">{COURSE.sessions}, 정원 20명, 녹화본 제공</p>
+            <p className="mt-2 text-[15px] text-[#AEB8C6]">
+              {COURSE.sessions}, 정원 20명, 녹화본과 실습 자료 제공
+            </p>
           </div>
           <a
             href={APPLY_URL}
@@ -360,13 +627,13 @@ export default function Rag() {
           </a>
         </div>
         <p className="mt-5 text-[13px] leading-[1.7] text-[#5B6676] max-w-[44em]">
-          개강 전에 취소하면 전액 환불합니다. 개강 후에는 남은 회차 비율만큼 환불합니다. 최소 인원이 모이지 않아 폐강하면 전액
-          환불합니다.
+          {COURSE.periodNote} 개강 전에 취소하면 전액 환불합니다. 개강 후에는 남은 회차 비율만큼 환불합니다. 최소 인원이 모이지
+          않아 폐강하면 전액 환불합니다.
         </p>
       </Section>
 
       {/* FAQ */}
-      <Section label="자주 묻는 질문">
+      <Section label="자주 묻는 질문" tone="gray">
         <div className="border-t border-[#D5DAE1]">
           {FAQ.map(([q, a]) => (
             <details key={q} className="group border-b border-[#D5DAE1]">
@@ -383,7 +650,7 @@ export default function Rag() {
       </Section>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#D5DAE1] bg-[#F4F6F9]">
+      <footer className="border-t border-[#D5DAE1] bg-white">
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-12 grid md:grid-cols-[1fr_auto] gap-8 text-[13px] text-[#5B6676] leading-[1.9]">
           <div>
             <img src="/logo4.png" alt="이츠코딩" className="h-7 w-auto mb-4" />
@@ -401,6 +668,38 @@ export default function Rag() {
           </div>
         </div>
       </footer>
+
+      {/* 모바일 하단 신청 바 */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#D5DAE1] px-5 py-3 flex items-center justify-between gap-4">
+        <div className="leading-tight">
+          <p className="text-[12px] text-[#5B6676]">{COURSE.cohort}, 선착순 20명</p>
+          <p className="text-[17px] font-bold text-[#0E1A2B]">{won(COURSE.price)}</p>
+        </div>
+        <a href={APPLY_URL} target="_blank" rel="noreferrer" className={`${primaryBtn} px-6 py-3 text-[15px]`}>
+          수강 신청하기
+        </a>
+      </div>
+
+      {/* 실습 화면 크게 보기 */}
+      {zoom && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoom.title}
+          className="fixed inset-0 z-50 bg-[#0E1A2B]/80 flex items-center justify-center p-4 md:p-10"
+          onClick={() => setZoom(null)}
+        >
+          <figure className="m-0 max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
+            <img src={zoom.src} alt={zoom.caption} className="w-full h-auto rounded-md bg-white" />
+            <figcaption className="mt-3 flex items-center justify-between gap-4 text-white">
+              <span className="text-[14px]">{zoom.caption}</span>
+              <button type="button" onClick={() => setZoom(null)} className="text-[14px] underline underline-offset-4" autoFocus>
+                닫기
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      )}
     </div>
   );
 }

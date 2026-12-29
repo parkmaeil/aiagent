@@ -25,9 +25,9 @@ const SECTIONS = [
               <td className="py-3">수강 신청 접수, 입금 안내, 현금영수증 발행, 강의 운영 연락</td>
             </tr>
             <tr className="border-b border-[#E2E8EC]">
-              <td className="py-3 pr-4 whitespace-nowrap">위탁교육 문의</td>
+              <td className="py-3 pr-4 whitespace-nowrap">컨설팅·위탁교육 문의</td>
               <td className="py-3 pr-4">기관·회사명, 담당자 이름, 연락처, 이메일, 교육 대상·분야·인원·시기·방식(선택), 문의 내용</td>
-              <td className="py-3">위탁교육 상담과 견적 안내</td>
+              <td className="py-3">컨설팅·위탁교육 상담과 견적 안내</td>
             </tr>
           </tbody>
         </table>
@@ -41,7 +41,7 @@ const SECTIONS = [
       <>
         <ul className="list-disc pl-5 space-y-1.5">
           <li>수강 신청 정보: 해당 과정 종료 후 1년</li>
-          <li>위탁교육 문의 정보: 상담 종료 후 1년</li>
+          <li>컨설팅·위탁교육 문의 정보: 상담 종료 후 1년</li>
           <li>현금영수증 발행 등 세금 관련 기록: 관련 법령이 정한 기간</li>
         </ul>
         <p className="mt-3">보유 기간이 끝나거나 목적을 이루면 메일과 파일을 지체 없이 삭제합니다.</p>

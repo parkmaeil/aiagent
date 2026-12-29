@@ -5,11 +5,11 @@
  * 환경 변수는 수강 신청(api/apply.js)과 같은 값을 씁니다.
  *   RESEND_API_KEY  (필수)
  *   APPLY_TO_EMAIL  (선택) 기본값 bitcocom@empas.com
- *   APPLY_FROM      (선택) 기본값 "이츠코딩 위탁교육 문의 <onboarding@resend.dev>"
+ *   APPLY_FROM      (선택) 기본값 "이츠코딩 컨설팅·교육 문의 <onboarding@resend.dev>"
  */
 
 const TARGETS = ["기업 재직자", "공공기관 직원", "대학생", "고등학생(특성화고·마이스터고)", "기타"];
-const TOPICS = ["Spring AI 에이전트", "사내망 RAG", "Java·Spring 백엔드", "생성형 AI 활용", "기타"];
+const TOPICS = ["기업 AI 도입 컨설팅", "Spring AI 에이전트", "사내망 RAG", "Java·Spring 백엔드", "생성형 AI 활용", "기타"];
 const MODES = ["출강(대면)", "온라인 실시간", "혼합", "미정"];
 
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
@@ -56,7 +56,7 @@ export default async function handler(req, res) {
   }
 
   const to = process.env.APPLY_TO_EMAIL || "bitcocom@empas.com";
-  const from = process.env.APPLY_FROM || "이츠코딩 위탁교육 문의 <onboarding@resend.dev>";
+  const from = process.env.APPLY_FROM || "이츠코딩 컨설팅·교육 문의 <onboarding@resend.dev>";
   const at = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
 
   const rows = [
@@ -75,7 +75,7 @@ export default async function handler(req, res) {
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const html =
-    `<h2 style="font-family:sans-serif">위탁교육 문의가 들어왔습니다</h2>` +
+    `<h2 style="font-family:sans-serif">컨설팅·교육 문의가 들어왔습니다</h2>` +
     `<table style="font-family:sans-serif;border-collapse:collapse">` +
     rows
       .map(
@@ -94,7 +94,7 @@ export default async function handler(req, res) {
         from,
         to: [to],
         reply_to: data.email,
-        subject: `[위탁교육 문의] ${data.org} - ${data.name}`,
+        subject: `[컨설팅·교육 문의] ${data.org} - ${data.name}`,
         text,
         html,
       }),

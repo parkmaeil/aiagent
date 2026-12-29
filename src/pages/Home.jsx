@@ -60,9 +60,9 @@ const NEXT = {
 const PAST = [];
 
 const VALUES = [
-  ["<", "본질", "OPENING", "원리부터 이해하고, 내 손으로 코드를 써서 표현합니다. 따라 치기보다 왜 그렇게 동작하는지를 먼저 봅니다."],
-  ["/", "지능", "INTELLIGENCE", "익힌 기술에 AI를 더합니다. Spring AI로 에이전트와 RAG를 만들어 혼자서는 어렵던 일을 해냅니다."],
-  [">", "성장", "GROWTH", "수업이 끝나면 내 PC에서 돌아가는 결과물이 남고, 그 결과물이 포트폴리오와 다음 단계가 됩니다."],
+  ["<", "본질", "OPENING", "원리부터 이해하고 코드로 표현합니다. 콘텐츠를 만들 때도, 기업을 도울 때도 왜 그렇게 동작하는지에서 시작합니다."],
+  ["/", "지능", "INTELLIGENCE", "기술에 AI를 더합니다. Spring AI 에이전트와 RAG로 기업과 개발자가 혼자 하기 어렵던 일을 해내도록 돕습니다."],
+  [">", "성장", "GROWTH", "콘텐츠를 보고, 컨설팅을 받고, 과정을 마치면 실제로 돌아가는 결과물이 남아 다음 단계로 이어집니다."],
 ];
 
 const CAREERS = [
@@ -153,9 +153,9 @@ const REVIEWS = [
 ];
 
 const WHAT = [
-  ["라이브 과정", "실시간으로 함께 만들고, 회차마다 결과물이 남는 소수 정원 과정"],
-  ["온라인 강의", "인프런과 패스트캠퍼스에서 Java, Spring, Spring AI 강의 운영"],
-  ["기업·기관 교육", "학교, 기관, 기업 맞춤 AI·백엔드 교육과 출강"],
+  ["온라인 콘텐츠 개발·공급", "인프런, 패스트캠퍼스 등에 Java, Spring, Spring AI 강의 콘텐츠를 만들어 공급"],
+  ["기업 컨설팅", "Spring AI 에이전트, 사내망 RAG 등 기업의 AI·백엔드 도입 자문"],
+  ["교육", "소수 정원 라이브 과정과 학교·기관·기업 맞춤 위탁교육"],
 ];
 
 function daysUntil(iso) {
@@ -218,7 +218,7 @@ export default function Home() {
               히스토리
             </a>
             <a href="#inquiry-form" onClick={openInquiry} className="hidden md:inline text-[#5B6676] hover:text-[#0B1A2A]">
-              위탁교육 문의
+              컨설팅·교육 문의
             </a>
             <a
               href={KAKAO_CHANNEL_URL}
@@ -267,7 +267,7 @@ export default function Home() {
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13.5px] text-[#C9F2E8]">
                 <span className="font-black text-[#5EDBC4]">&lt;/&gt;</span>
-                2004년부터 AI·백엔드를 가르쳐 온 이츠코딩
+                온라인 콘텐츠 개발·공급, 기업 컨설팅
               </p>
               <h1 className="mt-6 text-[42px] leading-[1.16] md:text-[72px] md:leading-[1.08] font-black tracking-[-0.035em]">
                 영향력 있는
@@ -277,8 +277,8 @@ export default function Home() {
                 <span className="bg-[linear-gradient(100deg,#9BE7B9_0%,#5EDBC4_45%,#2EC4B6_100%)] bg-clip-text text-transparent">세상을 바꾼다</span>
               </h1>
               <p className="mt-7 max-w-[30em] text-[16.5px] md:text-[18px] leading-[1.8] text-[#B7C5D3]">
-                코딩은 세상을 바꾸는 가장 강력한 언어입니다. 이츠코딩은 그 언어에 AI라는 지능을 더해, 수업이 끝나면 내 PC에서 돌아가는
-                결과물이 남도록 가르칩니다.
+                코딩은 세상을 바꾸는 가장 강력한 언어입니다. 이츠코딩은 그 언어에 AI라는 지능을 더해 AI·백엔드 온라인 콘텐츠를 만들어
+                공급하고, 기업의 AI 도입을 컨설팅합니다.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <a
@@ -292,7 +292,7 @@ export default function Home() {
                   onClick={openInquiry}
                   className="inline-flex items-center rounded-md border border-white/25 px-6 py-4 text-[16px] font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  위탁교육 문의
+                  기업 컨설팅 문의
                 </a>
               </div>
             </div>
@@ -351,7 +351,7 @@ export default function Home() {
 
       {/* VALUES */}
       <section className="max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
-        <SectionHead title="이츠코딩이 가르치는 방식" sub="로고의 세 기호에 담은 약속입니다" />
+        <SectionHead title="이츠코딩이 일하는 방식" sub="로고의 세 기호에 담은 약속입니다" />
         <ol className="grid md:grid-cols-3 gap-px bg-[#E2E8EC] rounded-xl overflow-hidden border border-[#E2E8EC]">
           {VALUES.map(([mark, ko, en, d]) => (
             <li key={en} className="bg-white p-7 md:p-9">
@@ -620,7 +620,7 @@ export default function Home() {
       {/* ABOUT */}
       <section id="about" className="scroll-mt-20 bg-[#F4F7F6] border-y border-[#E2E8EC]">
         <div className="max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
-          <SectionHead title="가르치는 사람" sub="직접 만들어 보고 가르칩니다" />
+          <SectionHead title="이츠코딩 대표" sub="직접 만들어 보고, 콘텐츠와 컨설팅에 담습니다" />
           <div className="grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-12 items-start">
             <div>
               <div className="flex gap-6 items-start">
@@ -629,8 +629,8 @@ export default function Home() {
                   <p className="text-[26px] font-black">박매일</p>
                   <p className="mt-1 text-[14px] text-[#5B6676]">이츠코딩 대표, Spring AI 교재 저자 (이지스퍼블리싱)</p>
                   <p className="mt-4 text-[15.5px] leading-[1.8] text-[#3B4656]">
-                    20년 넘게 실무와 교육 현장을 오가며 Java와 Spring 백엔드를 가르쳐 왔습니다. 최근에는 Spring AI로 에이전트와 RAG를
-                    만드는 과정을 주로 가르칩니다.
+                    20년 넘게 실무와 교육 현장을 오가며 Java와 Spring 백엔드를 다뤄 왔습니다. 지금은 이츠코딩에서 AI·백엔드 온라인
+                    콘텐츠를 개발해 공급하고, 기업의 Spring AI 에이전트와 RAG 도입을 컨설팅합니다.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
                     {[
@@ -745,12 +745,12 @@ export default function Home() {
         <div aria-hidden="true" className="absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#2EC4B6] opacity-20 blur-[110px]" />
         <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 pt-16 md:pt-24 pb-10 grid md:grid-cols-[1fr_auto] gap-8 items-end">
           <div>
-            <SectionHead dark title="위탁교육 문의" sub="학교, 공공기관, 기업에 맞춘 AI·백엔드 교육을 기획하고 직접 진행합니다" />
+            <SectionHead dark title="기업 컨설팅·위탁교육 문의" sub="기업의 AI 도입을 함께 설계하고, 학교·기관·기업에 맞춘 교육을 직접 진행합니다" />
             <p className="-mt-4 max-w-[38em] text-[16px] leading-[1.75] text-[#C9D3DE]">
-              Spring AI 에이전트, 사내망 RAG, Java·Spring 백엔드 과정을 대상과 기간에 맞게 구성해 드립니다.
+              Spring AI 에이전트, 사내망 RAG, Java·Spring 백엔드를 기업 상황과 대상, 기간에 맞게 구성해 드립니다.
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
-              {["학교·직업계고 출강", "공공기관 사내 교육", "기업 In-House 교육", "부트캠프 위탁 운영"].map((t) => (
+              {["기업 AI 도입 컨설팅", "사내망 RAG 구축 자문", "기업 In-House 교육", "학교·공공기관 위탁교육"].map((t) => (
                 <li key={t} className="rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-[13.5px] text-[#DCE5EE]">
                   {t}
                 </li>
@@ -763,7 +763,7 @@ export default function Home() {
               onClick={openInquiry}
               className="inline-flex items-center justify-center rounded-md bg-[#5EDBC4] px-7 py-4 text-[16px] font-bold text-[#0B1A2A] hover:bg-[#7EE6D2]"
             >
-              위탁교육 문의서 작성
+              문의서 작성
             </a>
             <a
               href={KAKAO_CHANNEL_URL}
@@ -804,7 +804,7 @@ export default function Home() {
               카카오톡 상담
             </a>
             <a href="#inquiry-form" onClick={openInquiry} className="text-white hover:underline">
-              위탁교육 문의
+              컨설팅·교육 문의
             </a>
             <a href="mailto:bitcocom@empas.com" className="text-white hover:underline">
               이메일 문의
@@ -820,7 +820,7 @@ export default function Home() {
 }
 
 const TARGETS = ["기업 재직자", "공공기관 직원", "대학생", "고등학생(특성화고·마이스터고)", "기타"];
-const TOPICS = ["Spring AI 에이전트", "사내망 RAG", "Java·Spring 백엔드", "생성형 AI 활용", "기타"];
+const TOPICS = ["기업 AI 도입 컨설팅", "Spring AI 에이전트", "사내망 RAG", "Java·Spring 백엔드", "생성형 AI 활용", "기타"];
 const MODES = ["출강(대면)", "온라인 실시간", "혼합", "미정"];
 
 function InquiryForm({ onClose }) {
@@ -871,7 +871,7 @@ function InquiryForm({ onClose }) {
     <form onSubmit={submit} className="rounded-md border border-[#CDEBE3] bg-white px-6 py-8 md:px-10 md:py-10" noValidate>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[24px] font-black">위탁교육 문의서</p>
+          <p className="text-[24px] font-black">컨설팅·위탁교육 문의서</p>
           <p className="mt-1 text-[14px] text-[#5B6676]">* 표시는 꼭 적어 주세요. 확인 후 담당자께 직접 연락드립니다.</p>
         </div>
         <button type="button" onClick={onClose} className="text-[14px] text-[#5B6676] hover:text-[#0E1A2B]">
@@ -956,7 +956,7 @@ function InquiryForm({ onClose }) {
         <span>개인정보 수집·이용에 동의합니다 *</span>
       </label>
       <p className="mt-2 pl-7 text-[13px] leading-[1.7] text-[#5B6676]">
-        수집 항목: 기관·회사명, 담당자 이름, 연락처, 이메일. 이용 목적: 위탁교육 상담과 견적 안내. 보유 기간: 상담 종료 후 1년.
+        수집 항목: 기관·회사명, 담당자 이름, 연락처, 이메일. 이용 목적: 컨설팅·위탁교육 상담과 견적 안내. 보유 기간: 상담 종료 후 1년.
         동의하지 않으시면 문의서를 보낼 수 없으며, 카카오톡으로 문의하실 수 있습니다.{" "}
         <a href="/privacy" target="_blank" rel="noreferrer" className="underline underline-offset-2">개인정보처리방침</a>
       </p>

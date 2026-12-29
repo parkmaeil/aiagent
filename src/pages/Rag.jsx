@@ -236,7 +236,7 @@ function Section({ id, label, sub, children, tone = "white" }) {
   return (
     <section id={id} className={`scroll-mt-20 relative overflow-hidden ${bg}`}>
       {dark && <div aria-hidden="true" className="absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-[#2EC4B6] opacity-[0.16] blur-[120px]" />}
-      <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
+      <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <div className="mb-10 md:mb-12">
           <span className="flex items-center gap-1.5 text-[15px] font-black" aria-hidden="true">
             <span className="text-[#2EC4B6]">&lt;</span>
@@ -315,37 +315,37 @@ function LiveChat() {
             <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
           </div>
-          <span className="text-[12px] text-[#5B6676]">localhost:8080 RAG 채팅</span>
+          <span className="text-[13px] text-[#5B6676]">localhost:8080 RAG 채팅</span>
           <span className="rounded bg-[#0B1A2A] px-2 py-0.5 text-[11.5px] text-[#5EDBC4] font-bold">qwen3-4b</span>
         </div>
         <div ref={boxRef} className="h-[360px] md:h-[400px] overflow-y-auto px-5 py-5 space-y-3 bg-white" aria-live="polite">
           {shown.map((m, i) =>
             m.role === "q" ? (
               <div key={i} className="flex justify-end">
-                <p className="max-w-[80%] rounded-2xl rounded-br-md bg-[#0B1A2A] text-white text-[14px] leading-[1.6] px-4 py-2.5">{m.text}</p>
+                <p className="max-w-[80%] rounded-2xl rounded-br-md bg-[#0B1A2A] text-white text-[15px] leading-[1.6] px-4 py-2.5">{m.text}</p>
               </div>
             ) : (
               <div key={i} className="flex justify-start">
-                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#EEF2F6] text-[#0B1A2A] text-[14px] leading-[1.6] px-4 py-2.5">{m.text}</p>
+                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#EEF2F6] text-[#0B1A2A] text-[15px] leading-[1.6] px-4 py-2.5">{m.text}</p>
               </div>
             )
           )}
           {typing && (
             <div className="flex justify-start" aria-label="답변 작성 중">
               <span className="inline-flex gap-1 rounded-2xl rounded-bl-md bg-[#EEF2F6] px-4 py-3.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#8A94A3] animate-bounce [animation-delay:-0.2s]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#8A94A3] animate-bounce [animation-delay:-0.1s]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#8A94A3] animate-bounce" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#6B7685] animate-bounce [animation-delay:-0.2s]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#6B7685] animate-bounce [animation-delay:-0.1s]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#6B7685] animate-bounce" />
               </span>
             </div>
           )}
         </div>
-        <div className="flex items-center justify-between gap-4 px-4 py-3 border-t border-[#E3E7EC] bg-[#F7F8FA] text-[12px] text-[#5B6676]">
+        <div className="flex items-center justify-between gap-4 px-4 py-3 border-t border-[#E3E7EC] bg-[#F7F8FA] text-[13px] text-[#5B6676]">
           <span>근거 문서: hotel-manual.md</span>
           <span>외부 전송 없음</span>
         </div>
       </div>
-      <figcaption className="mt-4 text-[13px] leading-[1.7] text-[#8FA3B7]">
+      <figcaption className="mt-4 text-[14px] leading-[1.7] text-[#8FA3B7]">
         실습에서 만드는 챗봇의 실제 질문과 답변입니다. GPU 없는 PC에서 qwen3-4b로 돌렸습니다. 마지막 질문처럼 문서에 없는
         개인정보는 답하지 않습니다.
       </figcaption>
@@ -383,7 +383,7 @@ function ApplyForm({ onClose }) {
     }
   };
 
-  const field = "mt-2 w-full rounded-md border border-[#C9D0DA] bg-white px-4 py-3 text-[16px] text-[#0B1A2A] placeholder:text-[#8A94A3] focus:outline-none focus:border-[#0B1A2A] focus:ring-2 focus:ring-[#C8372D]/30";
+  const field = "mt-2 w-full rounded-md border border-[#C9D0DA] bg-white px-4 py-3 text-[16px] text-[#0B1A2A] placeholder:text-[#6B7685] focus:outline-none focus:border-[#0B1A2A] focus:ring-2 focus:ring-[#C8372D]/30";
   const label = "block text-[14px] font-semibold text-[#0B1A2A]";
 
   if (status === "done") {
@@ -406,7 +406,7 @@ function ApplyForm({ onClose }) {
             </p>
             <div className="mt-6 rounded-md bg-[#F4F6F9] px-5 py-5 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-[13px] text-[#5B6676]">입금 계좌</p>
+                <p className="text-[14px] text-[#5B6676]">입금 계좌</p>
                 <p className="mt-1 text-[18px] md:text-[20px] font-bold text-[#0B1A2A] break-all">{bank}</p>
                 <p className="mt-2 text-[15px] text-[#0B1A2A]">
                   입금액 <b className="text-[#C8372D]">{won(COURSE.price)}</b>
@@ -479,7 +479,7 @@ function ApplyForm({ onClose }) {
             </label>
           ))}
         </div>
-        <p className="mt-2 text-[13px] text-[#5B6676]">현금영수증은 입금을 확인한 뒤 위에 적은 전화번호로 발행합니다.</p>
+        <p className="mt-2 text-[14px] text-[#5B6676]">현금영수증은 입금을 확인한 뒤 위에 적은 전화번호로 발행합니다.</p>
       </fieldset>
 
       <label className={`${label} mt-6`}>
@@ -495,7 +495,7 @@ function ApplyForm({ onClose }) {
         </label>
       </div>
 
-      <div className="mt-7 rounded-md bg-[#F4F6F9] px-5 py-4 text-[13px] leading-[1.7] text-[#4A5566]">
+      <div className="mt-7 rounded-md bg-[#F4F6F9] px-5 py-4 text-[14px] leading-[1.7] text-[#4A5566]">
         <p className="font-semibold text-[#0B1A2A]">개인정보 수집·이용 안내</p>
         <p className="mt-1">
           수집 항목: 이름, 연락처, 이메일, 지역. 이용 목적: 수강 신청 접수, 입금 안내와 현금영수증 발행, 강의 운영 연락. 보유 기간:
@@ -568,7 +568,7 @@ export default function Rag() {
     >
       {/* NAV */}
       <nav className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-[#E2E8EC]">
-        <div className="max-w-[1160px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
           <a href="/" aria-label="이츠코딩 홈">
             <img src="/itscoding-logo.svg" alt="이츠코딩" className="h-8 w-auto" />
           </a>
@@ -612,7 +612,7 @@ export default function Rag() {
           </g>
         </svg>
 
-        <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-12 md:pb-14 grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-14 items-center">
+        <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-12 md:pb-14 grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-14 items-center">
           <div>
             <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] md:text-[16px] font-semibold tracking-[-0.01em] text-[#DCE5EE]">
               <span className="text-[#5EDBC4]">{COURSE.cohort} 모집 중</span>
@@ -657,11 +657,11 @@ export default function Rag() {
         </div>
 
         {/* SPEC */}
-        <div className="relative max-w-[1160px] mx-auto px-5 md:px-8">
+        <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8">
         <dl className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t border-white/10">
           {SPEC.map(([k, v], i) => (
             <div key={k} className={`py-5 md:py-7 pr-4 ${i > 0 ? "lg:border-l lg:border-white/10 lg:pl-5" : ""}`}>
-              <dt className="text-[13px] text-[#8FA3B7]">{k}</dt>
+              <dt className="text-[14px] text-[#8FA3B7]">{k}</dt>
               <dd className="mt-1.5 text-[15.5px] font-bold text-white leading-snug">{v}</dd>
             </div>
           ))}
@@ -685,20 +685,29 @@ export default function Rag() {
             </div>
           ))}
         </div>
-        <div className="mt-14 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left text-[15px] border-t-2 border-[#0B1A2A]">
+        <dl className="mt-12 md:hidden border-t-2 border-[#0B1A2A]">
+          {COMPARE.map(([k, a, b]) => (
+            <div key={k} className="py-4 border-b border-[#D5DAE1]">
+              <dt className="text-[14px] text-[#5B6676]">{k}</dt>
+              <dd className="mt-1.5 text-[16px] font-semibold text-[#0B1A2A]"><span className="text-[#C8372D]">이 과정</span> {b}</dd>
+              <dd className="mt-1 text-[14px] text-[#6B7685]"><span className="font-semibold text-[#5B6676]">흔한 RAG 강의</span> {a}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-14 hidden md:block">
+          <table className="w-full text-left text-[15px] border-t-2 border-[#0B1A2A]">
             <thead>
               <tr className="border-b border-[#D5DAE1]">
-                <th className="py-3 pr-4 font-normal text-[13px] text-[#5B6676] w-[22%]">구분</th>
-                <th className="py-3 pr-4 font-normal text-[13px] text-[#5B6676] w-[33%]">흔한 RAG 강의</th>
-                <th className="py-3 font-semibold text-[13px] text-[#C8372D]">이 과정</th>
+                <th className="py-3 pr-4 font-normal text-[14px] text-[#5B6676] w-[22%]">구분</th>
+                <th className="py-3 pr-4 font-normal text-[14px] text-[#5B6676] w-[33%]">흔한 RAG 강의</th>
+                <th className="py-3 font-semibold text-[14px] text-[#C8372D]">이 과정</th>
               </tr>
             </thead>
             <tbody>
               {COMPARE.map(([k, a, b]) => (
                 <tr key={k} className="border-b border-[#D5DAE1]">
                   <td className="py-3.5 pr-4 text-[#5B6676]">{k}</td>
-                  <td className="py-3.5 pr-4 text-[#8A94A3]">{a}</td>
+                  <td className="py-3.5 pr-4 text-[#6B7685]">{a}</td>
                   <td className="py-3.5 font-semibold text-[#0B1A2A]">{b}</td>
                 </tr>
               ))}
@@ -763,7 +772,7 @@ export default function Rag() {
                     >
                       <div className="flex items-baseline justify-between gap-3">
                         <span className={`text-[22px] font-black leading-none ${last ? "text-white" : "text-[#C8372D]"}`}>{i + 1}</span>
-                        <span className={`text-[12.5px] font-semibold ${last ? "text-[#F2A39C]" : "text-[#5B6676]"}`}>{st.s} 실습</span>
+                        <span className={`text-[13.5px] font-semibold ${last ? "text-[#F2A39C]" : "text-[#5B6676]"}`}>{st.s} 실습</span>
                       </div>
                       <p className={`mt-3 text-[17px] font-bold leading-snug ${last ? "text-white" : "text-[#0B1A2A]"}`}>{st.t}</p>
                       <p className={`mt-1.5 text-[14.5px] leading-[1.65] ${last ? "text-[#D5DAE1]" : "text-[#4A5566]"}`}>{st.d}</p>
@@ -785,7 +794,7 @@ export default function Rag() {
                 <div key={n} className="border-b border-[#D5DAE1] py-4">
                   <dt className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <span className="text-[16px] font-bold text-[#0B1A2A]">{n}</span>
-                    <span className="text-[13px] text-[#5B6676]">{c}</span>
+                    <span className="text-[14px] text-[#5B6676]">{c}</span>
                   </dt>
                   <dd className="mt-1 text-[14.5px] leading-[1.6] text-[#3B4656]">{r}</dd>
                 </div>
@@ -837,7 +846,7 @@ export default function Rag() {
                 <span className="text-[30px] font-black text-[#C8372D] leading-none" style={SERIF}>
                   {i + 1}
                 </span>
-                <span className="md:block md:mt-2 text-[13px] text-[#5B6676]">{s.date}</span>
+                <span className="md:block md:mt-2 text-[14px] text-[#5B6676]">{s.date}</span>
               </div>
               <div>
                 <p className="text-[19px] font-bold text-[#0B1A2A]" style={SERIF}>
@@ -846,20 +855,20 @@ export default function Rag() {
                 <ul className="mt-3 space-y-1.5">
                   {s.points.map((p) => (
                     <li key={p} className="relative pl-4 text-[15px] leading-[1.7] text-[#4A5566]">
-                      <span className="absolute left-0 top-[0.8em] w-1.5 h-px bg-[#8A94A3]" />
+                      <span className="absolute left-0 top-[0.8em] w-1.5 h-px bg-[#6B7685]" />
                       {p}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="md:border-l md:border-[#E3E7EC] md:pl-5">
-                <p className="text-[13px] text-[#5B6676]">결과물</p>
+                <p className="text-[14px] text-[#5B6676]">결과물</p>
                 <p className="mt-1 text-[15px] font-semibold text-[#0B1A2A] leading-snug">{s.result}</p>
               </div>
             </li>
           ))}
         </ol>
-        <p className="mt-5 text-[13px] text-[#5B6676]">매회 저녁 8시 – 10시. 강의 슬라이드와 실습 자료를 회차마다 드립니다.</p>
+        <p className="mt-5 text-[14px] text-[#5B6676]">매회 저녁 8시 – 10시. 강의 슬라이드와 실습 자료를 회차마다 드립니다.</p>
       </Section>
 
       {/* FOR WHOM & PREP */}
@@ -957,7 +966,7 @@ export default function Rag() {
               <span className="mt-auto text-[10px] text-[#C9D0DA]">박매일 지음</span>
             </div>
             <div className="flex flex-col">
-              <p className="text-[13px] font-semibold text-[#C8372D]">수업 교재 · PDF 제공</p>
+              <p className="text-[14px] font-semibold text-[#C8372D]">수업 교재 · PDF 제공</p>
               <h3 className="mt-1 text-[20px] font-bold leading-snug text-[#0B1A2A]">비용 없는 사내망 RAG 구축 실습 교재</h3>
               <p className="mt-1 text-[14px] text-[#5B6676]">이츠코딩 자체 제작</p>
               <ul className="mt-4 space-y-1.5 text-[14.5px] leading-[1.6] text-[#3B4656]">
@@ -979,7 +988,7 @@ export default function Rag() {
               loading="lazy"
             />
             <div className="flex flex-col">
-              <p className="text-[13px] font-semibold text-[#C8372D]">강사 저서 · 이지스퍼블리싱</p>
+              <p className="text-[14px] font-semibold text-[#C8372D]">강사 저서 · 이지스퍼블리싱</p>
               <h3 className="mt-1 text-[20px] font-bold leading-snug text-[#0B1A2A]">Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문</h3>
               <p className="mt-1 text-[14px] text-[#5B6676]">박매일 지음</p>
               <ul className="mt-4 space-y-1.5 text-[14.5px] leading-[1.6] text-[#3B4656]">
@@ -1017,7 +1026,7 @@ export default function Rag() {
         <ol className="grid md:grid-cols-3 gap-8 md:gap-10 mb-14">
           {STEPS.map(([t, d], i) => (
             <li key={t} className="border-t border-[#0B1A2A] pt-5">
-              <p className="text-[13px] text-[#5B6676] mb-2">{i + 1}단계</p>
+              <p className="text-[14px] text-[#5B6676] mb-2">{i + 1}단계</p>
               <p className="text-[17px] font-semibold text-[#0B1A2A] mb-2">{t}</p>
               <p className="text-[15px] leading-[1.7] text-[#5B6676]">{d}</p>
             </li>
@@ -1030,7 +1039,7 @@ export default function Rag() {
             </p>
             <p className="mt-3 text-[15px] text-[#AEB8C6]">
               <span className="line-through">정가 {won(COURSE.listPrice)}</span>
-              <span className="ml-3 inline-block rounded-sm bg-[#C8372D] text-white text-[13px] font-semibold px-2 py-0.5">50% 런칭 할인</span>
+              <span className="ml-3 inline-block rounded-sm bg-[#C8372D] text-white text-[14px] font-semibold px-2 py-0.5">50% 런칭 할인</span>
             </p>
             <p className="mt-2 text-[38px] md:text-[46px] font-black tracking-[-0.01em]" style={SERIF}>
               {won(COURSE.price)}
@@ -1038,7 +1047,7 @@ export default function Rag() {
             <p className="mt-2 text-[15px] text-[#AEB8C6]">
               {COURSE.sessions}, 정원 20명, 녹화본 링크와 교안 PDF 제공
             </p>
-            <p className="mt-1 text-[13px] text-[#8A94A3]">1기만 런칭가로 받고, 2기부터는 정가로 운영합니다.</p>
+            <p className="mt-1 text-[14px] text-[#6B7685]">1기만 런칭가로 받고, 2기부터는 정가로 운영합니다.</p>
           </div>
           <a
             href="#apply-form"
@@ -1059,7 +1068,7 @@ export default function Rag() {
             카카오톡 상담
           </a>
         </p>
-        <p className="mt-5 text-[13px] leading-[1.7] text-[#5B6676] max-w-[44em]">
+        <p className="mt-5 text-[14px] leading-[1.7] text-[#5B6676] max-w-[44em]">
           {COURSE.periodNote} 개강 전에 취소하면 전액 환불합니다. 강의가 시작된 뒤에는 환불되지 않습니다. 최소 인원이 모이지
           않아 폐강하면 전액 환불합니다.
         </p>
@@ -1085,7 +1094,7 @@ export default function Rag() {
             <details key={q} className="group border-b border-[#D5DAE1]">
               <summary className="list-none cursor-pointer py-5 flex items-center justify-between gap-6 text-[16px] font-semibold text-[#0B1A2A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C8372D]">
                 {q}
-                <span className="text-[#8A94A3] text-[20px] font-light transition-transform group-open:rotate-45" aria-hidden="true">
+                <span className="text-[#6B7685] text-[20px] font-light transition-transform group-open:rotate-45" aria-hidden="true">
                   +
                 </span>
               </summary>
@@ -1108,13 +1117,13 @@ export default function Rag() {
 
       {/* FOOTER */}
       <footer className="bg-[#08131F] text-[#8FA3B7]">
-        <div className="max-w-[1160px] mx-auto px-5 md:px-8 py-10 grid md:grid-cols-[1fr_auto] gap-8 text-[13px] leading-[1.9]">
+        <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-10 grid md:grid-cols-[1fr_auto] gap-8 text-[14px] leading-[1.9]">
           <div>
             <img src="/itscoding-logo-white.svg" alt="이츠코딩" className="h-7 w-auto mb-4" />
             <p>상호명 이츠코딩, 대표 박매일, 사업자등록번호 485-42-01156</p>
             <p>광주 서구 금호동 1110, 010-7504-1975, bitcocom@empas.com</p>
-            <p className="mt-3 text-[13px] font-semibold text-[#C9F2E8]">영향력 있는 개발자, AI로 일하는 기업</p>
-            <p className="mt-1 text-[12px] text-[#5F7286]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
+            <p className="mt-3 text-[14px] font-semibold text-[#C9F2E8]">영향력 있는 개발자, AI로 일하는 기업</p>
+            <p className="mt-1 text-[13px] text-[#5F7286]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
           </div>
           <div className="flex md:flex-col gap-4 md:gap-2 md:text-right">
             <a href="/" className="text-white hover:underline">
@@ -1136,7 +1145,7 @@ export default function Rag() {
       {/* 모바일 하단 신청 바 */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#D5DAE1] px-5 py-3 flex items-center justify-between gap-4">
         <div className="leading-tight">
-          <p className="text-[12px] text-[#8A94A3] line-through">정가 {won(COURSE.listPrice)}</p>
+          <p className="text-[13px] text-[#6B7685] line-through">정가 {won(COURSE.listPrice)}</p>
           <p className="text-[17px] font-bold text-[#C8372D]">1기 {won(COURSE.price)}</p>
         </div>
         <a href="#apply-form" onClick={openForm} className={`${primaryBtn} !bg-[#C8372D] hover:!bg-[#A82C23] !text-white px-6 py-3 text-[15px]`}>

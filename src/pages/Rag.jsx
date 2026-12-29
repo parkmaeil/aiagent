@@ -1,25 +1,4 @@
-import React, { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  Calendar,
-  CheckCircle2,
-  ChevronDown,
-  Clock,
-  Cpu,
-  Database,
-  FileText,
-  HardDrive,
-  Landmark,
-  Lock,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Server,
-  ShieldCheck,
-  Users,
-  Wallet,
-} from "lucide-react";
+import React, { useEffect } from "react";
 
 /* ------------------------------------------------------------------
  * 이 부분만 바꾸면 페이지 전체에 반영됩니다.
@@ -30,522 +9,395 @@ const FORM_URL = "";
 const APPLY_URL = FORM_URL || KAKAO_CHANNEL_URL;
 
 const COURSE = {
-  title: "비용 없는 사내망 RAG 구축",
-  period: "2027.01.12 ~ 2027.02.04",
-  periodNote: "임시 일정 · 확정 시 안내",
-  days: "매주 화 · 목",
-  time: "저녁 8:00 ~ 10:00 (회당 2시간)",
-  sessions: "4주 8회 · 총 16시간",
-  seats: "선착순 20명",
-  minSeats: 8,
+  cohort: "1기",
+  period: "2027년 1월 12일 – 2월 4일",
+  periodNote: "임시 일정이며, 확정되면 신청자께 따로 알려 드립니다.",
+  days: "매주 화요일, 목요일",
+  time: "저녁 8시 – 10시",
+  sessions: "4주 8회, 총 16시간",
+  seats: "20명 (최소 8명 개강)",
   price: 200000,
 };
 
 const won = (n) => n.toLocaleString("ko-KR") + "원";
 
-const STACK = [
-  "전자정부 표준프레임워크 5.1.0",
-  "Spring Boot 3.5",
-  "Spring AI 1.1.8",
-  "Ollama · qwen3-4b",
-  "ONNX 한국어 임베딩",
-  "Redis Stack 벡터 DB",
+const SPEC = [
+  ["기간", COURSE.period],
+  ["요일", COURSE.days],
+  ["시간", COURSE.time],
+  ["구성", COURSE.sessions],
+  ["정원", COURSE.seats],
+  ["방식", "실시간 온라인 라이브, 회차별 녹화본 제공"],
 ];
 
-const WHY = [
-  {
-    icon: <Wallet className="w-6 h-6 text-white" />,
-    color: "from-emerald-500 to-teal-500",
-    title: "API 비용 0원",
-    body: "답변은 Ollama 로컬 LLM, 임베딩은 ONNX 모델이 내 PC에서 처리합니다. 토큰 요금도, 외부 API 키도 필요 없습니다.",
-  },
-  {
-    icon: <Lock className="w-6 h-6 text-white" />,
-    color: "from-blue-500 to-indigo-500",
-    title: "사내망·폐쇄망에서 동작",
-    body: "사내 문서가 외부로 나가지 않습니다. 인터넷 PC에서 준비한 파일을 반입해 폐쇄망에 배포하는 절차까지 다룹니다.",
-  },
-  {
-    icon: <Landmark className="w-6 h-6 text-white" />,
-    color: "from-violet-500 to-purple-500",
-    title: "공공 표준 템플릿 그대로",
-    body: "전자정부 표준프레임워크가 공개한 RAG 템플릿(egovframe-ai-rag)을 열어 실행하고, 코드를 읽고, 직접 고칩니다.",
-  },
+const SESSIONS = [
+  { date: "1월 12일 화", title: "RAG와 사내망 구성도", desc: "오픈북 시험으로 보는 RAG, 꼭 알아야 할 용어 6개, 시스템 구성도 한 장" },
+  { date: "1월 14일 목", title: "개발 환경 점검과 로컬 LLM", desc: "JDK·Git·Docker·Python 점검, Ollama 설치와 모델 대화" },
+  { date: "1월 19일 화", title: "한국어 임베딩과 벡터 DB", desc: "ko-sroberta를 ONNX로 변환, Redis Stack 실행과 Redis Insight" },
+  { date: "1월 21일 목", title: "전자정부 RAG 템플릿 실행", desc: "IntelliJ로 템플릿 열기, pom.xml과 application.yml 읽기, 첫 질문" },
+  { date: "1월 26일 화", title: "문서가 지식이 되는 과정", desc: "md·docx·pdf·hwp·hwpx 읽기, 마스킹, 청크, 임베딩, 저장" },
+  { date: "1월 28일 목", title: "질문 처리와 검색 품질 진단", desc: "가드, 대화 메모리, 질문 압축, 벡터 검색을 로그로 따라가기" },
+  { date: "2월 2일 화", title: "답변 품질 개선", desc: "임계값, 검색 개수, 프롬프트를 바꿔 보고 전후를 비교" },
+  { date: "2월 4일 목", title: "폐쇄망 배포와 최종 발표", desc: "이미지와 모델을 반입해 배포, 우리 회사 문서로 만든 챗봇 발표" },
 ];
 
-const CURRICULUM = [
+const REASONS = [
   {
-    week: "1주",
-    items: [
-      { no: 1, title: "RAG와 사내망 구성도", desc: "오픈북 시험으로 보는 RAG, 용어 6개, 시스템 구성도 한 장" },
-      { no: 2, title: "개발 환경 점검 · 로컬 LLM", desc: "JDK·Git·Docker·Python 점검, Ollama 설치와 모델 대화" },
-    ],
+    title: "API 비용이 들지 않습니다",
+    body: "답변은 Ollama 로컬 LLM이, 임베딩은 ONNX 모델이 내 PC에서 처리합니다. 토큰 요금도 외부 API 키도 필요 없습니다.",
   },
   {
-    week: "2주",
-    items: [
-      { no: 3, title: "한국어 임베딩 · 벡터 DB", desc: "ko-sroberta를 ONNX로 변환, Redis Stack 실행과 Redis Insight" },
-      { no: 4, title: "전자정부 RAG 템플릿 실행", desc: "IntelliJ로 템플릿 열기, pom.xml·application.yml 읽기, 첫 질문" },
-    ],
+    title: "문서가 밖으로 나가지 않습니다",
+    body: "모든 구성 요소가 사내망 안에서 동작합니다. 인터넷 PC에서 준비한 파일을 반입해 폐쇄망에 배포하는 절차까지 다룹니다.",
   },
   {
-    week: "3주",
-    items: [
-      { no: 5, title: "문서가 지식이 되는 과정 (ETL)", desc: "리더 5종(md·docx·pdf·hwp·hwpx), 마스킹, 청크, 임베딩, 저장" },
-      { no: 6, title: "질문 처리와 검색 품질 진단", desc: "가드·대화 메모리·질문 압축·벡터 검색, 로그로 원인 찾기" },
-    ],
-  },
-  {
-    week: "4주",
-    items: [
-      { no: 7, title: "답변 품질 개선", desc: "임계값·검색 개수·프롬프트 조정, 수정 전후 비교 실험" },
-      { no: 8, title: "폐쇄망 배포 · 최종 발표", desc: "이미지·모델 반입과 배포, 우리 회사 문서로 만든 챗봇 발표" },
-    ],
+    title: "공공 표준 템플릿을 그대로 씁니다",
+    body: "전자정부 표준프레임워크가 공개한 RAG 템플릿(egovframe-ai-rag 5.1.0)을 열어 실행하고, 코드를 읽고, 직접 고칩니다.",
   },
 ];
 
-const TARGETS = [
+const FOR_WHOM = [
   "공공기관 프로젝트를 하는 SI 개발자",
-  "Java·Spring으로 사내 AI 챗봇을 만들어야 하는 개발자",
+  "Java와 Spring으로 사내 AI 챗봇을 만들어야 하는 개발자",
   "외부 API 없이 RAG를 도입하려는 사내 IT 담당자",
-  "Python RAG 강의만 보다가 Java로 구현하고 싶은 분",
+  "Python RAG 강의를 듣고 Java로 구현해 보고 싶은 분",
 ];
 
 const PREP = [
-  { icon: <Cpu className="w-5 h-5 text-emerald-600" />, label: "PC", value: "Windows 10(22H2 이상) 또는 11, GPU 없어도 됨" },
-  { icon: <Server className="w-5 h-5 text-emerald-600" />, label: "메모리", value: "RAM 16GB 이상 권장" },
-  { icon: <HardDrive className="w-5 h-5 text-emerald-600" />, label: "저장 공간", value: "여유 공간 30GB 이상" },
-  { icon: <FileText className="w-5 h-5 text-emerald-600" />, label: "선수 지식", value: "Java·Spring 기초 (Python은 몰라도 됨)" },
+  ["PC", "Windows 10(22H2 이상) 또는 11. GPU는 없어도 됩니다."],
+  ["메모리", "16GB 이상을 권장합니다."],
+  ["저장 공간", "30GB 이상 비워 두세요."],
+  ["선수 지식", "Java와 Spring 기초. Python은 몰라도 됩니다."],
+];
+
+const STEPS = [
+  ["신청서를 씁니다", "이름, 연락처, 이메일, 필요한 증빙(현금영수증 또는 세금계산서)을 적습니다."],
+  ["안내 메일을 받습니다", "24시간 안에 입금 계좌와 설치 점검표를 보내 드립니다."],
+  ["수강이 확정됩니다", "입금을 확인하면 확정 문자와 함께 증빙을 발행합니다."],
 ];
 
 const FAQ = [
-  {
-    q: "GPU가 없는 노트북에서도 되나요?",
-    a: "됩니다. 4B 크기 모델과 CPU용 ONNX 임베딩을 쓰도록 구성했습니다. 메모리는 16GB 이상을 권장합니다.",
-  },
-  {
-    q: "설치하다 막히면 어떻게 하나요?",
-    a: "첫 시간 전에 설치 점검표를 보내 드립니다. 막히는 부분은 카카오톡으로 미리 도와드려서 라이브 시간에는 실습에 집중합니다.",
-  },
-  {
-    q: "회사 교육비로 결제할 수 있나요?",
-    a: "사업자 계좌로 입금하시면 세금계산서 또는 현금영수증을 발행해 드립니다. 신청서에 회사명과 이메일을 적어 주세요.",
-  },
-  {
-    q: "라이브에 빠지면 다시 볼 수 있나요?",
-    a: "회차별 녹화본을 수강 기간 동안 다시 보실 수 있습니다.",
-  },
-  {
-    q: "인원이 모자라면 어떻게 되나요?",
-    a: `최소 ${COURSE.minSeats}명이 모이지 않으면 폐강하고, 낸 수강료는 전액 돌려드립니다.`,
-  },
+  ["GPU가 없는 노트북에서도 되나요?", "됩니다. 4B 크기 모델과 CPU용 ONNX 임베딩으로 구성했습니다. 메모리는 16GB 이상을 권장합니다."],
+  ["설치하다 막히면 어떻게 하나요?", "첫 시간 전에 설치 점검표를 보내 드리고, 막히는 부분은 카카오톡으로 미리 도와드립니다. 라이브 시간에는 실습에 집중합니다."],
+  ["회사 교육비로 결제할 수 있나요?", "사업자 계좌로 입금하시면 세금계산서 또는 현금영수증을 발행해 드립니다. 신청서에 회사명을 적어 주세요."],
+  ["라이브에 빠지면 다시 볼 수 있나요?", "회차별 녹화본을 수강 기간 동안 다시 보실 수 있습니다."],
+  ["인원이 모자라면 어떻게 되나요?", "최소 8명이 모이지 않으면 폐강하고, 낸 수강료는 전액 돌려드립니다."],
 ];
 
-const SectionTitle = ({ eyebrow, title, sub }) => (
-  <div className="text-center mb-10 md:mb-12">
-    <p className="text-xs md:text-sm font-bold tracking-widest text-emerald-600 mb-3">{eyebrow}</p>
-    <h2 className="text-2xl md:text-4xl font-black tracking-tight text-slate-800">{title}</h2>
-    {sub && <p className="mt-4 text-sm md:text-base text-slate-500 max-w-2xl mx-auto leading-relaxed">{sub}</p>}
-  </div>
-);
+const SERIF = { fontFamily: "'Noto Serif KR', serif" };
 
-const FaqItem = ({ q, a }) => {
-  const [open, setOpen] = useState(false);
+function Section({ id, label, children }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
-      >
-        <span className="font-bold text-slate-700 text-sm md:text-base">{q}</span>
-        <ChevronDown className={`w-5 h-5 text-slate-400 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-      {open && <p className="px-6 pb-5 text-sm text-slate-500 leading-relaxed">{a}</p>}
-    </div>
+    <section id={id} className="scroll-mt-20 border-t border-[#D5DAE1]">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24 grid md:grid-cols-[200px_1fr] gap-8 md:gap-16">
+        <h2 className="text-[15px] font-semibold text-[#0E1A2B] md:pt-2">{label}</h2>
+        <div>{children}</div>
+      </div>
+    </section>
   );
-};
+}
 
 export default function Rag() {
-  const [scrollY, setScrollY] = useState(0);
-
   useEffect(() => {
     const prevTitle = document.title;
     document.title = "비용 없는 사내망 RAG 구축 라이브 | 이츠코딩";
-    const onScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", onScroll);
+    const links = [
+      "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+      "https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap",
+    ].map((href) => {
+      const el = document.createElement("link");
+      el.rel = "stylesheet";
+      el.href = href;
+      document.head.appendChild(el);
+      return el;
+    });
     return () => {
       document.title = prevTitle;
-      window.removeEventListener("scroll", onScroll);
+      links.forEach((el) => el.remove());
     };
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-emerald-100 overflow-x-hidden">
+    <div
+      className="min-h-screen bg-white text-[#2A3545] antialiased"
+      style={{ fontFamily: "'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" }}
+    >
       {/* NAV */}
-      <nav
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-          scrollY > 50 ? "bg-white/90 backdrop-blur-xl border-b border-slate-200 shadow-sm" : "bg-transparent"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="/" className="flex items-center">
-            <img src="/logo4.png" alt="이츠코딩 로고" className="h-9 w-auto object-contain" />
+      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[#D5DAE1]">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+          <a href="/" aria-label="이츠코딩 홈">
+            <img src="/logo4.png" alt="이츠코딩" className="h-8 w-auto" />
           </a>
-          <div className="hidden md:flex items-center gap-2 text-[12px] text-slate-500">
-            <span>{COURSE.sessions}</span>
-            <span className="h-1 w-1 rounded-full bg-slate-300" />
-            <span>{COURSE.days} 저녁 라이브</span>
-            <span className="h-1 w-1 rounded-full bg-slate-300" />
-            <span>{COURSE.seats}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <a
-              href={KAKAO_CHANNEL_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#FEE500] bg-[#FEE500] text-[12px] font-semibold text-black shadow-sm hover:shadow-md transition"
-            >
-              <MessageCircle className="w-4 h-4" />
-              카카오톡 상담
+          <div className="flex items-center gap-6 text-[14px]">
+            <a href="#schedule" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">일정</a>
+            <a href="#apply" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">수강 안내</a>
+            <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="hidden sm:inline text-[#5B6676] hover:text-[#0E1A2B]">
+              문의
             </a>
             <a
               href={APPLY_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-[12px] font-bold hover:shadow-lg hover:shadow-emerald-500/30 transition"
+              className="px-4 py-2 rounded-md bg-[#0E1A2B] text-white font-semibold hover:bg-[#1B2C44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8F6A]"
             >
-              신청하기
-              <ArrowRight className="w-3 h-3" />
+              수강 신청
             </a>
           </div>
         </div>
       </nav>
 
       {/* HERO */}
-      <header className="relative pt-28 md:pt-36 pb-16 md:pb-24 px-6 bg-gradient-to-b from-emerald-50/70 via-white to-white">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-[1.25fr_1fr] gap-10 md:gap-14 items-center">
-          <div className="text-center md:text-left">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white border border-emerald-200 px-4 py-1.5 shadow-sm mb-6">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
-              <span className="text-[11px] md:text-xs font-semibold text-slate-600">
-                전자정부 표준프레임워크 RAG 템플릿 · 실시간 라이브
-              </span>
-            </div>
-            <h1 className="text-[28px] md:text-5xl font-black tracking-tighter leading-tight text-slate-800">
-              {COURSE.title}
-              <br />
-              <span className="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 bg-clip-text text-transparent">
-                라이브 4주 완성
-              </span>
-            </h1>
-            <p className="mt-5 text-sm md:text-lg text-slate-500 leading-relaxed max-w-xl mx-auto md:mx-0">
-              외부 API 없이, 사내 문서로 답하는 챗봇을 내 PC에 직접 세웁니다. 호텔 매뉴얼 예제로 시작해서 마지막 주에는
-              우리 회사 문서로 바꿔 봅니다.
-            </p>
-            <div className="mt-7 flex flex-wrap justify-center md:justify-start gap-2">
-              {STACK.map((s) => (
-                <span key={s} className="text-[11px] md:text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-full px-3 py-1">
-                  {s}
-                </span>
-              ))}
-            </div>
-            <div className="mt-8 flex flex-col sm:flex-row justify-center md:justify-start gap-3">
-              <a
-                href={APPLY_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 transition"
-              >
-                수강 신청하기
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#curriculum"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold hover:border-emerald-300 transition"
-              >
-                커리큘럼 보기
-              </a>
-            </div>
+      <header className="max-w-6xl mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-16 md:pb-24 grid lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-20 items-start">
+        <div>
+          <p className="text-[14px] text-[#5B6676] mb-6">
+            이츠코딩 라이브 {COURSE.cohort} <span className="text-[#0A8F6A]">●</span> 모집 중
+          </p>
+          <h1 className="text-[40px] leading-[1.22] md:text-[60px] md:leading-[1.16] font-bold text-[#0E1A2B] tracking-[-0.02em]" style={SERIF}>
+            비용 없는
+            <br />
+            사내망 RAG 구축
+          </h1>
+          <p className="mt-8 text-[17px] md:text-[19px] leading-[1.75] text-[#3B4656] max-w-[30em]">
+            외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 세웁니다. 호텔 매뉴얼
+            예제로 시작해 마지막 시간에는 우리 회사 문서로 바꿔 봅니다.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-6">
+            <a
+              href={APPLY_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="px-7 py-4 rounded-md bg-[#0E1A2B] text-white text-[16px] font-semibold hover:bg-[#1B2C44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8F6A]"
+            >
+              수강 신청하기
+            </a>
+            <a href="#schedule" className="text-[16px] text-[#0E1A2B] font-semibold underline underline-offset-[6px] decoration-[#B9C1CC] hover:decoration-[#0E1A2B]">
+              8회 일정 보기
+            </a>
           </div>
+        </div>
 
-          {/* 일정 카드 */}
-          <div className="rounded-3xl bg-white border border-slate-200 shadow-xl p-7 md:p-8">
-            <p className="text-xs font-bold tracking-widest text-emerald-600 mb-1">1기 모집</p>
-            <p className="text-xl md:text-2xl font-black text-slate-800">{COURSE.period}</p>
-            <p className="text-xs text-amber-600 font-semibold mt-1">{COURSE.periodNote}</p>
-            <div className="mt-6 space-y-3 text-sm">
-              <div className="flex items-center gap-3 text-slate-600">
-                <Calendar className="w-4 h-4 text-emerald-500" />
-                {COURSE.days} · {COURSE.sessions}
+        {/* 강의 명세 */}
+        <div className="border-t-2 border-[#0E1A2B]">
+          <dl>
+            {SPEC.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[88px_1fr] gap-4 py-4 border-b border-[#D5DAE1] text-[15px]">
+                <dt className="text-[#5B6676]">{k}</dt>
+                <dd className="text-[#0E1A2B] font-medium">{v}</dd>
               </div>
-              <div className="flex items-center gap-3 text-slate-600">
-                <Clock className="w-4 h-4 text-emerald-500" />
-                {COURSE.time}
-              </div>
-              <div className="flex items-center gap-3 text-slate-600">
-                <Users className="w-4 h-4 text-emerald-500" />
-                {COURSE.seats} · 최소 {COURSE.minSeats}명 개강
-              </div>
+            ))}
+            <div className="grid grid-cols-[88px_1fr] gap-4 pt-6 pb-2 items-baseline">
+              <dt className="text-[15px] text-[#5B6676]">수강료</dt>
+              <dd>
+                <span className="text-[34px] font-bold text-[#0E1A2B] tracking-[-0.01em]" style={SERIF}>
+                  {won(COURSE.price)}
+                </span>
+                <p className="mt-2 text-[13px] text-[#5B6676] leading-relaxed">
+                  계좌 입금. 현금영수증 또는 세금계산서를 발행합니다.
+                </p>
+              </dd>
             </div>
-            <div className="mt-6 pt-6 border-t border-slate-100 flex items-end justify-between">
-              <div>
-                <p className="text-xs text-slate-400">수강료</p>
-                <p className="text-2xl md:text-3xl font-black text-slate-800 whitespace-nowrap">{won(COURSE.price)}</p>
-              </div>
-              <p className="text-[11px] text-slate-400 text-right leading-relaxed">
-                계좌 입금
-                <br />
-                세금계산서·현금영수증
-              </p>
-            </div>
-          </div>
+          </dl>
+          <p className="mt-4 text-[13px] text-[#8A6A1F]">{COURSE.periodNote}</p>
         </div>
       </header>
 
       {/* WHY */}
-      <section className="py-16 md:py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <SectionTitle eyebrow="WHY" title="왜 사내망 RAG인가" sub="클라우드 AI를 쓸 수 없는 기관과 회사에서도 바로 쓸 수 있는 구성입니다." />
-          <div className="grid md:grid-cols-3 gap-6">
-            {WHY.map((w) => (
-              <div key={w.title} className="rounded-2xl bg-white border border-slate-200 p-7 shadow-sm hover:shadow-lg transition">
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${w.color} flex items-center justify-center shadow-lg mb-5`}>
-                  {w.icon}
-                </div>
-                <h3 className="text-lg font-black text-slate-800 mb-2">{w.title}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed">{w.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT YOU BUILD */}
-      <section className="py-16 md:py-20 px-6 bg-slate-50">
-        <div className="max-w-6xl mx-auto">
-          <SectionTitle eyebrow="WHAT YOU BUILD" title="강의가 끝나면 내 PC에 이것이 돌아갑니다" />
-          <div className="grid md:grid-cols-[1fr_auto_1.3fr_auto_1fr] gap-4 items-center">
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 text-center">
-              <FileText className="w-8 h-8 text-slate-400 mx-auto mb-3" />
-              <p className="font-bold text-slate-700">사내 문서 폴더</p>
-              <p className="text-xs text-slate-400 mt-1">md · docx · pdf · hwp · hwpx</p>
+      <Section label="왜 이 구성인가">
+        <div className="grid md:grid-cols-3 gap-10 md:gap-12">
+          {REASONS.map((r) => (
+            <div key={r.title}>
+              <h3 className="text-[20px] leading-[1.45] font-bold text-[#0E1A2B] mb-3" style={SERIF}>
+                {r.title}
+              </h3>
+              <p className="text-[15px] leading-[1.8] text-[#4A5566]">{r.body}</p>
             </div>
-            <ArrowRight className="hidden md:block w-6 h-6 text-slate-300 mx-auto" />
-            <div className="rounded-2xl bg-white border-2 border-emerald-300 p-6 text-center shadow-lg">
-              <Server className="w-8 h-8 text-emerald-500 mx-auto mb-3" />
-              <p className="font-black text-slate-800">전자정부 RAG 애플리케이션</p>
-              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                문서 처리(ETL) → 임베딩 → 저장
+          ))}
+        </div>
+      </Section>
+
+      {/* SYSTEM */}
+      <Section label="완성하는 시스템">
+        <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-10">
+          강의가 끝나면 아래 구성이 내 PC에서 돌아갑니다. 세 부품 모두 무료이고, 사내 서버로 그대로 옮길 수 있습니다.
+        </p>
+        <div className="border border-[#C9D0DA] rounded-md">
+          <div className="grid md:grid-cols-[1fr_1.4fr_1fr] divide-y md:divide-y-0 md:divide-x divide-[#D5DAE1]">
+            <div className="p-6">
+              <p className="text-[13px] text-[#5B6676] mb-2">입력</p>
+              <p className="font-semibold text-[#0E1A2B]">사내 문서 폴더</p>
+              <p className="text-[14px] text-[#5B6676] mt-1">md, docx, pdf, hwp, hwpx</p>
+            </div>
+            <div className="p-6 bg-[#F4F6F9]">
+              <p className="text-[13px] text-[#5B6676] mb-2">애플리케이션</p>
+              <p className="font-semibold text-[#0E1A2B]">전자정부 RAG 템플릿 5.1.0</p>
+              <p className="text-[14px] text-[#5B6676] mt-1 leading-relaxed">
+                Spring Boot 3.5, Spring AI 1.1.8
                 <br />
-                질문 → 검색 → 답변 생성
+                문서 처리, 임베딩, 검색, 답변 생성
               </p>
             </div>
-            <ArrowRight className="hidden md:block w-6 h-6 text-slate-300 mx-auto" />
-            <div className="grid gap-3">
-              <div className="rounded-2xl bg-white border border-slate-200 p-4 flex items-center gap-3">
-                <Cpu className="w-6 h-6 text-violet-500" />
-                <div>
-                  <p className="font-bold text-slate-700 text-sm">Ollama 로컬 LLM</p>
-                  <p className="text-xs text-slate-400">답변 생성</p>
-                </div>
-              </div>
-              <div className="rounded-2xl bg-white border border-slate-200 p-4 flex items-center gap-3">
-                <Database className="w-6 h-6 text-rose-500" />
-                <div>
-                  <p className="font-bold text-slate-700 text-sm">Redis Stack</p>
-                  <p className="text-xs text-slate-400">벡터 검색 · 대화 기록</p>
-                </div>
-              </div>
+            <div className="p-6">
+              <p className="text-[13px] text-[#5B6676] mb-2">로컬 부품</p>
+              <p className="font-semibold text-[#0E1A2B]">Ollama (qwen3-4b)</p>
+              <p className="text-[14px] text-[#5B6676] mt-1">답변 생성</p>
+              <p className="font-semibold text-[#0E1A2B] mt-4">Redis Stack</p>
+              <p className="text-[14px] text-[#5B6676] mt-1">벡터 검색과 대화 기록</p>
+              <p className="font-semibold text-[#0E1A2B] mt-4">ko-sroberta (ONNX)</p>
+              <p className="text-[14px] text-[#5B6676] mt-1">한국어 임베딩</p>
             </div>
           </div>
-          <p className="text-center text-xs text-slate-400 mt-6">모든 구성 요소가 내 PC(또는 사내 서버) 안에서만 동작합니다.</p>
         </div>
-      </section>
+      </Section>
 
-      {/* CURRICULUM */}
-      <section id="curriculum" className="py-16 md:py-20 px-6 scroll-mt-20">
-        <div className="max-w-5xl mx-auto">
-          <SectionTitle
-            eyebrow="CURRICULUM"
-            title="4주 8회 커리큘럼"
-            sub="매 회차 실습이 이어집니다. 앞 회차에서 만든 환경 위에 다음 회차를 쌓습니다."
-          />
-          <div className="space-y-6">
-            {CURRICULUM.map((w) => (
-              <div key={w.week} className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-                <div className="px-6 py-3 bg-slate-800 text-white text-sm font-bold">{w.week}</div>
-                <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100">
-                  {w.items.map((it) => (
-                    <div key={it.no} className="p-6 flex gap-4">
-                      <span className="w-9 h-9 shrink-0 rounded-xl bg-emerald-50 text-emerald-600 font-black flex items-center justify-center">
-                        {it.no}
-                      </span>
-                      <div>
-                        <p className="font-bold text-slate-800">{it.title}</p>
-                        <p className="text-sm text-slate-500 mt-1 leading-relaxed">{it.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+      {/* SCHEDULE */}
+      <Section id="schedule" label="8회 일정">
+        <ol className="border-t-2 border-[#0E1A2B]">
+          {SESSIONS.map((s, i) => (
+            <li key={s.date} className="grid grid-cols-[40px_1fr] md:grid-cols-[56px_120px_1fr] gap-x-4 gap-y-1 py-6 border-b border-[#D5DAE1]">
+              <span className="text-[22px] font-bold text-[#0A8F6A] leading-none pt-1" style={SERIF}>
+                {i + 1}
+              </span>
+              <span className="text-[14px] text-[#5B6676] md:pt-1 col-start-2 md:col-start-auto">{s.date}</span>
+              <div className="col-start-2 md:col-start-auto">
+                <p className="text-[17px] font-semibold text-[#0E1A2B]">{s.title}</p>
+                <p className="text-[15px] leading-[1.7] text-[#5B6676] mt-1">{s.desc}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-5 text-[13px] text-[#5B6676]">매회 저녁 8시 – 10시. 앞 회차에서 만든 환경 위에 다음 회차를 쌓습니다.</p>
+      </Section>
 
-      {/* TARGET & PREP */}
-      <section className="py-16 md:py-20 px-6 bg-slate-50">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
-          <div className="rounded-3xl bg-white border border-slate-200 p-8">
-            <h3 className="text-xl font-black text-slate-800 mb-6">이런 분께 맞습니다</h3>
+      {/* FOR WHOM & PREP */}
+      <Section label="수강 대상과 준비물">
+        <div className="grid md:grid-cols-2 gap-12">
+          <div>
+            <h3 className="text-[18px] font-bold text-[#0E1A2B] mb-5" style={SERIF}>
+              이런 분께 맞습니다
+            </h3>
             <ul className="space-y-3">
-              {TARGETS.map((t) => (
-                <li key={t} className="flex items-start gap-3 text-sm md:text-base text-slate-600">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+              {FOR_WHOM.map((t) => (
+                <li key={t} className="text-[15px] leading-[1.7] text-[#3B4656] pl-5 relative">
+                  <span className="absolute left-0 top-[0.7em] w-2 h-px bg-[#0A8F6A]" />
                   {t}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-3xl bg-white border border-slate-200 p-8">
-            <h3 className="text-xl font-black text-slate-800 mb-6">준비물</h3>
-            <ul className="space-y-4">
-              {PREP.map((p) => (
-                <li key={p.label} className="flex items-start gap-3">
-                  <span className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">{p.icon}</span>
-                  <div>
-                    <p className="text-xs text-slate-400">{p.label}</p>
-                    <p className="text-sm md:text-base text-slate-700 font-semibold">{p.value}</p>
-                  </div>
-                </li>
+          <div>
+            <h3 className="text-[18px] font-bold text-[#0E1A2B] mb-5" style={SERIF}>
+              준비물
+            </h3>
+            <dl className="border-t border-[#D5DAE1]">
+              {PREP.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[88px_1fr] gap-4 py-3 border-b border-[#D5DAE1] text-[15px]">
+                  <dt className="text-[#5B6676]">{k}</dt>
+                  <dd className="text-[#2A3545]">{v}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* INSTRUCTOR */}
-      <section className="py-16 md:py-20 px-6">
-        <div className="max-w-5xl mx-auto">
-          <SectionTitle eyebrow="INSTRUCTOR" title="강사 소개" />
-          <div className="rounded-3xl bg-white border border-slate-200 p-8 md:p-10 shadow-xl flex flex-col md:flex-row gap-8 items-start">
-            <div className="w-40 h-40 rounded-3xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 mx-auto md:mx-0">
-              <img src="/park.jpg" alt="박매일 강사" className="w-full h-full object-cover" />
-            </div>
-            <div className="flex-1">
-              <h4 className="text-lg font-bold text-slate-800">박매일 (이츠코딩 대표)</h4>
-              <p className="text-sm text-slate-500 font-semibold mb-4">Backend · Spring AI Specialist</p>
-              <p className="text-sm md:text-base text-slate-600 leading-relaxed">
-                실무와 교육 현장을 20년 이상 오가며 Java·Spring 기반 백엔드 교육을 진행해 왔습니다. Spring AI 교재 저자이며,
-                인프런·패스트캠퍼스에서 Java, Spring, Spring AI 강의를 운영하고 있습니다. 이번 과정은 전자정부 표준프레임워크
-                RAG 템플릿을 사내망 환경에서 끝까지 돌려 본 실습 원고를 바탕으로 진행합니다.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <a
-                  href="https://www.inflearn.com/search?s=%EB%B0%95%EB%A7%A4%EC%9D%BC"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs font-bold text-violet-600 bg-violet-50 border border-violet-200 rounded-full px-3 py-1.5 hover:bg-violet-100"
-                >
-                  인프런 강의
-                </a>
-                <a
-                  href="https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs font-bold text-violet-600 bg-violet-50 border border-violet-200 rounded-full px-3 py-1.5 hover:bg-violet-100"
-                >
-                  패스트캠퍼스 강의
-                </a>
-                <a
-                  href="/"
-                  className="text-xs font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1.5 hover:bg-emerald-100"
-                >
-                  AI 에이전트 부트캠프
-                </a>
-              </div>
+      <Section label="강사">
+        <div className="grid sm:grid-cols-[160px_1fr] gap-8 items-start">
+          <img src="/park.jpg" alt="박매일 강사" className="w-40 h-40 object-cover rounded-md grayscale-[20%]" />
+          <div>
+            <p className="text-[22px] font-bold text-[#0E1A2B]" style={SERIF}>
+              박매일
+            </p>
+            <p className="text-[14px] text-[#5B6676] mt-1">이츠코딩 대표, Spring AI 교재 저자</p>
+            <p className="mt-5 text-[15px] leading-[1.8] text-[#3B4656] max-w-[36em]">
+              20년 넘게 실무와 교육 현장을 오가며 Java와 Spring 백엔드를 가르쳐 왔습니다. 인프런과 패스트캠퍼스에서 Java, Spring,
+              Spring AI 강의를 운영하고 있습니다. 이번 과정은 전자정부 RAG 템플릿을 사내망 환경에서 끝까지 돌려 본 실습 원고로
+              진행합니다.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+              <a href="https://www.inflearn.com/search?s=%EB%B0%95%EB%A7%A4%EC%9D%BC" target="_blank" rel="noreferrer" className="text-[#0E1A2B] underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]">
+                인프런 강의
+              </a>
+              <a href="https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC" target="_blank" rel="noreferrer" className="text-[#0E1A2B] underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]">
+                패스트캠퍼스 강의
+              </a>
+              <a href="/" className="text-[#0E1A2B] underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]">
+                AI 에이전트 부트캠프
+              </a>
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* PRICE & HOW TO APPLY */}
-      <section className="py-16 md:py-20 px-6 bg-gradient-to-b from-emerald-50/60 to-white">
-        <div className="max-w-4xl mx-auto">
-          <SectionTitle eyebrow="APPLY" title="수강 신청 방법" />
-          <div className="grid md:grid-cols-3 gap-4 mb-8">
-            {[
-              { n: "1", t: "신청서 작성", d: "신청 버튼을 눌러 이름, 연락처, 이메일, 증빙(현금영수증·세금계산서)을 적습니다." },
-              { n: "2", t: "안내 메일 · 입금", d: "24시간 안에 입금 계좌와 설치 점검표를 메일로 보내 드립니다." },
-              { n: "3", t: "확정 · 증빙 발행", d: "입금 확인 후 수강 확정 문자와 함께 현금영수증 또는 세금계산서를 발행합니다." },
-            ].map((s) => (
-              <div key={s.n} className="rounded-2xl bg-white border border-slate-200 p-6">
-                <p className="text-3xl font-black text-emerald-500 mb-2">{s.n}</p>
-                <p className="font-bold text-slate-800 mb-1">{s.t}</p>
-                <p className="text-sm text-slate-500 leading-relaxed">{s.d}</p>
-              </div>
-            ))}
+      {/* APPLY */}
+      <Section id="apply" label="수강 안내">
+        <ol className="grid md:grid-cols-3 gap-8 md:gap-10 mb-14">
+          {STEPS.map(([t, d], i) => (
+            <li key={t} className="border-t border-[#0E1A2B] pt-5">
+              <p className="text-[13px] text-[#5B6676] mb-2">{i + 1}단계</p>
+              <p className="text-[17px] font-semibold text-[#0E1A2B] mb-2">{t}</p>
+              <p className="text-[15px] leading-[1.7] text-[#5B6676]">{d}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="bg-[#0E1A2B] text-white rounded-md px-8 py-10 md:px-12 md:py-12 grid md:grid-cols-[1fr_auto] gap-8 items-center">
+          <div>
+            <p className="text-[15px] text-[#AEB8C6]">
+              {COURSE.cohort}, {COURSE.period}
+            </p>
+            <p className="mt-2 text-[36px] md:text-[42px] font-bold tracking-[-0.01em]" style={SERIF}>
+              {won(COURSE.price)}
+            </p>
+            <p className="mt-2 text-[15px] text-[#AEB8C6]">{COURSE.sessions}, 정원 20명, 녹화본 제공</p>
           </div>
-          <div className="rounded-3xl bg-slate-800 text-white p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <p className="text-emerald-300 text-xs font-bold tracking-widest mb-2">1기 · {COURSE.period}</p>
-              <p className="text-2xl md:text-3xl font-black">{won(COURSE.price)}</p>
-              <p className="text-sm text-slate-300 mt-2">
-                {COURSE.sessions} · {COURSE.seats} · 녹화본 제공
-              </p>
-            </div>
-            <a
-              href={APPLY_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-900 font-black hover:-translate-y-0.5 transition"
-            >
-              수강 신청하기
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-          <p className="text-xs text-slate-400 mt-4 leading-relaxed">
-            환불: 개강 전 취소 시 전액 환불, 개강 후에는 남은 회차 비율만큼 환불합니다. 최소 인원 미달로 폐강되면 전액 환불합니다.
-          </p>
+          <a
+            href={APPLY_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="justify-self-start md:justify-self-end px-8 py-4 rounded-md bg-white text-[#0E1A2B] text-[16px] font-semibold hover:bg-[#E9EEF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00C897]"
+          >
+            수강 신청하기
+          </a>
         </div>
-      </section>
+        <p className="mt-5 text-[13px] leading-[1.7] text-[#5B6676] max-w-[44em]">
+          개강 전에 취소하면 전액 환불합니다. 개강 후에는 남은 회차 비율만큼 환불합니다. 최소 인원이 모이지 않아 폐강하면 전액
+          환불합니다.
+        </p>
+      </Section>
 
       {/* FAQ */}
-      <section className="py-16 md:py-20 px-6">
-        <div className="max-w-3xl mx-auto">
-          <SectionTitle eyebrow="FAQ" title="자주 묻는 질문" />
-          <div className="space-y-3">
-            {FAQ.map((f) => (
-              <FaqItem key={f.q} q={f.q} a={f.a} />
-            ))}
-          </div>
+      <Section label="자주 묻는 질문">
+        <div className="border-t border-[#D5DAE1]">
+          {FAQ.map(([q, a]) => (
+            <details key={q} className="group border-b border-[#D5DAE1]">
+              <summary className="list-none cursor-pointer py-5 flex items-center justify-between gap-6 text-[16px] font-semibold text-[#0E1A2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A8F6A]">
+                {q}
+                <span className="text-[#8A94A3] text-[20px] font-light transition-transform group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p className="pb-6 -mt-1 text-[15px] leading-[1.8] text-[#4A5566] max-w-[40em]">{a}</p>
+            </details>
+          ))}
         </div>
-      </section>
+      </Section>
 
       {/* FOOTER */}
-      <footer className="py-12 px-6 border-t border-slate-200 bg-slate-50">
-        <div className="max-w-6xl mx-auto text-center">
-          <img src="/logo.png" alt="이츠코딩 로고" className="h-16 w-auto object-contain mx-auto mb-6" />
-          <div className="flex items-center justify-center gap-4 md:gap-6 mb-8 text-sm">
-            <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-slate-500 hover:text-emerald-600 flex items-center gap-1.5">
-              <MessageCircle className="w-4 h-4" />
+      <footer className="border-t border-[#D5DAE1] bg-[#F4F6F9]">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-12 grid md:grid-cols-[1fr_auto] gap-8 text-[13px] text-[#5B6676] leading-[1.9]">
+          <div>
+            <img src="/logo4.png" alt="이츠코딩" className="h-7 w-auto mb-4" />
+            <p>상호명 이츠코딩, 대표 박매일, 사업자등록번호 485-42-01156</p>
+            <p>광주 서구 금호동 1110, 010-7504-1975, bitcocom@empas.com</p>
+            <p className="mt-3 text-[12px] text-[#8A94A3]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
+          </div>
+          <div className="flex md:flex-col gap-4 md:gap-2 md:text-right">
+            <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[#0E1A2B] hover:underline">
               카카오톡 상담
             </a>
-            <span className="text-slate-300">|</span>
-            <a href="mailto:bitcocom@empas.com" className="text-slate-500 hover:text-emerald-600 flex items-center gap-1.5">
-              <Mail className="w-4 h-4" />
+            <a href="mailto:bitcocom@empas.com" className="text-[#0E1A2B] hover:underline">
               이메일 문의
             </a>
-          </div>
-          <div className="border-t border-slate-200 pt-8 text-[11px] md:text-xs text-slate-400 leading-relaxed space-y-1">
-            <p>상호명 이츠코딩 | 대표 박매일 | 사업자등록번호 485-42-01156</p>
-            <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-              <span className="inline-flex items-center gap-1"><Phone className="w-3 h-3" />010-7504-1975</span>
-              <span className="inline-flex items-center gap-1"><Mail className="w-3 h-3" />bitcocom@empas.com</span>
-              <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3" />광주 서구 금호동 1110</span>
-            </p>
-            <p className="pt-4 tracking-[0.15em] uppercase text-[10px]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
           </div>
         </div>
       </footer>

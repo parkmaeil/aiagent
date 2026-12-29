@@ -588,6 +588,7 @@ export default function Rag() {
         <style>{`
           @keyframes rg-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
           .rg-draw rect, .rg-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rg-draw 1.6s cubic-bezier(.65,0,.35,1) .2s forwards; }
+          .rg-draw .rg-d2 { animation-delay: .9s; } .rg-draw .rg-d3 { animation-delay: 1.1s; } .rg-draw .rg-d4 { animation-delay: 1.3s; }
           @media (prefers-reduced-motion: reduce) { .rg-draw rect, .rg-draw path { animation: none; stroke-dashoffset: 0; } }
         `}</style>
         <div
@@ -604,6 +605,11 @@ export default function Rag() {
             </linearGradient>
           </defs>
           <rect x="6" y="6" width="708" height="468" rx="234" stroke="url(#rgStroke)" strokeWidth="2" pathLength="1" />
+          <g stroke="url(#rgStroke)" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" opacity=".55">
+            <path className="rg-d2" d="M246 148 L134 240 L246 332" pathLength="1" />
+            <path className="rg-d3" d="M408 108 L312 372" pathLength="1" />
+            <path className="rg-d4" d="M474 148 L586 240 L474 332" pathLength="1" />
+          </g>
         </svg>
 
         <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-12 md:pb-14 grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-14 items-center">

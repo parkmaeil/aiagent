@@ -716,31 +716,29 @@ export default function Home() {
 
       {/* HISTORY */}
       <section id="history" className="scroll-mt-20 max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
-        <SectionHead title="이츠코딩 히스토리" sub="현장 개발자에서 교육센터, 학교, 그리고 이츠코딩까지" />
-        <div className="space-y-12">
-          {HISTORY.map((g, gi) => (
-            <div key={g.era} className="grid md:grid-cols-[240px_1fr] gap-x-10 gap-y-4">
-              <div className="md:sticky md:top-24 self-start">
-                <p className="text-[15px] font-black tabular-nums text-[#2EC4B6]">{g.range}</p>
-                <p className={`mt-1 text-[21px] font-black leading-snug ${gi === 0 ? "text-[#0B1A2A]" : "text-[#3B4656]"}`}>{g.era}</p>
-              </div>
-              <ol className="relative border-l-2 border-[#D5DDE3] pl-7 space-y-5">
-                {g.items.map(([y, t], i) => (
-                  <li key={y + i} className="relative">
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -left-[35px] top-[7px] h-3 w-3 rounded-full border-2 border-white ${
-                        gi === 0 && i === 0 ? "bg-[#2EC4B6] ring-4 ring-[#2EC4B6]/25" : "bg-[#8A94A3]"
-                      }`}
-                    />
-                    <p className="text-[13px] font-bold tabular-nums text-[#5B6676]">{y}</p>
-                    <p className="mt-0.5 text-[15.5px] leading-[1.65] text-[#1E2A3A]">{t}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
-        </div>
+        <SectionHead title="이츠코딩 히스토리" sub="현장 개발자에서 교육센터, 학교를 거쳐 콘텐츠 개발과 기업 컨설팅까지" />
+        <HistoryGroup g={HISTORY[0]} current />
+        <details className="group mt-12">
+          <summary className="list-none cursor-pointer flex items-center justify-between gap-4 rounded-xl border border-[#D5DDE3] bg-white px-6 py-5 hover:border-[#0B1A2A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2EC4B6]">
+            <span>
+              <span className="block text-[17px] font-bold">이전 이력 더 보기</span>
+              <span className="mt-1 block text-[14px] text-[#5B6676]">
+                {HISTORY[HISTORY.length - 1].range.split(" – ")[0]}년부터: {HISTORY.slice(1).reverse().map((g) => g.era).join(", ")}
+              </span>
+            </span>
+            <span
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#D5DDE3] text-[24px] leading-none font-light text-[#3B4656] transition-transform group-open:rotate-45"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </summary>
+          <div className="mt-12 space-y-12">
+            {HISTORY.slice(1).map((g) => (
+              <HistoryGroup key={g.era} g={g} />
+            ))}
+          </div>
+        </details>
       </section>
 
       {/* B2B */}
@@ -978,6 +976,31 @@ function InquiryForm({ onClose }) {
         {status === "sending" ? "보내는 중" : "문의서 보내기"}
       </button>
     </form>
+  );
+}
+
+function HistoryGroup({ g, current = false }) {
+  return (
+    <div className="grid md:grid-cols-[240px_1fr] gap-x-10 gap-y-4">
+      <div className="md:sticky md:top-24 self-start">
+        <p className="text-[15px] font-black tabular-nums text-[#2EC4B6]">{g.range}</p>
+        <p className={`mt-1 text-[21px] font-black leading-snug ${current ? "text-[#0B1A2A]" : "text-[#3B4656]"}`}>{g.era}</p>
+      </div>
+      <ol className="relative border-l-2 border-[#D5DDE3] pl-7 space-y-5">
+        {g.items.map(([y, t], i) => (
+          <li key={y + i} className="relative">
+            <span
+              aria-hidden="true"
+              className={`absolute -left-[35px] top-[7px] h-3 w-3 rounded-full border-2 border-white ${
+                current && i === 0 ? "bg-[#2EC4B6] ring-4 ring-[#2EC4B6]/25" : "bg-[#8A94A3]"
+              }`}
+            />
+            <p className="text-[13px] font-bold tabular-nums text-[#5B6676]">{y}</p>
+            <p className="mt-0.5 text-[15.5px] leading-[1.65] text-[#1E2A3A]">{t}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 

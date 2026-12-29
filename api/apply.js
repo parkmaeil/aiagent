@@ -11,8 +11,8 @@
  *                   이때 받는 메일은 Resend 가입 메일과 같아야 합니다.
  */
 
-const MAX = { name: 40, phone: 30, email: 120, company: 80, bizNo: 20, receipt: 20, message: 1000 };
-const RECEIPTS = ["현금영수증", "세금계산서", "필요 없음"];
+const MAX = { name: 40, phone: 30, email: 120, region: 40, receipt: 20, message: 1000 };
+const RECEIPTS = ["현금영수증", "필요 없음"];
 
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -33,9 +33,8 @@ export default async function handler(req, res) {
     name: clean(body.name, MAX.name),
     phone: clean(body.phone, MAX.phone),
     email: clean(body.email, MAX.email),
-    company: clean(body.company, MAX.company),
+    region: clean(body.region, MAX.region),
     receipt: clean(body.receipt, MAX.receipt),
-    bizNo: clean(body.bizNo, MAX.bizNo),
     message: String(body.message ?? "").trim().slice(0, MAX.message),
     agree: body.agree === true,
   };
@@ -44,8 +43,8 @@ export default async function handler(req, res) {
   if (!data.name) problems.push("이름");
   if (!/^[0-9+\-\s()]{9,}$/.test(data.phone)) problems.push("연락처");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) problems.push("이메일");
-  if (!RECEIPTS.includes(data.receipt)) problems.push("증빙");
-  if (data.receipt === "세금계산서" && !data.bizNo) problems.push("사업자등록번호");
+  if (!data.region) problems.push("지역");
+  if (!RECEIPTS.includes(data.receipt)) problems.push("현금영수증 선택");
   if (!data.agree) problems.push("개인정보 수집·이용 동의");
   if (problems.length) {
     return res.status(400).json({ ok: false, error: `${problems.join(", ")}을(를) 확인해 주세요.` });
@@ -65,9 +64,8 @@ export default async function handler(req, res) {
     ["이름", data.name],
     ["연락처", data.phone],
     ["이메일", data.email],
-    ["회사명", data.company || "-"],
-    ["증빙", data.receipt],
-    ["사업자등록번호", data.bizNo || "-"],
+    ["지역", data.region],
+    ["현금영수증", data.receipt === "현금영수증" ? `발행 (${data.phone})` : "필요 없음"],
     ["문의", data.message || "-"],
     ["접수 시각", at],
   ];

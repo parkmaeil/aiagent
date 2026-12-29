@@ -166,15 +166,15 @@ const BENEFITS = [
 ];
 
 const STEPS = [
-  ["신청서를 씁니다", "이름, 연락처, 이메일, 필요한 증빙(현금영수증 또는 세금계산서)을 적습니다."],
+  ["신청서를 씁니다", "이름, 연락처, 이메일, 지역을 적고 현금영수증이 필요한지 고릅니다."],
   ["안내 메일을 받습니다", "24시간 안에 입금 계좌와 설치 점검표를 보내 드립니다."],
-  ["수강이 확정됩니다", "입금을 확인하면 확정 문자와 함께 증빙을 발행합니다."],
+  ["수강이 확정됩니다", "입금을 확인하면 확정 문자를 보내고, 적어 주신 전화번호로 현금영수증을 발행합니다."],
 ];
 
 const FAQ = [
   ["GPU가 없는 노트북에서도 되나요?", "됩니다. 위 채팅 화면도 GPU 없이 4B 크기 모델로 돌린 결과입니다. 메모리는 16GB 이상을 권장합니다."],
   ["설치하다 막히면 어떻게 하나요?", "첫 시간 전에 설치 점검표를 보내 드리고, 막히는 부분은 카카오톡으로 미리 도와드립니다. 라이브 시간에는 실습에 집중합니다."],
-  ["회사 교육비로 결제할 수 있나요?", "사업자 계좌로 입금하시면 세금계산서 또는 현금영수증을 발행해 드립니다. 신청서에 회사명을 적어 주세요."],
+  ["현금영수증은 어떻게 받나요?", "신청서에서 현금영수증을 고르시면, 입금을 확인한 뒤 신청서에 적은 전화번호로 발행해 드립니다."],
   ["라이브에 빠지면 다시 볼 수 있나요?", "회차별 녹화본을 수강 기간 동안 다시 보실 수 있습니다."],
   ["인원이 모자라면 어떻게 되나요?", "최소 8명이 모이지 않으면 폐강하고, 낸 수강료는 전액 돌려드립니다."],
 ];
@@ -301,7 +301,7 @@ function LiveChat() {
 
 /* 수강 신청서: 제출하면 /api/apply 가 강사 메일로 보냅니다 */
 function ApplyForm({ onClose }) {
-  const [f, setF] = useState({ name: "", phone: "", email: "", company: "", receipt: "현금영수증", bizNo: "", message: "", agree: false, website: "" });
+  const [f, setF] = useState({ name: "", phone: "", email: "", region: "", receipt: "현금영수증", message: "", agree: false, website: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | done | error
   const [error, setError] = useState("");
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
@@ -369,28 +369,23 @@ function ApplyForm({ onClose }) {
           <input className={field} type="email" value={f.email} onChange={set("email")} required maxLength={120} autoComplete="email" placeholder="hong@example.com" />
         </label>
         <label className={label}>
-          회사명 (선택)
-          <input className={field} value={f.company} onChange={set("company")} maxLength={80} autoComplete="organization" placeholder="회사 교육비로 결제하실 때" />
+          주소 (지역) *
+          <input className={field} value={f.region} onChange={set("region")} required maxLength={40} autoComplete="address-level1" placeholder="예: 광주 서구, 서울 강남구" />
         </label>
       </div>
 
       <fieldset className="mt-6">
-        <legend className={label}>증빙 *</legend>
+        <legend className={label}>현금영수증 *</legend>
         <div className="mt-3 flex flex-wrap gap-3">
-          {["현금영수증", "세금계산서", "필요 없음"].map((r) => (
+          {["현금영수증", "필요 없음"].map((r) => (
             <label key={r} className={`cursor-pointer rounded-md border px-4 py-2.5 text-[15px] ${f.receipt === r ? "border-[#0E1A2B] bg-[#0E1A2B] text-white" : "border-[#C9D0DA] text-[#2A3545]"}`}>
               <input type="radio" name="receipt" value={r} checked={f.receipt === r} onChange={set("receipt")} className="sr-only" />
               {r}
             </label>
           ))}
         </div>
+        <p className="mt-2 text-[13px] text-[#5B6676]">현금영수증은 입금을 확인한 뒤 위에 적은 전화번호로 발행합니다.</p>
       </fieldset>
-      {f.receipt === "세금계산서" && (
-        <label className={`${label} mt-5`}>
-          사업자등록번호 *
-          <input className={field} value={f.bizNo} onChange={set("bizNo")} required maxLength={20} placeholder="000-00-00000" />
-        </label>
-      )}
 
       <label className={`${label} mt-6`}>
         궁금한 점 (선택)
@@ -408,8 +403,8 @@ function ApplyForm({ onClose }) {
       <div className="mt-7 rounded-md bg-[#F4F6F9] px-5 py-4 text-[13px] leading-[1.7] text-[#4A5566]">
         <p className="font-semibold text-[#0E1A2B]">개인정보 수집·이용 안내</p>
         <p className="mt-1">
-          수집 항목: 이름, 연락처, 이메일, 회사명, 사업자등록번호. 이용 목적: 수강 신청 접수, 입금과 증빙 안내, 강의 운영 연락. 보유 기간:
-          과정 종료 후 1년 (세금 증빙 기록은 관련 법령이 정한 기간). 동의하지 않으실 수 있으며, 이 경우 신청이 접수되지 않습니다.
+          수집 항목: 이름, 연락처, 이메일, 지역. 이용 목적: 수강 신청 접수, 입금 안내와 현금영수증 발행, 강의 운영 연락. 보유 기간:
+          과정 종료 후 1년 (현금영수증 발행 기록은 관련 법령이 정한 기간). 동의하지 않으실 수 있으며, 이 경우 신청이 접수되지 않습니다.
         </p>
       </div>
       <label className="mt-4 flex items-start gap-3 text-[15px] text-[#0E1A2B] cursor-pointer">

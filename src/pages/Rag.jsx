@@ -614,9 +614,12 @@ export default function Rag() {
 
         <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-12 md:pb-14 grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-14 items-center">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13.5px] text-[#C9F2E8]">
-              <span className="h-2 w-2 rounded-full bg-[#5EDBC4] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
-              {COURSE.cohort} 모집 중 · API 요금 0원, 문서 외부 전송 0건
+            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] md:text-[16px] font-semibold tracking-[-0.01em] text-[#DCE5EE]">
+              <span className="text-[#5EDBC4]">{COURSE.cohort} 모집 중</span>
+              <span className="text-[22px] md:text-[24px] leading-none font-black text-[#5EDBC4]" aria-hidden="true">/</span>
+              <span>API 요금 0원</span>
+              <span className="text-[22px] md:text-[24px] leading-none font-black text-[#5EDBC4]" aria-hidden="true">/</span>
+              <span>문서 외부 전송 0건</span>
             </p>
             <h1 className="mt-6 text-[44px] leading-[1.14] md:text-[68px] md:leading-[1.08] font-black tracking-[-0.035em]" style={SERIF}>
               비용 없는

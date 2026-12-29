@@ -307,9 +307,10 @@ export default function Home() {
         <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 pt-14 pb-10 md:pt-24 md:pb-14">
           <div className="grid lg:grid-cols-[1.25fr_1fr] gap-12 lg:gap-10 items-end">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13.5px] text-[#C9F2E8]">
-                <span className="font-black text-[#5EDBC4]">&lt;/&gt;</span>
-                온라인 콘텐츠 개발·공급, 기업 컨설팅
+              <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] md:text-[16px] font-semibold tracking-[-0.01em] text-[#DCE5EE]">
+                <span>온라인 콘텐츠 개발·공급</span>
+                <span className="text-[22px] md:text-[24px] leading-none font-black text-[#5EDBC4]" aria-hidden="true">/</span>
+                <span>기업 컨설팅</span>
               </p>
               <h1 className="mt-6 text-[42px] leading-[1.16] md:text-[72px] md:leading-[1.08] font-black tracking-[-0.035em]">
                 영향력 있는{" "}

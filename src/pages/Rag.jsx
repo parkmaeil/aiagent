@@ -620,7 +620,7 @@ export default function Rag() {
               4주 뒤, 실무 RAG 포트폴리오 완성
             </p>
             <p className="mt-6 text-[16.5px] md:text-[18px] leading-[1.8] text-[#B7C5D3] max-w-[28em]">
-              외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 세웁니다. 4주 뒤에는 이 채팅 화면이
+              외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 구축합니다. 4주 뒤에는 이 채팅 화면이
               여러분 PC에서 돌아가고, 그 결과물이 그대로 포트폴리오가 됩니다.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">

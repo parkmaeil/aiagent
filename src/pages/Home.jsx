@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router";
 
 /* ------------------------------------------------------------------
@@ -114,6 +114,13 @@ const WHAT = [
 ];
 
 export default function Home() {
+  const [inquiryOpen, setInquiryOpen] = useState(false);
+  const openInquiry = (e) => {
+    e?.preventDefault();
+    setInquiryOpen(true);
+    requestAnimationFrame(() => document.getElementById("inquiry-form")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+
   return (
     <div className="min-h-screen bg-white text-[#0E1A2B] font-['Pretendard',sans-serif] [word-break:keep-all]">
       <link
@@ -137,7 +144,7 @@ export default function Home() {
             <a href="#history" className="hidden lg:inline text-[#5B6676] hover:text-[#0E1A2B]">
               히스토리
             </a>
-            <a href="#b2b" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">
+            <a href="#inquiry-form" onClick={openInquiry} className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">
               위탁교육 문의
             </a>
             <a
@@ -454,14 +461,36 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <a
-            href={KAKAO_CHANNEL_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="justify-self-start md:justify-self-end inline-flex items-center rounded-md bg-[#FEE500] px-7 py-4 text-[16px] font-bold text-[#191919] hover:bg-[#F5DC00]"
-          >
-            카카오톡으로 위탁교육 문의
-          </a>
+          <div className="flex flex-col gap-3 justify-self-start md:justify-self-end">
+            <a
+              href="#inquiry-form"
+              onClick={openInquiry}
+              className="inline-flex items-center justify-center rounded-md bg-[#0E1A2B] px-7 py-4 text-[16px] font-bold text-white hover:bg-[#1E2E45]"
+            >
+              위탁교육 문의서 작성
+            </a>
+            <a
+              href={KAKAO_CHANNEL_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center rounded-md bg-[#FEE500] px-7 py-3 text-[15px] font-semibold text-[#191919] hover:bg-[#F5DC00]"
+            >
+              카카오톡으로 문의
+            </a>
+          </div>
+        </div>
+        <div id="inquiry-form" className="scroll-mt-20 max-w-[1120px] mx-auto px-5 md:px-8 pb-14 md:pb-16">
+          {inquiryOpen ? (
+            <InquiryForm onClose={() => setInquiryOpen(false)} />
+          ) : (
+            <button
+              type="button"
+              onClick={openInquiry}
+              className="w-full rounded-md border-2 border-dashed border-[#9FD9CB] bg-white/60 px-6 py-6 text-[16px] font-semibold text-[#0E1A2B] hover:border-[#138A7E]"
+            >
+              문의서 열기
+            </button>
+          )}
         </div>
       </section>
 
@@ -488,6 +517,164 @@ export default function Home() {
         </div>
       </footer>
     </div>
+  );
+}
+
+const TARGETS = ["기업 재직자", "공공기관 직원", "대학생", "고등학생(특성화고·마이스터고)", "기타"];
+const TOPICS = ["Spring AI 에이전트", "사내망 RAG", "Java·Spring 백엔드", "생성형 AI 활용", "기타"];
+const MODES = ["출강(대면)", "온라인 실시간", "혼합", "미정"];
+
+function InquiryForm({ onClose }) {
+  const [f, setF] = useState({
+    org: "", name: "", phone: "", email: "", target: "", topics: [], people: "", when: "", mode: "미정", message: "", agree: false, website: "",
+  });
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
+  const toggleTopic = (t) => setF({ ...f, topics: f.topics.includes(t) ? f.topics.filter((x) => x !== t) : [...f.topics, t] });
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setStatus("sending");
+    setError("");
+    try {
+      const r = await fetch("/api/inquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || "문의를 보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+      setStatus("done");
+    } catch (err) {
+      setError(err.message);
+      setStatus("error");
+    }
+  };
+
+  const field =
+    "mt-2 w-full rounded-md border border-[#C9D0DA] bg-white px-4 py-3 text-[16px] font-normal text-[#0E1A2B] placeholder:text-[#8A94A3] focus:outline-none focus:border-[#0E1A2B] focus:ring-2 focus:ring-[#2EC4B6]/40";
+  const label = "block text-[14px] font-semibold text-[#0E1A2B]";
+  const chip = (on) =>
+    `cursor-pointer rounded-md border px-3.5 py-2 text-[14.5px] font-normal ${on ? "border-[#0E1A2B] bg-[#0E1A2B] text-white" : "border-[#C9D0DA] bg-white text-[#2B3646] hover:border-[#0E1A2B]"}`;
+
+  if (status === "done") {
+    return (
+      <div className="rounded-md border-2 border-[#0E1A2B] bg-white px-6 py-8 md:px-10" role="status">
+        <p className="text-[24px] font-black">문의가 접수됐습니다</p>
+        <p className="mt-3 text-[16px] leading-[1.75] text-[#3B4656]">
+          {f.org} {f.name}님, 문의해 주셔서 감사합니다. 내용을 검토한 뒤 {f.phone} 또는 {f.email}로 연락드리겠습니다.
+        </p>
+        <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="mt-6 inline-block text-[15px] font-semibold underline underline-offset-4">
+          급하시면 카카오톡으로 알려 주세요
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="rounded-md border border-[#CDEBE3] bg-white px-6 py-8 md:px-10 md:py-10" noValidate>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-[24px] font-black">위탁교육 문의서</p>
+          <p className="mt-1 text-[14px] text-[#5B6676]">* 표시는 꼭 적어 주세요. 확인 후 담당자께 직접 연락드립니다.</p>
+        </div>
+        <button type="button" onClick={onClose} className="text-[14px] text-[#5B6676] hover:text-[#0E1A2B]">
+          닫기
+        </button>
+      </div>
+
+      <div className="mt-8 grid md:grid-cols-2 gap-x-6 gap-y-5">
+        <label className={label}>
+          기관·회사명 *
+          <input className={field} value={f.org} onChange={set("org")} placeholder="예: 이츠고등학교, (주)이츠" autoComplete="organization" required />
+        </label>
+        <label className={label}>
+          담당자 이름 *
+          <input className={field} value={f.name} onChange={set("name")} autoComplete="name" required />
+        </label>
+        <label className={label}>
+          연락처 *
+          <input className={field} value={f.phone} onChange={set("phone")} placeholder="010-0000-0000" inputMode="tel" autoComplete="tel" required />
+        </label>
+        <label className={label}>
+          이메일 *
+          <input className={field} type="email" value={f.email} onChange={set("email")} autoComplete="email" required />
+        </label>
+        <label className={label}>
+          교육 대상
+          <select className={field} value={f.target} onChange={set("target")}>
+            <option value="">선택해 주세요</option>
+            {TARGETS.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </label>
+        <label className={label}>
+          예상 인원
+          <input className={field} value={f.people} onChange={set("people")} placeholder="예: 20명" />
+        </label>
+        <label className={label}>
+          희망 시기
+          <input className={field} value={f.when} onChange={set("when")} placeholder="예: 2027년 3월, 주 2회 4주" />
+        </label>
+        <fieldset>
+          <legend className={label}>교육 방식</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {MODES.map((m) => (
+              <label key={m} className={chip(f.mode === m)}>
+                <input type="radio" name="mode" value={m} checked={f.mode === m} onChange={set("mode")} className="sr-only" />
+                {m}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <fieldset className="mt-6">
+        <legend className={label}>희망 분야 (여러 개 고를 수 있습니다)</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {TOPICS.map((t) => (
+            <label key={t} className={chip(f.topics.includes(t))}>
+              <input type="checkbox" checked={f.topics.includes(t)} onChange={() => toggleTopic(t)} className="sr-only" />
+              {t}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <label className={`${label} mt-6`}>
+        문의 내용 *
+        <textarea
+          className={`${field} min-h-[140px]`}
+          value={f.message}
+          onChange={set("message")}
+          placeholder="교육 목적, 수강생 수준, 원하는 결과물 등을 편하게 적어 주세요."
+          required
+        />
+      </label>
+
+      <input type="text" name="website" value={f.website} onChange={set("website")} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+
+      <label className="mt-6 flex items-start gap-3 text-[14.5px] leading-[1.6] text-[#2B3646]">
+        <input type="checkbox" checked={f.agree} onChange={set("agree")} className="mt-1 h-4 w-4 accent-[#0E1A2B]" />
+        <span>개인정보 수집·이용에 동의합니다 *</span>
+      </label>
+      <p className="mt-2 pl-7 text-[13px] leading-[1.7] text-[#5B6676]">
+        수집 항목: 기관·회사명, 담당자 이름, 연락처, 이메일. 이용 목적: 위탁교육 상담과 견적 안내. 보유 기간: 상담 종료 후 1년.
+        동의하지 않으시면 문의서를 보낼 수 없으며, 카카오톡으로 문의하실 수 있습니다.
+      </p>
+
+      {status === "error" && (
+        <p className="mt-5 rounded-md bg-[#FDECEA] px-4 py-3 text-[14.5px] text-[#A82C23]" role="alert">
+          {error}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="mt-7 inline-flex items-center justify-center rounded-md bg-[#0E1A2B] px-8 py-4 text-[16px] font-semibold text-white hover:bg-[#1E2E45] disabled:opacity-60"
+      >
+        {status === "sending" ? "보내는 중" : "문의서 보내기"}
+      </button>
+    </form>
   );
 }
 

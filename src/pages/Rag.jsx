@@ -490,7 +490,8 @@ function ApplyForm({ onClose }) {
         <p className="font-semibold text-[#0E1A2B]">개인정보 수집·이용 안내</p>
         <p className="mt-1">
           수집 항목: 이름, 연락처, 이메일, 지역. 이용 목적: 수강 신청 접수, 입금 안내와 현금영수증 발행, 강의 운영 연락. 보유 기간:
-          과정 종료 후 1년 (현금영수증 발행 기록은 관련 법령이 정한 기간). 동의하지 않으실 수 있으며, 이 경우 신청이 접수되지 않습니다.
+          과정 종료 후 1년 (현금영수증 발행 기록은 관련 법령이 정한 기간). 동의하지 않으실 수 있으며, 이 경우 신청이 접수되지 않습니다.{" "}
+          <a href="/privacy" target="_blank" rel="noreferrer" className="underline underline-offset-2">개인정보처리방침</a>
         </p>
       </div>
       <label className="mt-4 flex items-start gap-3 text-[15px] text-[#0E1A2B] cursor-pointer">
@@ -1079,6 +1080,9 @@ export default function Rag() {
             </a>
             <a href="mailto:bitcocom@empas.com" className="text-[#0E1A2B] hover:underline">
               이메일 문의
+            </a>
+            <a href="/privacy" className="text-[#0E1A2B] hover:underline font-semibold">
+              개인정보처리방침
             </a>
           </div>
         </div>

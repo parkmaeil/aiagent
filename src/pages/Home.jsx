@@ -136,6 +136,30 @@ const HISTORY = [
   },
 ];
 
+const REVIEWS = [
+  {
+    who: "할수있다",
+    text: "완강했습니다. 제 인생에서 최고의 강의를 뽑으라면 단연코 이 강의를 뽑겠습니다. 두말할 필요없는 레전드 강의입니다. 그림으로 설명해 주시는 거 이해 엄청 잘되고…",
+    featured: true,
+  },
+  {
+    who: "bigho98",
+    text: "MCP Client와 MCP Server가 어떻게 연결되고 통신하는지 상당히 궁금했었는데, 이번 강의를 통해 상당 부분 이해할 수 있었습니다. 작동되는 서버와 툴을 만들고 PlayMCP에 직접 등록해보는 일련의 과정들이 매우 흥미로웠습니다.",
+  },
+  {
+    who: "kamuie627",
+    text: "java 개발자로 ai 분야에 좀 거부감이 있었는데 가볍게 따라하면서 앞으로 어떻게 해야할지 도움이 되었습니다.",
+  },
+  {
+    who: "bigho98",
+    text: "예전에는 챗 모델 고유의 요청, 응답 객체 필드명을 하나하나 매핑하느라 힘들었는데 이렇게 쉽고 놀라운 Spring AI가 있었네요. 덕분에 정말 많이 배웠습니다.",
+  },
+  {
+    who: "사랑2",
+    text: "이렇게 선도적으로 ai 분야 내용을 정리해 주셔서 넘 감사드립니다. 늘 잘 보고 있습니다. 감사합니다.",
+  },
+];
+
 const WHAT = [
   ["라이브 과정", "실시간으로 함께 만들고, 회차마다 결과물이 남는 소수 정원 과정"],
   ["온라인 강의", "인프런과 패스트캠퍼스에서 Java, Spring, Spring AI 강의 운영"],
@@ -567,6 +591,36 @@ export default function Home() {
         </div>
       </section>
 
+      {/* REVIEWS */}
+      <section id="reviews" className="scroll-mt-20 max-w-[1160px] mx-auto px-5 md:px-8 pb-16 md:pb-24">
+        <SectionHead title="수강생 후기" sub="박매일 강사의 인프런 강의 수강평을 그대로 옮겼습니다" />
+        <div className="grid md:grid-cols-3 gap-4">
+          {REVIEWS.map((r, i) => (
+            <figure
+              key={i}
+              className={`rounded-xl p-6 md:p-7 flex flex-col ${
+                r.featured ? "md:row-span-2 bg-[#0B1A2A] text-white justify-between" : "bg-[#F4F7F6] border border-[#E2E8EC]"
+              }`}
+            >
+              <div>
+                <p className={`text-[17px] tracking-[2px] ${r.featured ? "text-[#FFD43B]" : "text-[#F5B400]"}`} aria-label="별점 5점">
+                  ★★★★★
+                </p>
+                <blockquote
+                  className={`mt-4 ${r.featured ? "text-[22px] md:text-[26px] font-bold leading-[1.55] tracking-[-0.01em]" : "text-[15.5px] leading-[1.75] text-[#2B3646]"}`}
+                >
+                  {r.featured && <span className="block text-[64px] leading-[0.6] font-black text-[#5EDBC4]" aria-hidden="true">“</span>}
+                  {r.text}
+                </blockquote>
+              </div>
+              <figcaption className={`mt-5 text-[13.5px] ${r.featured ? "text-[#8FA3B7]" : "text-[#5B6676]"}`}>
+                {r.who} · 인프런 수강평
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       {/* ABOUT */}
       <section id="about" className="scroll-mt-20 bg-[#F4F7F6] border-y border-[#E2E8EC]">
         <div className="max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
@@ -759,6 +813,9 @@ export default function Home() {
             <a href="mailto:bitcocom@empas.com" className="text-white hover:underline">
               이메일 문의
             </a>
+            <a href="/privacy" className="text-white hover:underline font-semibold">
+              개인정보처리방침
+            </a>
           </div>
         </div>
       </footer>
@@ -904,7 +961,8 @@ function InquiryForm({ onClose }) {
       </label>
       <p className="mt-2 pl-7 text-[13px] leading-[1.7] text-[#5B6676]">
         수집 항목: 기관·회사명, 담당자 이름, 연락처, 이메일. 이용 목적: 위탁교육 상담과 견적 안내. 보유 기간: 상담 종료 후 1년.
-        동의하지 않으시면 문의서를 보낼 수 없으며, 카카오톡으로 문의하실 수 있습니다.
+        동의하지 않으시면 문의서를 보낼 수 없으며, 카카오톡으로 문의하실 수 있습니다.{" "}
+        <a href="/privacy" target="_blank" rel="noreferrer" className="underline underline-offset-2">개인정보처리방침</a>
       </p>
 
       {status === "error" && (

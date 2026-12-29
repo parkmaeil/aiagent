@@ -56,15 +56,8 @@ const NEXT = {
   demo: "https://youtu.be/YoUFRIFQV-c",
 };
 
-const PAST = [
-  {
-    to: "/aiagent",
-    title: "5주 완성 AI 에이전트 부트캠프",
-    summary: "Spring AI와 MCP로 현업 수준의 지능형 에이전트 시스템을 만드는 과정입니다.",
-    period: "2026년 2월 23일 – 3월 30일, 주 3회 라이브",
-    tags: ["Spring AI", "MCP", "Multi Agent", "RAG"],
-  },
-];
+// 실제로 진행한 과정만 넣습니다. 비어 있으면 "지난 라이브 과정" 섹션과 메뉴가 보이지 않습니다.
+const PAST = [];
 
 const VALUES = [
   ["<", "본질", "OPENING", "원리부터 이해하고, 내 손으로 코드를 써서 표현합니다. 따라 치기보다 왜 그렇게 동작하는지를 먼저 봅니다."],
@@ -96,7 +89,6 @@ const HISTORY = [
     range: "2022 – 현재",
     items: [
       ["2027", "「비용 없는 사내망 RAG 구축」 라이브 1기 개강"],
-      ["2026", "5주 완성 AI 에이전트 부트캠프 운영"],
       ["2026", "전북인공지능고등학교 산학협력교사, 인공지능·디지털트윈 직업능력개발훈련교사 자격 취득"],
       ["2025", "인프런 Spring AI 실전 시리즈 공개 (AI 에이전트, Multi Agent, 코드 리뷰 에이전트, PlayMCP)"],
       ["2023", "패스트캠퍼스 백엔드 부트캠프 프로젝트 강사"],
@@ -217,9 +209,11 @@ export default function Home() {
             <a href="#open" className="hidden sm:inline text-[#5B6676] hover:text-[#0B1A2A]">
               모집 중인 과정
             </a>
-            <a href="#past" className="hidden sm:inline text-[#5B6676] hover:text-[#0B1A2A]">
-              지난 과정
-            </a>
+            {PAST.length > 0 && (
+              <a href="#past" className="hidden sm:inline text-[#5B6676] hover:text-[#0B1A2A]">
+                지난 과정
+              </a>
+            )}
             <a href="#history" className="hidden lg:inline text-[#5B6676] hover:text-[#0B1A2A]">
               히스토리
             </a>
@@ -536,6 +530,7 @@ export default function Home() {
       </section>
 
       {/* PAST */}
+      {PAST.length > 0 && (
       <section id="past" className="scroll-mt-20 max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <SectionHead title="지난 라이브 과정" sub="모집이 끝난 과정입니다. 과정 소개는 계속 볼 수 있습니다" />
         <div className="grid md:grid-cols-[1.6fr_1fr] gap-6 items-start">
@@ -590,9 +585,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* REVIEWS */}
-      <section id="reviews" className="scroll-mt-20 max-w-[1160px] mx-auto px-5 md:px-8 pb-16 md:pb-24">
+      <section id="reviews" className="scroll-mt-20 max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <SectionHead title="수강생 후기" sub="박매일 강사의 인프런 강의 수강평을 그대로 옮겼습니다" />
         <div className="grid md:grid-cols-3 gap-4">
           {REVIEWS.map((r, i) => (

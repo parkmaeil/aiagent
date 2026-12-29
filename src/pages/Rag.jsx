@@ -873,7 +873,6 @@ export default function Rag() {
               {[
                 ["인프런 강의", "https://www.inflearn.com/search?s=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
                 ["패스트캠퍼스 강의", "https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
-                ["AI 에이전트 부트캠프", "/aiagent"],
               ].map(([t, h]) => (
                 <a
                   key={t}

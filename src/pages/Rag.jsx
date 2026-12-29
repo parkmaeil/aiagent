@@ -229,17 +229,24 @@ const FAQ = [
 const SERIF = { fontFamily: "'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" };
 
 function Section({ id, label, sub, children, tone = "white" }) {
+  const dark = tone === "dark";
+  const bg = tone === "gray" ? "bg-[#F4F7F6] border-y border-[#E2E8EC]" : dark ? "bg-[#0B1A2A] text-white" : "bg-white";
   return (
-    <section id={id} className={`scroll-mt-20 border-t border-[#D5DAE1] ${tone === "gray" ? "bg-[#F4F6F9]" : "bg-white"}`}>
-      <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24 grid md:grid-cols-[260px_1fr] gap-8 md:gap-14">
-        <div className="md:sticky md:top-24 self-start">
-          <span className="block w-10 h-[3px] bg-[#C8372D] mb-5" aria-hidden="true" />
-          <h2 className="text-[28px] md:text-[32px] leading-[1.3] font-black text-[#0E1A2B] tracking-[-0.02em]" style={SERIF}>
+    <section id={id} className={`scroll-mt-20 relative overflow-hidden ${bg}`}>
+      {dark && <div aria-hidden="true" className="absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-[#2EC4B6] opacity-[0.16] blur-[120px]" />}
+      <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
+        <div className="mb-10 md:mb-12">
+          <span className="flex items-center gap-1.5 text-[15px] font-black" aria-hidden="true">
+            <span className="text-[#2EC4B6]">&lt;</span>
+            <span className={`h-[3px] w-8 rounded-full ${dark ? "bg-white/30" : "bg-[#0B1A2A]/15"}`} />
+            <span className="text-[#2EC4B6]">&gt;</span>
+          </span>
+          <h2 className={`mt-4 text-[30px] md:text-[38px] leading-[1.2] font-black tracking-[-0.025em] ${dark ? "text-white" : "text-[#0B1A2A]"}`} style={SERIF}>
             {label}
           </h2>
-          {sub && <p className="mt-3 text-[15px] leading-[1.6] text-[#5B6676]">{sub}</p>}
+          {sub && <p className={`mt-2.5 text-[15.5px] ${dark ? "text-[#A9B8C7]" : "text-[#5B6676]"}`}>{sub}</p>}
         </div>
-        <div className="min-w-0 md:pt-2">{children}</div>
+        <div className="min-w-0">{children}</div>
       </div>
     </section>
   );
@@ -299,7 +306,7 @@ function LiveChat() {
 
   return (
     <figure className="m-0">
-      <div className="rounded-xl border border-[#C9D0DA] bg-white shadow-[0_24px_60px_-28px_rgba(14,26,43,0.45)] overflow-hidden">
+      <div className="rounded-xl bg-white shadow-[0_30px_80px_-20px_rgba(0,0,0,.6)] overflow-hidden ring-1 ring-white/10">
         <div className="flex items-center justify-between px-4 h-11 border-b border-[#E3E7EC] bg-[#F7F8FA]">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
@@ -307,17 +314,17 @@ function LiveChat() {
             <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
           </div>
           <span className="text-[12px] text-[#5B6676]">localhost:8080 RAG 채팅</span>
-          <span className="text-[12px] text-[#C8372D] font-semibold">qwen3-4b</span>
+          <span className="rounded bg-[#0B1A2A] px-2 py-0.5 text-[11.5px] text-[#5EDBC4] font-bold">qwen3-4b</span>
         </div>
         <div ref={boxRef} className="h-[360px] md:h-[400px] overflow-y-auto px-5 py-5 space-y-3 bg-white" aria-live="polite">
           {shown.map((m, i) =>
             m.role === "q" ? (
               <div key={i} className="flex justify-end">
-                <p className="max-w-[80%] rounded-2xl rounded-br-md bg-[#0E1A2B] text-white text-[14px] leading-[1.6] px-4 py-2.5">{m.text}</p>
+                <p className="max-w-[80%] rounded-2xl rounded-br-md bg-[#0B1A2A] text-white text-[14px] leading-[1.6] px-4 py-2.5">{m.text}</p>
               </div>
             ) : (
               <div key={i} className="flex justify-start">
-                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#EEF2F6] text-[#0E1A2B] text-[14px] leading-[1.6] px-4 py-2.5">{m.text}</p>
+                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#EEF2F6] text-[#0B1A2A] text-[14px] leading-[1.6] px-4 py-2.5">{m.text}</p>
               </div>
             )
           )}
@@ -336,7 +343,7 @@ function LiveChat() {
           <span>외부 전송 없음</span>
         </div>
       </div>
-      <figcaption className="mt-4 text-[13px] leading-[1.7] text-[#5B6676]">
+      <figcaption className="mt-4 text-[13px] leading-[1.7] text-[#8FA3B7]">
         실습에서 만드는 챗봇의 실제 질문과 답변입니다. GPU 없는 PC에서 qwen3-4b로 돌렸습니다. 마지막 질문처럼 문서에 없는
         개인정보는 답하지 않습니다.
       </figcaption>
@@ -374,8 +381,8 @@ function ApplyForm({ onClose }) {
     }
   };
 
-  const field = "mt-2 w-full rounded-md border border-[#C9D0DA] bg-white px-4 py-3 text-[16px] text-[#0E1A2B] placeholder:text-[#8A94A3] focus:outline-none focus:border-[#0E1A2B] focus:ring-2 focus:ring-[#C8372D]/30";
-  const label = "block text-[14px] font-semibold text-[#0E1A2B]";
+  const field = "mt-2 w-full rounded-md border border-[#C9D0DA] bg-white px-4 py-3 text-[16px] text-[#0B1A2A] placeholder:text-[#8A94A3] focus:outline-none focus:border-[#0B1A2A] focus:ring-2 focus:ring-[#C8372D]/30";
+  const label = "block text-[14px] font-semibold text-[#0B1A2A]";
 
   if (status === "done") {
     const copy = async () => {
@@ -388,25 +395,25 @@ function ApplyForm({ onClose }) {
       }
     };
     return (
-      <div className="rounded-md border-2 border-[#0E1A2B] bg-white px-6 py-8 md:px-10 md:py-10" role="status">
-        <p className="text-[24px] font-black text-[#0E1A2B]">신청이 접수됐습니다</p>
+      <div className="rounded-md border-2 border-[#0B1A2A] bg-white px-6 py-8 md:px-10 md:py-10" role="status">
+        <p className="text-[24px] font-black text-[#0B1A2A]">신청이 접수됐습니다</p>
         {bank ? (
           <>
             <p className="mt-3 text-[16px] leading-[1.75] text-[#3B4656]">
-              {f.name}님, 신청해 주셔서 감사합니다. 아래 계좌로 <b className="text-[#0E1A2B]">신청 후 3일 안에</b> 입금해 주세요. 입금자명은 신청하신 이름({f.name})으로 해 주세요.
+              {f.name}님, 신청해 주셔서 감사합니다. 아래 계좌로 <b className="text-[#0B1A2A]">신청 후 3일 안에</b> 입금해 주세요. 입금자명은 신청하신 이름({f.name})으로 해 주세요.
             </p>
             <div className="mt-6 rounded-md bg-[#F4F6F9] px-5 py-5 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-[13px] text-[#5B6676]">입금 계좌</p>
-                <p className="mt-1 text-[18px] md:text-[20px] font-bold text-[#0E1A2B] break-all">{bank}</p>
-                <p className="mt-2 text-[15px] text-[#0E1A2B]">
+                <p className="mt-1 text-[18px] md:text-[20px] font-bold text-[#0B1A2A] break-all">{bank}</p>
+                <p className="mt-2 text-[15px] text-[#0B1A2A]">
                   입금액 <b className="text-[#C8372D]">{won(COURSE.price)}</b>
                 </p>
               </div>
               <button
                 type="button"
                 onClick={copy}
-                className="rounded-md border border-[#0E1A2B] px-4 py-2.5 text-[15px] font-semibold text-[#0E1A2B] hover:bg-[#0E1A2B] hover:text-white"
+                className="rounded-md border border-[#0B1A2A] px-4 py-2.5 text-[15px] font-semibold text-[#0B1A2A] hover:bg-[#0B1A2A] hover:text-white"
               >
                 {copied ? "복사했습니다" : "계좌 복사"}
               </button>
@@ -422,7 +429,7 @@ function ApplyForm({ onClose }) {
             카카오톡으로 알려 주세요.
           </p>
         )}
-        <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="mt-6 inline-block text-[15px] font-semibold text-[#0E1A2B] underline underline-offset-4">
+        <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="mt-6 inline-block text-[15px] font-semibold text-[#0B1A2A] underline underline-offset-4">
           카카오톡 상담 열기
         </a>
       </div>
@@ -430,13 +437,13 @@ function ApplyForm({ onClose }) {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-md border-2 border-[#0E1A2B] bg-white px-6 py-8 md:px-10 md:py-10" noValidate={false}>
+    <form onSubmit={submit} className="rounded-md border-2 border-[#0B1A2A] bg-white px-6 py-8 md:px-10 md:py-10" noValidate={false}>
       <div className="flex items-start justify-between gap-6">
         <div>
-          <p className="text-[24px] font-black text-[#0E1A2B]">수강 신청서</p>
+          <p className="text-[24px] font-black text-[#0B1A2A]">수강 신청서</p>
           <p className="mt-2 text-[15px] text-[#5B6676]">{COURSE.cohort}, {COURSE.period}. 별표(*)는 꼭 적어 주세요.</p>
         </div>
-        <button type="button" onClick={onClose} className="shrink-0 text-[15px] text-[#5B6676] underline underline-offset-4 hover:text-[#0E1A2B]">
+        <button type="button" onClick={onClose} className="shrink-0 text-[15px] text-[#5B6676] underline underline-offset-4 hover:text-[#0B1A2A]">
           닫기
         </button>
       </div>
@@ -464,7 +471,7 @@ function ApplyForm({ onClose }) {
         <legend className={label}>현금영수증 *</legend>
         <div className="mt-3 flex flex-wrap gap-3">
           {["현금영수증", "필요 없음"].map((r) => (
-            <label key={r} className={`cursor-pointer rounded-md border px-4 py-2.5 text-[15px] ${f.receipt === r ? "border-[#0E1A2B] bg-[#0E1A2B] text-white" : "border-[#C9D0DA] text-[#2A3545]"}`}>
+            <label key={r} className={`cursor-pointer rounded-md border px-4 py-2.5 text-[15px] ${f.receipt === r ? "border-[#0B1A2A] bg-[#0B1A2A] text-white" : "border-[#C9D0DA] text-[#2A3545]"}`}>
               <input type="radio" name="receipt" value={r} checked={f.receipt === r} onChange={set("receipt")} className="sr-only" />
               {r}
             </label>
@@ -487,14 +494,14 @@ function ApplyForm({ onClose }) {
       </div>
 
       <div className="mt-7 rounded-md bg-[#F4F6F9] px-5 py-4 text-[13px] leading-[1.7] text-[#4A5566]">
-        <p className="font-semibold text-[#0E1A2B]">개인정보 수집·이용 안내</p>
+        <p className="font-semibold text-[#0B1A2A]">개인정보 수집·이용 안내</p>
         <p className="mt-1">
           수집 항목: 이름, 연락처, 이메일, 지역. 이용 목적: 수강 신청 접수, 입금 안내와 현금영수증 발행, 강의 운영 연락. 보유 기간:
           과정 종료 후 1년 (현금영수증 발행 기록은 관련 법령이 정한 기간). 동의하지 않으실 수 있으며, 이 경우 신청이 접수되지 않습니다.{" "}
           <a href="/privacy" target="_blank" rel="noreferrer" className="underline underline-offset-2">개인정보처리방침</a>
         </p>
       </div>
-      <label className="mt-4 flex items-start gap-3 text-[15px] text-[#0E1A2B] cursor-pointer">
+      <label className="mt-4 flex items-start gap-3 text-[15px] text-[#0B1A2A] cursor-pointer">
         <input type="checkbox" checked={f.agree} onChange={set("agree")} required className="mt-1 w-5 h-5 accent-[#C8372D]" />
         개인정보 수집·이용에 동의합니다. *
       </label>
@@ -509,7 +516,7 @@ function ApplyForm({ onClose }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center justify-center rounded-md bg-[#47852A] text-white font-semibold px-8 py-4 text-[16px] hover:bg-[#3D7A24] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E1A2B]"
+          className="inline-flex items-center justify-center rounded-md bg-[#47852A] text-white font-semibold px-8 py-4 text-[16px] hover:bg-[#3D7A24] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1A2A]"
         >
           {status === "sending" ? "보내는 중…" : "신청서 보내기"}
         </button>
@@ -558,15 +565,15 @@ export default function Rag() {
       style={{ fontFamily: "'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" }}
     >
       {/* NAV */}
-      <nav className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#D5DAE1]">
-        <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <nav className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-[#E2E8EC]">
+        <div className="max-w-[1160px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
           <a href="/" aria-label="이츠코딩 홈">
             <img src="/itscoding-logo.svg" alt="이츠코딩" className="h-8 w-auto" />
           </a>
           <div className="flex items-center gap-6 text-[14px]">
-            <a href="#screens" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">실습 화면</a>
-            <a href="#schedule" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">커리큘럼</a>
-            <a href="#apply" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">수강 안내</a>
+            <a href="#screens" className="hidden md:inline text-[#5B6676] hover:text-[#0B1A2A]">실습 화면</a>
+            <a href="#schedule" className="hidden md:inline text-[#5B6676] hover:text-[#0B1A2A]">커리큘럼</a>
+            <a href="#apply" className="hidden md:inline text-[#5B6676] hover:text-[#0B1A2A]">수강 안내</a>
             <a href="#apply-form" onClick={openForm} className={`${primaryBtn} px-4 py-2`}>
               수강 신청
             </a>
@@ -575,66 +582,81 @@ export default function Rag() {
       </nav>
 
       {/* HERO */}
-      <header className="relative overflow-hidden">
+      <header className="relative overflow-hidden bg-[#0B1A2A] text-white">
+        <style>{`
+          @keyframes rg-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+          .rg-draw rect, .rg-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rg-draw 1.6s cubic-bezier(.65,0,.35,1) .2s forwards; }
+          @media (prefers-reduced-motion: reduce) { .rg-draw rect, .rg-draw path { animation: none; stroke-dashoffset: 0; } }
+        `}</style>
         <div
-          className="absolute inset-0 pointer-events-none opacity-[0.55]"
           aria-hidden="true"
-          style={{
-            backgroundImage:
-              "linear-gradient(#E6EAF0 1px, transparent 1px), linear-gradient(90deg, #E6EAF0 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-            maskImage: "radial-gradient(ellipse at 70% 40%, black 20%, transparent 70%)",
-            WebkitMaskImage: "radial-gradient(ellipse at 70% 40%, black 20%, transparent 70%)",
-          }}
+          className="absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_70%_40%,#000_10%,transparent_75%)]"
         />
-        <div className="relative max-w-6xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-14 md:pb-20 grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-16 items-center">
+        <div aria-hidden="true" className="absolute -top-40 right-[-8%] h-[560px] w-[560px] rounded-full bg-[#2EC4B6] opacity-25 blur-[120px]" />
+        <div aria-hidden="true" className="absolute bottom-[-240px] left-[-140px] h-[480px] w-[480px] rounded-full bg-[#7ED9A2] opacity-[0.16] blur-[120px]" />
+        <svg aria-hidden="true" viewBox="0 0 720 480" fill="none" className="rg-draw absolute right-[-140px] top-[36px] w-[820px] opacity-40 hidden lg:block">
+          <defs>
+            <linearGradient id="rgStroke" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#7ED9A2" />
+              <stop offset="1" stopColor="#2EC4B6" />
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="708" height="468" rx="234" stroke="url(#rgStroke)" strokeWidth="2" pathLength="1" />
+        </svg>
+
+        <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-12 md:pb-14 grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-14 items-center">
           <div>
-            <p className="text-[14px] text-[#5B6676] mb-6">
-              이츠코딩 라이브 {COURSE.cohort} 모집 중 <span className="text-[#C8372D]">●</span> 선착순 20명
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13.5px] text-[#C9F2E8]">
+              <span className="h-2 w-2 rounded-full bg-[#5EDBC4] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+              이츠코딩 라이브 {COURSE.cohort} 모집 중, 선착순 20명
             </p>
-            <h1 className="text-[42px] leading-[1.2] md:text-[64px] md:leading-[1.14] font-black text-[#47852A] tracking-[-0.025em]" style={SERIF}>
+            <h1 className="mt-6 text-[44px] leading-[1.14] md:text-[68px] md:leading-[1.08] font-black tracking-[-0.035em]" style={SERIF}>
               비용 없는
               <br />
-              사내망 RAG 구축
+              <span className="bg-[linear-gradient(100deg,#9BE7B9_0%,#5EDBC4_45%,#2EC4B6_100%)] bg-clip-text text-transparent">사내망 RAG 구축</span>
             </h1>
-            <p className="mt-6 inline-block rounded-md border-2 border-[#C8372D] px-4 py-2 text-[17px] md:text-[19px] font-bold text-[#C8372D]">
+            <p className="mt-6 inline-block rounded-md border-2 border-[#F2A39C] px-4 py-2 text-[17px] md:text-[19px] font-bold text-[#FFC2BB]">
               4주 뒤, 실무 RAG 포트폴리오 완성
             </p>
-            <p className="mt-6 text-[17px] md:text-[19px] leading-[1.75] text-[#3B4656] max-w-[28em]">
-              외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 세웁니다. 4주 뒤에는 이 채팅 화면이 여러분 PC에서 돌아가고, 그 결과물이 그대로 포트폴리오가 됩니다.
+            <p className="mt-6 text-[16.5px] md:text-[18px] leading-[1.8] text-[#B7C5D3] max-w-[28em]">
+              외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 세웁니다. 4주 뒤에는 이 채팅 화면이
+              여러분 PC에서 돌아가고, 그 결과물이 그대로 포트폴리오가 됩니다.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-6">
-              <a href="#apply-form" onClick={openForm} className={`${primaryBtn} !bg-[#C8372D] hover:!bg-[#A82C23] focus-visible:!outline-[#C8372D] px-7 py-4 text-[16px]`}>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <a
+                href="#apply-form"
+                onClick={openForm}
+                className={`${primaryBtn} !bg-[#C8372D] hover:!bg-[#A82C23] focus-visible:!outline-white px-7 py-4 text-[16px]`}
+              >
                 수강 신청하기
               </a>
               <a
                 href="#schedule"
-                className="text-[16px] text-[#0E1A2B] font-semibold underline underline-offset-[6px] decoration-[#B9C1CC] hover:decoration-[#0E1A2B]"
+                className="inline-flex items-center rounded-md border border-white/25 px-6 py-4 text-[16px] font-semibold text-white hover:bg-white/10"
               >
                 8회 커리큘럼 보기
               </a>
             </div>
-            <p className="mt-8 text-[14px] text-[#5B6676]">
-              <span className="line-through text-[#8A94A3]">정가 {won(COURSE.listPrice)}</span>
-              <span className="ml-3 font-semibold text-[#C8372D]">1기 런칭가 {won(COURSE.price)}</span>
-              <span className="block mt-1">{COURSE.sessions}, {COURSE.days} 저녁</span>
+            <p className="mt-7 text-[14px] text-[#8FA3B7]">
+              <span className="line-through">정가 {won(COURSE.listPrice)}</span>
+              <span className="ml-3 text-[18px] font-black text-white">1기 런칭가 {won(COURSE.price)}</span>
             </p>
           </div>
           <LiveChat />
         </div>
-      </header>
 
-      {/* SPEC STRIP */}
-      <div className="border-y border-[#0E1A2B]/80 bg-white">
-        <dl className="max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-2 md:grid-cols-5">
+        {/* SPEC */}
+        <div className="relative max-w-[1160px] mx-auto px-5 md:px-8">
+        <dl className="grid grid-cols-2 md:grid-cols-5 border-t border-white/10">
           {SPEC.map(([k, v], i) => (
-            <div key={k} className={`py-5 md:py-6 pr-4 ${i > 0 ? "md:border-l md:border-[#D5DAE1] md:pl-5" : ""}`}>
-              <dt className="text-[13px] text-[#5B6676]">{k}</dt>
-              <dd className="mt-1 text-[15px] font-semibold text-[#0E1A2B] leading-snug">{v}</dd>
+            <div key={k} className={`py-5 md:py-7 pr-4 ${i > 0 ? "md:border-l md:border-white/10 md:pl-6" : ""}`}>
+              <dt className="text-[13px] text-[#8FA3B7]">{k}</dt>
+              <dd className="mt-1.5 text-[15.5px] font-bold text-white leading-snug">{v}</dd>
             </div>
           ))}
         </dl>
-      </div>
+        </div>
+      </header>
 
       {/* WHY */}
       <Section label="왜 이 구성인가" sub="비용, 보안, 표준을 한 번에 해결합니다">
@@ -645,7 +667,7 @@ export default function Rag() {
             ["공공 표준 템플릿을 그대로 씁니다", "전자정부 표준프레임워크가 공개한 RAG 템플릿(egovframe-ai-rag 5.1.0)을 열어 실행하고, 코드를 읽고, 직접 고칩니다."],
           ].map(([t, b]) => (
             <div key={t}>
-              <h3 className="text-[20px] leading-[1.45] font-bold text-[#0E1A2B] mb-3" style={SERIF}>
+              <h3 className="text-[20px] leading-[1.45] font-bold text-[#0B1A2A] mb-3" style={SERIF}>
                 {t}
               </h3>
               <p className="text-[15px] leading-[1.8] text-[#4A5566]">{b}</p>
@@ -653,7 +675,7 @@ export default function Rag() {
           ))}
         </div>
         <div className="mt-14 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left text-[15px] border-t-2 border-[#0E1A2B]">
+          <table className="w-full min-w-[560px] text-left text-[15px] border-t-2 border-[#0B1A2A]">
             <thead>
               <tr className="border-b border-[#D5DAE1]">
                 <th className="py-3 pr-4 font-normal text-[13px] text-[#5B6676] w-[22%]">구분</th>
@@ -666,7 +688,7 @@ export default function Rag() {
                 <tr key={k} className="border-b border-[#D5DAE1]">
                   <td className="py-3.5 pr-4 text-[#5B6676]">{k}</td>
                   <td className="py-3.5 pr-4 text-[#8A94A3]">{a}</td>
-                  <td className="py-3.5 font-semibold text-[#0E1A2B]">{b}</td>
+                  <td className="py-3.5 font-semibold text-[#0B1A2A]">{b}</td>
                 </tr>
               ))}
             </tbody>
@@ -691,7 +713,7 @@ export default function Rag() {
                 <img src={s.src} alt={s.caption} width={s.w} height={s.h} loading="lazy" className="w-full h-56 object-cover object-top" />
               </button>
               <figcaption className="mt-3">
-                <p className="text-[15px] font-semibold text-[#0E1A2B]">{s.title}</p>
+                <p className="text-[15px] font-semibold text-[#0B1A2A]">{s.title}</p>
                 <p className="text-[14px] leading-[1.65] text-[#5B6676] mt-1">{s.caption}</p>
               </figcaption>
             </figure>
@@ -709,7 +731,7 @@ export default function Rag() {
           {PIPELINES.map((pl) => (
             <div key={pl.title}>
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
-                <h3 className="text-[21px] md:text-[23px] font-bold text-[#0E1A2B]" style={SERIF}>
+                <h3 className="text-[21px] md:text-[23px] font-bold text-[#0B1A2A]" style={SERIF}>
                   {pl.title}
                 </h3>
                 <p className="text-[15px] text-[#5B6676]">{pl.desc}</p>
@@ -720,13 +742,13 @@ export default function Rag() {
                   return (
                     <li
                       key={st.t}
-                      className={`rounded-md border px-5 py-5 ${last ? "border-[#0E1A2B] bg-[#0E1A2B]" : "border-[#C9D0DA] bg-white"}`}
+                      className={`rounded-md border px-5 py-5 ${last ? "border-[#0B1A2A] bg-[#0B1A2A]" : "border-[#C9D0DA] bg-white"}`}
                     >
                       <div className="flex items-baseline justify-between gap-3">
                         <span className={`text-[22px] font-black leading-none ${last ? "text-white" : "text-[#C8372D]"}`}>{i + 1}</span>
                         <span className={`text-[12.5px] font-semibold ${last ? "text-[#F2A39C]" : "text-[#5B6676]"}`}>{st.s} 실습</span>
                       </div>
-                      <p className={`mt-3 text-[17px] font-bold leading-snug ${last ? "text-white" : "text-[#0E1A2B]"}`}>{st.t}</p>
+                      <p className={`mt-3 text-[17px] font-bold leading-snug ${last ? "text-white" : "text-[#0B1A2A]"}`}>{st.t}</p>
                       <p className={`mt-1.5 text-[14.5px] leading-[1.65] ${last ? "text-[#D5DAE1]" : "text-[#4A5566]"}`}>{st.d}</p>
                     </li>
                   );
@@ -738,14 +760,14 @@ export default function Rag() {
 
         <div className="mt-14 grid md:grid-cols-2 gap-10 md:gap-12">
           <div>
-            <h3 className="text-[21px] font-bold text-[#0E1A2B] mb-5" style={SERIF}>
+            <h3 className="text-[21px] font-bold text-[#0B1A2A] mb-5" style={SERIF}>
               쓰는 부품, 모두 무료입니다
             </h3>
-            <dl className="border-t-2 border-[#0E1A2B]">
+            <dl className="border-t-2 border-[#0B1A2A]">
               {PARTS.map(([n, r, c]) => (
                 <div key={n} className="border-b border-[#D5DAE1] py-4">
                   <dt className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <span className="text-[16px] font-bold text-[#0E1A2B]">{n}</span>
+                    <span className="text-[16px] font-bold text-[#0B1A2A]">{n}</span>
                     <span className="text-[13px] text-[#5B6676]">{c}</span>
                   </dt>
                   <dd className="mt-1 text-[14.5px] leading-[1.6] text-[#3B4656]">{r}</dd>
@@ -754,13 +776,13 @@ export default function Rag() {
             </dl>
           </div>
           <div>
-            <h3 className="text-[21px] font-bold text-[#0E1A2B] mb-5" style={SERIF}>
+            <h3 className="text-[21px] font-bold text-[#0B1A2A] mb-5" style={SERIF}>
               인터넷 없는 사내 서버로 옮기기
             </h3>
             <ol className="border-l-2 border-[#C8372D] pl-6 space-y-5">
               {DEPLOY.map(([t, d]) => (
                 <li key={t}>
-                  <p className="text-[16px] font-bold text-[#0E1A2B]">{t}</p>
+                  <p className="text-[16px] font-bold text-[#0B1A2A]">{t}</p>
                   <p className="mt-1 text-[14.5px] leading-[1.65] text-[#3B4656]">{d}</p>
                 </li>
               ))}
@@ -769,7 +791,7 @@ export default function Rag() {
         </div>
 
         <div className="mt-14 rounded-md bg-[#F4F6F9] px-6 py-7 md:px-8">
-          <h3 className="text-[20px] font-bold text-[#0E1A2B]" style={SERIF}>
+          <h3 className="text-[20px] font-bold text-[#0B1A2A]" style={SERIF}>
             수료할 때 손에 남는 포트폴리오
           </h3>
           <ul className="mt-5 grid sm:grid-cols-2 gap-x-10 gap-y-4">
@@ -777,7 +799,7 @@ export default function Rag() {
               <li key={t} className="flex gap-3">
                 <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#C8372D]" aria-hidden="true" />
                 <div>
-                  <p className="text-[16px] font-bold text-[#0E1A2B]">{t}</p>
+                  <p className="text-[16px] font-bold text-[#0B1A2A]">{t}</p>
                   <p className="mt-0.5 text-[14.5px] leading-[1.6] text-[#3B4656]">{d}</p>
                 </div>
               </li>
@@ -791,7 +813,7 @@ export default function Rag() {
         <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-10">
           매회 실습으로 끝나고, 앞 회차에서 만든 환경 위에 다음 회차를 쌓습니다.
         </p>
-        <ol className="border-t-2 border-[#0E1A2B] bg-white">
+        <ol className="border-t-2 border-[#0B1A2A] bg-white">
           {SESSIONS.map((s, i) => (
             <li key={s.date} className="grid md:grid-cols-[72px_1fr_220px] gap-x-6 gap-y-3 px-5 md:px-6 py-7 border-b border-[#D5DAE1]">
               <div className="flex md:block items-baseline gap-3">
@@ -801,7 +823,7 @@ export default function Rag() {
                 <span className="md:block md:mt-2 text-[13px] text-[#5B6676]">{s.date}</span>
               </div>
               <div>
-                <p className="text-[19px] font-bold text-[#0E1A2B]" style={SERIF}>
+                <p className="text-[19px] font-bold text-[#0B1A2A]" style={SERIF}>
                   {s.title}
                 </p>
                 <ul className="mt-3 space-y-1.5">
@@ -815,7 +837,7 @@ export default function Rag() {
               </div>
               <div className="md:border-l md:border-[#E3E7EC] md:pl-5">
                 <p className="text-[13px] text-[#5B6676]">결과물</p>
-                <p className="mt-1 text-[15px] font-semibold text-[#0E1A2B] leading-snug">{s.result}</p>
+                <p className="mt-1 text-[15px] font-semibold text-[#0B1A2A] leading-snug">{s.result}</p>
               </div>
             </li>
           ))}
@@ -827,7 +849,7 @@ export default function Rag() {
       <Section label="수강 대상과 준비물" sub="GPU 없는 노트북이나 PC면 충분합니다">
         <div className="grid md:grid-cols-2 gap-12">
           <div>
-            <h3 className="text-[18px] font-bold text-[#0E1A2B] mb-5" style={SERIF}>
+            <h3 className="text-[18px] font-bold text-[#0B1A2A] mb-5" style={SERIF}>
               이런 분께 맞습니다
             </h3>
             <ul className="space-y-3">
@@ -840,7 +862,7 @@ export default function Rag() {
             </ul>
           </div>
           <div>
-            <h3 className="text-[18px] font-bold text-[#0E1A2B] mb-5" style={SERIF}>
+            <h3 className="text-[18px] font-bold text-[#0B1A2A] mb-5" style={SERIF}>
               준비물
             </h3>
             <dl className="border-t border-[#D5DAE1]">
@@ -860,7 +882,7 @@ export default function Rag() {
         <div className="grid sm:grid-cols-[180px_1fr] gap-8 items-start">
           <img src="/park.jpg" alt="박매일 강사" className="w-44 h-44 object-cover rounded-md" />
           <div>
-            <p className="text-[24px] font-bold text-[#0E1A2B]" style={SERIF}>
+            <p className="text-[24px] font-bold text-[#0B1A2A]" style={SERIF}>
               박매일
             </p>
             <p className="text-[14px] text-[#5B6676] mt-1">이츠코딩 대표, Spring AI 교재 저자 (이지스퍼블리싱)</p>
@@ -879,7 +901,7 @@ export default function Rag() {
                   href={h}
                   target={h.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="text-[#0E1A2B] underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]"
+                  className="text-[#0B1A2A] underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0B1A2A]"
                 >
                   {t}
                 </a>
@@ -897,7 +919,7 @@ export default function Rag() {
         <div className="grid gap-6">
           <article className="rounded-md border border-[#C9D0DA] bg-white p-6 md:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8">
             <div
-              className="shrink-0 self-center sm:self-start w-[160px] aspect-[496/637] rounded-[3px] bg-[#0E1A2B] text-white px-4 py-5 flex flex-col shadow-[6px_8px_0_#D5DAE1]"
+              className="shrink-0 self-center sm:self-start w-[160px] aspect-[496/637] rounded-[3px] bg-[#0B1A2A] text-white px-4 py-5 flex flex-col shadow-[6px_8px_0_#D5DAE1]"
               role="img"
               aria-label="자체 제작 교재 표지: 비용 없는 사내망 RAG 구축 실습 교재"
             >
@@ -919,14 +941,14 @@ export default function Rag() {
             </div>
             <div className="flex flex-col">
               <p className="text-[13px] font-semibold text-[#C8372D]">수업 교재 · PDF 제공</p>
-              <h3 className="mt-1 text-[20px] font-bold leading-snug text-[#0E1A2B]">비용 없는 사내망 RAG 구축 실습 교재</h3>
+              <h3 className="mt-1 text-[20px] font-bold leading-snug text-[#0B1A2A]">비용 없는 사내망 RAG 구축 실습 교재</h3>
               <p className="mt-1 text-[14px] text-[#5B6676]">이츠코딩 자체 제작</p>
               <ul className="mt-4 space-y-1.5 text-[14.5px] leading-[1.6] text-[#3B4656]">
                 <li>8회 수업 전 과정을 순서대로 담았습니다</li>
                 <li>설치 화면, 설정 파일, 실행 로그를 그대로 따라 할 수 있습니다</li>
                 <li>막히는 곳과 해결 방법을 장마다 정리했습니다</li>
               </ul>
-              <p className="mt-auto pt-4 text-[14px] font-semibold text-[#0E1A2B]">수강생 전원 무료 제공</p>
+              <p className="mt-auto pt-4 text-[14px] font-semibold text-[#0B1A2A]">수강생 전원 무료 제공</p>
             </div>
           </article>
 
@@ -941,14 +963,14 @@ export default function Rag() {
             />
             <div className="flex flex-col">
               <p className="text-[13px] font-semibold text-[#C8372D]">강사 저서 · 이지스퍼블리싱</p>
-              <h3 className="mt-1 text-[20px] font-bold leading-snug text-[#0E1A2B]">Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문</h3>
+              <h3 className="mt-1 text-[20px] font-bold leading-snug text-[#0B1A2A]">Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문</h3>
               <p className="mt-1 text-[14px] text-[#5B6676]">박매일 지음</p>
               <ul className="mt-4 space-y-1.5 text-[14.5px] leading-[1.6] text-[#3B4656]">
                 <li>LLM, RAG, 도구 호출, MCP, 멀티모달, 벡터 DB</li>
                 <li>Spring AI로 AI 기능을 만드는 기본기를 처음부터 다룹니다</li>
                 <li>강의 전에 읽거나, 수업 뒤 복습용으로 좋습니다</li>
               </ul>
-              <p className="mt-auto pt-4 text-[14px] font-semibold text-[#0E1A2B]">
+              <p className="mt-auto pt-4 text-[14px] font-semibold text-[#0B1A2A]">
                 수강생 <span className="text-[#C8372D]">50% 할인</span> 구입
               </p>
             </div>
@@ -957,14 +979,17 @@ export default function Rag() {
       </Section>
 
       {/* BENEFITS */}
-      <Section label="수강생 혜택" sub="신청하신 분께 세 가지를 더 드립니다">
-        <ul className="grid md:grid-cols-3 gap-8 md:gap-10">
-          {BENEFITS.map(([t, d]) => (
-            <li key={t} className="border-t-2 border-[#C8372D] pt-5">
-              <p className="text-[19px] font-bold text-[#0E1A2B] leading-snug" style={SERIF}>
+      <Section label="수강생 혜택" sub="신청하신 분께 세 가지를 더 드립니다" tone="dark">
+        <ul className="grid md:grid-cols-3 gap-4">
+          {BENEFITS.map(([t, d], i) => (
+            <li key={t} className="rounded-xl border border-white/12 bg-white/[0.05] p-6 md:p-7">
+              <span className="text-[44px] font-black leading-none bg-[linear-gradient(135deg,#9BE7B9,#2EC4B6)] bg-clip-text text-transparent" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <p className="mt-4 text-[19px] font-bold text-white leading-snug" style={SERIF}>
                 {t}
               </p>
-              <p className="mt-3 text-[15px] leading-[1.75] text-[#4A5566]">{d}</p>
+              <p className="mt-3 text-[15px] leading-[1.75] text-[#B7C5D3]">{d}</p>
             </li>
           ))}
         </ul>
@@ -974,14 +999,14 @@ export default function Rag() {
       <Section id="apply" label="수강 안내" sub="신청부터 확정까지 세 단계입니다">
         <ol className="grid md:grid-cols-3 gap-8 md:gap-10 mb-14">
           {STEPS.map(([t, d], i) => (
-            <li key={t} className="border-t border-[#0E1A2B] pt-5">
+            <li key={t} className="border-t border-[#0B1A2A] pt-5">
               <p className="text-[13px] text-[#5B6676] mb-2">{i + 1}단계</p>
-              <p className="text-[17px] font-semibold text-[#0E1A2B] mb-2">{t}</p>
+              <p className="text-[17px] font-semibold text-[#0B1A2A] mb-2">{t}</p>
               <p className="text-[15px] leading-[1.7] text-[#5B6676]">{d}</p>
             </li>
           ))}
         </ol>
-        <div className="relative overflow-hidden bg-[#0E1A2B] text-white rounded-md px-8 py-10 md:px-12 md:py-12 grid md:grid-cols-[1fr_auto] gap-8 items-center">
+        <div className="relative overflow-hidden bg-[#0B1A2A] text-white rounded-xl shadow-[0_30px_70px_-30px_rgba(11,26,42,.7)] px-8 py-10 md:px-12 md:py-12 grid md:grid-cols-[1fr_auto] gap-8 items-center">
           <div>
             <p className="text-[15px] text-[#AEB8C6]">
               {COURSE.cohort}, {COURSE.period}
@@ -1028,7 +1053,7 @@ export default function Rag() {
             <button
               type="button"
               onClick={openForm}
-              className="w-full rounded-md border-2 border-dashed border-[#C9D0DA] bg-white px-6 py-6 text-[16px] font-semibold text-[#0E1A2B] hover:border-[#0E1A2B]"
+              className="w-full rounded-md border-2 border-dashed border-[#C9D0DA] bg-white px-6 py-6 text-[16px] font-semibold text-[#0B1A2A] hover:border-[#0B1A2A]"
             >
               신청서 열기
             </button>
@@ -1041,7 +1066,7 @@ export default function Rag() {
         <div className="border-t border-[#D5DAE1]">
           {FAQ.map(([q, a]) => (
             <details key={q} className="group border-b border-[#D5DAE1]">
-              <summary className="list-none cursor-pointer py-5 flex items-center justify-between gap-6 text-[16px] font-semibold text-[#0E1A2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C8372D]">
+              <summary className="list-none cursor-pointer py-5 flex items-center justify-between gap-6 text-[16px] font-semibold text-[#0B1A2A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C8372D]">
                 {q}
                 <span className="text-[#8A94A3] text-[20px] font-light transition-transform group-open:rotate-45" aria-hidden="true">
                   +
@@ -1065,22 +1090,25 @@ export default function Rag() {
       </Section>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#D5DAE1] bg-white">
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-12 grid md:grid-cols-[1fr_auto] gap-8 text-[13px] text-[#5B6676] leading-[1.9]">
+      <footer className="bg-[#08131F] text-[#8FA3B7]">
+        <div className="max-w-[1160px] mx-auto px-5 md:px-8 py-10 grid md:grid-cols-[1fr_auto] gap-8 text-[13px] leading-[1.9]">
           <div>
-            <img src="/itscoding-logo.svg" alt="이츠코딩" className="h-7 w-auto mb-4" />
+            <img src="/itscoding-logo-white.svg" alt="이츠코딩" className="h-7 w-auto mb-4" />
             <p>상호명 이츠코딩, 대표 박매일, 사업자등록번호 485-42-01156</p>
             <p>광주 서구 금호동 1110, 010-7504-1975, bitcocom@empas.com</p>
-            <p className="mt-3 text-[12px] text-[#8A94A3]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
+            <p className="mt-3 text-[12px] text-[#5F7286]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
           </div>
           <div className="flex md:flex-col gap-4 md:gap-2 md:text-right">
-            <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[#0E1A2B] hover:underline">
+            <a href="/" className="text-white hover:underline">
+              이츠코딩 메인
+            </a>
+            <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-white hover:underline">
               카카오톡 상담
             </a>
-            <a href="mailto:bitcocom@empas.com" className="text-[#0E1A2B] hover:underline">
+            <a href="mailto:bitcocom@empas.com" className="text-white hover:underline">
               이메일 문의
             </a>
-            <a href="/privacy" className="text-[#0E1A2B] hover:underline font-semibold">
+            <a href="/privacy" className="text-white hover:underline font-semibold">
               개인정보처리방침
             </a>
           </div>
@@ -1104,7 +1132,7 @@ export default function Rag() {
           role="dialog"
           aria-modal="true"
           aria-label={zoom.title}
-          className="fixed inset-0 z-50 bg-[#0E1A2B]/80 flex items-center justify-center p-4 md:p-10"
+          className="fixed inset-0 z-50 bg-[#0B1A2A]/80 flex items-center justify-center p-4 md:p-10"
           onClick={() => setZoom(null)}
         >
           <figure className="m-0 max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>

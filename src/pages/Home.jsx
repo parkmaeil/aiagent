@@ -314,62 +314,76 @@ export default function Home() {
         </div>
 
         {/* 강사 */}
-        <div className="mt-14 grid lg:grid-cols-[1fr_1.15fr] gap-12">
-          <div className="flex gap-6 items-start">
-            <img src="/park.jpg" alt="박매일 강사" className="w-32 h-[154px] md:w-40 md:h-48 object-cover rounded-md shrink-0" />
-            <div>
-              <p className="text-[24px] font-bold">박매일</p>
-              <p className="mt-1 text-[14px] text-[#5B6676]">이츠코딩 대표, Spring AI 교재 저자 (이지스퍼블리싱)</p>
-              <p className="mt-4 text-[15px] leading-[1.8] text-[#3B4656]">
-                20년 넘게 실무와 교육 현장을 오가며 Java와 Spring 백엔드를 가르쳐 왔습니다. 최근에는 Spring AI로 에이전트와 RAG를
-                만드는 과정을 주로 가르칩니다.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
-                {[
-                  ["인프런 강의", "https://www.inflearn.com/search?s=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
-                  ["패스트캠퍼스 강의", "https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
-                ].map(([t, h]) => (
-                  <a
-                    key={t}
-                    href={h}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]"
-                  >
-                    {t}
-                  </a>
-                ))}
-              </div>
-              <div className="mt-6 flex items-center gap-4 rounded-md bg-[#F4F6F9] p-4">
-                <img
-                  src="/rag/book-springai.png"
-                  width="496"
-                  height="637"
-                  alt="Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문 표지"
-                  className="w-[60px] h-auto rounded-[2px] border border-[#E3E7EC]"
-                />
-                <div>
-                  <p className="text-[12.5px] text-[#5B6676]">강사 저서, 이지스퍼블리싱</p>
-                  <p className="mt-0.5 text-[15px] font-bold leading-snug">Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문</p>
+        <div className="mt-14 grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-12 items-start">
+          <div>
+            <div className="flex gap-6 items-start">
+              <img src="/park.jpg" alt="박매일 강사" className="w-32 h-[154px] md:w-40 md:h-48 object-cover rounded-md shrink-0" />
+              <div>
+                <p className="text-[24px] font-bold">박매일</p>
+                <p className="mt-1 text-[14px] text-[#5B6676]">이츠코딩 대표, Spring AI 교재 저자 (이지스퍼블리싱)</p>
+                <p className="mt-4 text-[15px] leading-[1.8] text-[#3B4656]">
+                  20년 넘게 실무와 교육 현장을 오가며 Java와 Spring 백엔드를 가르쳐 왔습니다. 최근에는 Spring AI로 에이전트와 RAG를
+                  만드는 과정을 주로 가르칩니다.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+                  {[
+                    ["인프런 강의", "https://www.inflearn.com/search?s=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
+                    ["패스트캠퍼스 강의", "https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
+                  ].map(([t, h]) => (
+                    <a
+                      key={t}
+                      href={h}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]"
+                    >
+                      {t}
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
+
+            <details className="group mt-8 rounded-md border border-[#E3E7EC] bg-white">
+              <summary className="list-none cursor-pointer flex items-center justify-between gap-4 px-5 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#138A7E]">
+                <span className="text-[17px] font-bold">
+                  강사 경력 <span className="text-[#138A7E]">20년</span>
+                  <span className="ml-2 text-[14px] font-normal text-[#5B6676]">주요 강의 이력 {CAREERS.length}개</span>
+                </span>
+                <span className="text-[24px] leading-none font-light text-[#5B6676] transition-transform group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <ul className="grid sm:grid-cols-2 gap-2.5 px-5 pb-5">
+                {CAREERS.map((c) => (
+                  <li key={c} className="flex items-start gap-3 rounded-md bg-[#F4F6F9] px-4 py-3 text-[14.5px] leading-[1.5] text-[#2B3646]">
+                    <svg viewBox="0 0 20 20" className="mt-[2px] h-[18px] w-[18px] shrink-0 text-[#2EC4B6]" aria-hidden="true">
+                      <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                      <path d="M6.3 10.2l2.5 2.4 4.9-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
-          <div>
-            <h3 className="text-[20px] font-bold">
-              강사 경력 <span className="text-[#138A7E]">20년</span>
-            </h3>
-            <ul className="mt-4 grid sm:grid-cols-2 gap-2.5">
-              {CAREERS.map((c) => (
-                <li key={c} className="flex items-start gap-3 rounded-md border border-[#E3E7EC] bg-white px-4 py-3.5 text-[15px] leading-[1.5] text-[#2B3646]">
-                  <svg viewBox="0 0 20 20" className="mt-[2px] h-[18px] w-[18px] shrink-0 text-[#2EC4B6]" aria-hidden="true">
-                    <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                    <path d="M6.3 10.2l2.5 2.4 4.9-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  {c}
-                </li>
-              ))}
-            </ul>
+
+          <div className="rounded-lg bg-[#F4F6F9] p-6 md:p-8 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-6 items-center sm:items-start">
+            <img
+              src="/rag/book-springai.png"
+              width="496"
+              height="637"
+              alt="Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문 표지"
+              className="w-[180px] h-auto shrink-0 rounded-[3px] border border-[#E3E7EC] shadow-[6px_8px_0_#D5DAE1]"
+            />
+            <div>
+              <p className="text-[13px] font-semibold text-[#138A7E]">강사 저서, 이지스퍼블리싱</p>
+              <p className="mt-1.5 text-[21px] font-bold leading-snug">Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문</p>
+              <p className="mt-1 text-[14px] text-[#5B6676]">박매일 지음</p>
+              <p className="mt-4 text-[15px] leading-[1.7] text-[#3B4656]">
+                LLM, RAG, 도구 호출, MCP, 멀티모달, 벡터 DB까지 Spring AI로 AI 에이전트를 만드는 기본기를 처음부터 다룹니다.
+              </p>
+            </div>
           </div>
         </div>
 

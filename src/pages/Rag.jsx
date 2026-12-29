@@ -518,7 +518,7 @@ function ApplyForm({ onClose }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center justify-center rounded-md bg-[#47852A] text-white font-semibold px-8 py-4 text-[16px] hover:bg-[#3D7A24] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1A2A]"
+          className="inline-flex items-center justify-center rounded-md bg-[#C8372D] text-white font-semibold px-8 py-4 text-[16px] hover:bg-[#A82C23] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1A2A]"
         >
           {status === "sending" ? "보내는 중…" : "신청서 보내기"}
         </button>
@@ -559,7 +559,7 @@ export default function Rag() {
   }, []);
 
   const primaryBtn =
-    "inline-flex items-center justify-center rounded-md bg-[#47852A] text-white font-semibold hover:bg-[#3D7A24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#47852A]";
+    "inline-flex items-center justify-center rounded-md bg-[#5EDBC4] text-[#0B1A2A] font-bold hover:bg-[#7EE6D2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2EC4B6]";
 
   return (
     <div
@@ -634,7 +634,7 @@ export default function Rag() {
               <a
                 href="#apply-form"
                 onClick={openForm}
-                className={`${primaryBtn} !bg-[#C8372D] hover:!bg-[#A82C23] focus-visible:!outline-white px-7 py-4 text-[16px]`}
+                className={`${primaryBtn} !bg-[#C8372D] hover:!bg-[#A82C23] !text-white focus-visible:!outline-white px-7 py-4 text-[16px]`}
               >
                 수강 신청하기
               </a>
@@ -1040,7 +1040,7 @@ export default function Rag() {
           <a
             href="#apply-form"
             onClick={openForm}
-            className="justify-self-start md:justify-self-end px-8 py-4 rounded-md bg-[#47852A] text-white text-[16px] font-semibold hover:bg-[#3D7A24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="justify-self-start md:justify-self-end px-8 py-4 rounded-md bg-[#C8372D] text-white text-[16px] font-semibold hover:bg-[#A82C23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             수강 신청하기
           </a>
@@ -1136,7 +1136,7 @@ export default function Rag() {
           <p className="text-[12px] text-[#8A94A3] line-through">정가 {won(COURSE.listPrice)}</p>
           <p className="text-[17px] font-bold text-[#C8372D]">1기 {won(COURSE.price)}</p>
         </div>
-        <a href="#apply-form" onClick={openForm} className={`${primaryBtn} px-6 py-3 text-[15px]`}>
+        <a href="#apply-form" onClick={openForm} className={`${primaryBtn} !bg-[#C8372D] hover:!bg-[#A82C23] !text-white px-6 py-3 text-[15px]`}>
           수강 신청하기
         </a>
       </div>

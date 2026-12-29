@@ -1,0 +1,299 @@
+import React from "react";
+import { Link } from "react-router";
+
+/* ------------------------------------------------------------------
+ * 이츠코딩 메인 화면
+ * 새 과정을 열면 OPEN 에, 끝난 과정은 PAST 에 한 줄씩 추가하면 됩니다.
+ * ------------------------------------------------------------------ */
+const KAKAO_CHANNEL_URL = "https://pf.kakao.com/_xccHmG";
+
+const OPEN = [
+  {
+    to: "/rag",
+    cohort: "1기 모집 중",
+    title: "비용 없는 사내망 RAG 구축",
+    summary: "외부 API 없이 사내 문서로 답하는 챗봇을 Spring AI와 전자정부 표준프레임워크로 내 PC에 직접 세웁니다.",
+    tags: ["Spring AI 1.1.8", "전자정부 표준프레임워크 5.1.0", "Ollama", "Redis Stack"],
+    facts: [
+      ["기간", "2027년 1월 12일 – 2월 4일"],
+      ["시간", "화, 목 저녁 8시 – 10시"],
+      ["구성", "4주 8회, 총 16시간"],
+      ["정원", "선착순 20명"],
+    ],
+    listPrice: "400,000원",
+    price: "200,000원",
+    priceNote: "1기 런칭가",
+    goal: "4주 뒤, 실무 RAG 포트폴리오 완성",
+  },
+];
+
+const PAST = [
+  {
+    to: "/aiagent",
+    title: "5주 완성 AI 에이전트 부트캠프",
+    summary: "Spring AI와 MCP로 현업 수준의 지능형 에이전트 시스템을 만드는 과정입니다.",
+    meta: "2026년 2월 23일 – 3월 30일, 5주 주 3회 실시간 라이브 (LAB, COACH)",
+    tags: ["Spring AI", "MCP", "Multi Agent", "RAG"],
+  },
+];
+
+const WHAT = [
+  ["라이브 과정", "실시간으로 함께 만들고, 회차마다 결과물이 남는 소수 정원 과정"],
+  ["온라인 강의", "인프런과 패스트캠퍼스에서 Java, Spring, Spring AI 강의 운영"],
+  ["기업·기관 교육", "학교, 기관, 기업 맞춤 AI·백엔드 교육과 출강"],
+];
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-white text-[#0E1A2B] font-['Pretendard',sans-serif] [word-break:keep-all]">
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+      />
+
+      {/* HEADER */}
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E3E7EC]">
+        <div className="max-w-[1120px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+          <Link to="/" aria-label="이츠코딩 홈">
+            <img src="/itscoding-logo.svg" alt="이츠코딩" className="h-8 w-auto" />
+          </Link>
+          <nav className="flex items-center gap-6 text-[14px]">
+            <a href="#open" className="hidden sm:inline text-[#5B6676] hover:text-[#0E1A2B]">
+              모집 중인 과정
+            </a>
+            <a href="#past" className="hidden sm:inline text-[#5B6676] hover:text-[#0E1A2B]">
+              지난 과정
+            </a>
+            <a
+              href={KAKAO_CHANNEL_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-md bg-[#FEE500] px-4 py-2 font-semibold text-[#191919] hover:bg-[#F5DC00]"
+            >
+              카카오톡 상담
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-[#E3E7EC]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-60 [background-image:linear-gradient(#EEF2F5_1px,transparent_1px),linear-gradient(90deg,#EEF2F5_1px,transparent_1px)] [background-size:56px_56px]"
+        />
+        <div className="relative max-w-[1120px] mx-auto px-5 md:px-8 pt-16 pb-16 md:pt-24 md:pb-20">
+          <p className="text-[15px] font-semibold text-[#138A7E]">OPENING · INTELLIGENCE · GROWTH</p>
+          <h1 className="mt-5 text-[38px] leading-[1.22] md:text-[58px] md:leading-[1.15] font-black tracking-[-0.025em]">
+            직접 만들어 보며 배우는
+            <br />
+            AI·백엔드 라이브 과정
+          </h1>
+          <p className="mt-6 max-w-[34em] text-[17px] md:text-[19px] leading-[1.75] text-[#3B4656]">
+            이츠코딩은 Java, Spring, Spring AI를 20년 넘게 가르쳐 온 박매일 강사가 운영합니다. 수업이 끝나면 내 PC에서 돌아가는
+            결과물이 남도록 설계합니다.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-5">
+            <Link
+              to="/rag"
+              className="inline-flex items-center rounded-md bg-[#0E1A2B] px-7 py-4 text-[16px] font-semibold text-white hover:bg-[#1E2E45]"
+            >
+              모집 중인 과정 보기
+            </Link>
+            <a href="#past" className="text-[16px] font-semibold border-b-2 border-[#0E1A2B] pb-0.5">
+              지난 과정 보기
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* OPEN */}
+      <section id="open" className="scroll-mt-20 max-w-[1120px] mx-auto px-5 md:px-8 py-16 md:py-24">
+        <SectionHead title="모집 중인 라이브 과정" sub="지금 신청할 수 있는 과정입니다" />
+        <div className="space-y-6">
+          {OPEN.map((c) => (
+            <Link
+              key={c.to}
+              to={c.to}
+              className="group block rounded-lg border-2 border-[#0E1A2B] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#138A7E]"
+            >
+              <div className="grid md:grid-cols-[1.35fr_1fr]">
+                <div className="p-7 md:p-10">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#E3F6F1] px-3 py-1 text-[13px] font-bold text-[#0F7A6F]">
+                    <span className="h-2 w-2 rounded-full bg-[#2EC4B6]" aria-hidden="true" />
+                    {c.cohort}
+                  </span>
+                  <h3 className="mt-4 text-[28px] md:text-[36px] font-black leading-[1.2] tracking-[-0.02em]">{c.title}</h3>
+                  <p className="mt-4 text-[16px] leading-[1.75] text-[#3B4656] max-w-[30em]">{c.summary}</p>
+                  <p className="mt-5 inline-block rounded-md border-2 border-[#C8372D] px-3 py-1.5 text-[15px] font-bold text-[#C8372D]">
+                    {c.goal}
+                  </p>
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {c.tags.map((t) => (
+                      <li key={t} className="rounded-md bg-[#F1F4F7] px-3 py-1.5 text-[13px] text-[#3B4656]">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="bg-[#0E1A2B] text-white p-7 md:p-10 flex flex-col">
+                  <dl className="space-y-3">
+                    {c.facts.map(([k, v]) => (
+                      <div key={k} className="flex gap-4 text-[15px]">
+                        <dt className="w-10 shrink-0 text-[#8FA0B5]">{k}</dt>
+                        <dd className="font-semibold">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="mt-8 md:mt-auto pt-6 border-t border-white/15">
+                    <p className="text-[14px] text-[#8FA0B5]">
+                      <span className="line-through">정가 {c.listPrice}</span>
+                      <span className="ml-2 text-[#F2A39C] font-semibold">{c.priceNote}</span>
+                    </p>
+                    <p className="mt-1 text-[34px] font-black leading-none">{c.price}</p>
+                    <span className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-[#C8372D] px-6 py-4 text-[16px] font-semibold text-white group-hover:bg-[#A82C23]">
+                      과정 자세히 보고 신청하기
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* PAST */}
+      <section id="past" className="scroll-mt-20 bg-[#F4F6F9] border-y border-[#E3E7EC]">
+        <div className="max-w-[1120px] mx-auto px-5 md:px-8 py-16 md:py-24">
+          <SectionHead title="지난 라이브 과정" sub="모집이 끝난 과정입니다. 과정 소개는 계속 볼 수 있습니다" />
+          <div className="grid md:grid-cols-2 gap-6">
+            {PAST.map((c) => (
+              <Link
+                key={c.to}
+                to={c.to}
+                className="group flex flex-col rounded-lg border border-[#C9D0DA] bg-white p-7 hover:border-[#0E1A2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#138A7E]"
+              >
+                <span className="self-start rounded-full bg-[#E3E7EC] px-3 py-1 text-[13px] font-semibold text-[#5B6676]">모집 종료</span>
+                <h3 className="mt-4 text-[22px] font-bold leading-snug">{c.title}</h3>
+                <p className="mt-3 text-[15px] leading-[1.7] text-[#3B4656]">{c.summary}</p>
+                <p className="mt-3 text-[14px] text-[#5B6676]">{c.meta}</p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {c.tags.map((t) => (
+                    <li key={t} className="rounded-md bg-[#F1F4F7] px-3 py-1.5 text-[13px] text-[#3B4656]">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-6 pt-5 border-t border-[#E3E7EC] text-[15px] font-semibold text-[#0E1A2B] group-hover:underline underline-offset-4">
+                  과정 소개 보기
+                </span>
+              </Link>
+            ))}
+            <div className="rounded-lg border-2 border-dashed border-[#C9D0DA] p-7 flex flex-col justify-center">
+              <p className="text-[18px] font-bold">다음 과정 소식 받기</p>
+              <p className="mt-2 text-[15px] leading-[1.7] text-[#3B4656]">
+                카카오톡 채널을 추가하시면 새 라이브 과정이 열릴 때 가장 먼저 알려 드립니다.
+              </p>
+              <a
+                href={KAKAO_CHANNEL_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 self-start rounded-md bg-[#FEE500] px-5 py-2.5 text-[15px] font-semibold text-[#191919] hover:bg-[#F5DC00]"
+              >
+                카카오톡 채널 추가
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section className="max-w-[1120px] mx-auto px-5 md:px-8 py-16 md:py-24">
+        <SectionHead title="이츠코딩을 소개합니다" sub="가르치는 사람이 직접 만들어 보고 가르칩니다" />
+        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-12">
+          <div className="flex gap-6 items-start">
+            <img src="/park.jpg" alt="박매일 강사" className="w-32 h-[154px] md:w-40 md:h-48 object-cover rounded-md shrink-0" />
+            <div>
+              <p className="text-[24px] font-bold">박매일</p>
+              <p className="mt-1 text-[14px] text-[#5B6676]">이츠코딩 대표, Spring AI 교재 저자 (이지스퍼블리싱)</p>
+              <p className="mt-4 text-[15px] leading-[1.8] text-[#3B4656]">
+                20년 넘게 실무와 교육 현장을 오가며 Java와 Spring 백엔드를 가르쳐 왔습니다. 최근에는 Spring AI로 에이전트와 RAG를
+                만드는 과정을 주로 가르칩니다.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+                {[
+                  ["인프런 강의", "https://www.inflearn.com/search?s=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
+                  ["패스트캠퍼스 강의", "https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
+                ].map(([t, h]) => (
+                  <a
+                    key={t}
+                    href={h}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-4 decoration-[#B9C1CC] hover:decoration-[#0E1A2B]"
+                  >
+                    {t}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div>
+            <ul className="border-t-2 border-[#0E1A2B]">
+              {WHAT.map(([t, d]) => (
+                <li key={t} className="border-b border-[#D5DAE1] py-5 grid sm:grid-cols-[140px_1fr] gap-x-6 gap-y-1">
+                  <p className="text-[16px] font-bold">{t}</p>
+                  <p className="text-[15px] leading-[1.7] text-[#3B4656]">{d}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex items-center gap-5 rounded-md bg-[#F4F6F9] p-5">
+              <img
+                src="/rag/book-springai.png"
+                width="496"
+                height="637"
+                alt="Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문 표지"
+                className="w-[72px] h-auto rounded-[2px] border border-[#E3E7EC]"
+                loading="lazy"
+              />
+              <div>
+                <p className="text-[13px] text-[#5B6676]">강사 저서, 이지스퍼블리싱</p>
+                <p className="mt-1 text-[16px] font-bold leading-snug">Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-[#E3E7EC] bg-[#F4F6F9]">
+        <div className="max-w-[1120px] mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-6 text-[13px] leading-[1.8] text-[#5B6676]">
+          <div>
+            <img src="/itscoding-logo.svg" alt="이츠코딩" className="h-7 w-auto mb-4" />
+            <p>상호명 이츠코딩, 대표 박매일, 사업자등록번호 485-42-01156</p>
+            <p>광주 서구 금호동 1110, 010-7504-1975, bitcocom@empas.com</p>
+            <p className="mt-3 text-[12px] text-[#8A94A3]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
+          </div>
+          <div className="flex md:flex-col gap-4 md:gap-2 md:text-right">
+            <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[#0E1A2B] hover:underline">
+              카카오톡 상담
+            </a>
+            <a href="mailto:bitcocom@empas.com" className="text-[#0E1A2B] hover:underline">
+              이메일 문의
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function SectionHead({ title, sub }) {
+  return (
+    <div className="mb-10">
+      <span className="block h-[3px] w-10 bg-[#2EC4B6]" aria-hidden="true" />
+      <h2 className="mt-5 text-[28px] md:text-[34px] font-black tracking-[-0.02em]">{title}</h2>
+      <p className="mt-2 text-[15px] text-[#5B6676]">{sub}</p>
+    </div>
+  );
+}

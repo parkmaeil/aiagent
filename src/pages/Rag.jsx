@@ -41,7 +41,7 @@ const SPEC = [
   ["구성", COURSE.sessions],
   ["대상", "재직자, 일반인, 학생"],
   ["정원", COURSE.seats],
-  ["방식", "실시간 온라인, 녹화본"],
+  ["방식", "실시간 온라인, 녹화본 링크 제공"],
 ];
 
 const SESSIONS = [
@@ -223,7 +223,7 @@ const FAQ = [
   ["GPU가 없는 노트북이나 PC에서도 되나요?", "됩니다. 노트북이든 데스크톱 PC든 GPU 없이 실습할 수 있습니다. 위 채팅 화면도 GPU 없이 4B 크기 모델로 돌린 결과입니다. 메모리는 16GB 이상을 권장합니다."],
   ["설치하다 막히면 어떻게 하나요?", "첫 시간 전에 설치 점검표를 보내 드리고, 막히는 부분은 카카오톡으로 미리 도와드립니다. 수업 시간에는 실습에 집중합니다."],
   ["현금영수증은 어떻게 받나요?", "신청서에서 현금영수증을 고르시면, 입금을 확인한 뒤 신청서에 적은 전화번호로 발행해 드립니다."],
-  ["수업에 빠지면 다시 볼 수 있나요?", "회차별 녹화본을 수강 기간 동안 다시 보실 수 있습니다."],
+  ["수업에 빠지면 다시 볼 수 있나요?", "회차가 끝나면 녹화본 링크를 보내 드립니다. 수강 기간 동안 링크로 다시 보실 수 있습니다."],
   ["인원이 모자라면 어떻게 되나요?", "최소 8명이 모이지 않으면 폐강하고, 낸 수강료는 전액 돌려드립니다."],
 ];
 
@@ -617,6 +617,10 @@ export default function Rag() {
               <br />
               <span className="bg-[linear-gradient(100deg,#9BE7B9_0%,#5EDBC4_45%,#2EC4B6_100%)] bg-clip-text text-transparent">사내망 RAG 구축</span>
             </h1>
+            <p className="mt-4 max-w-[34em] text-[13.5px] leading-[1.7] text-[#8FA3B7]">
+              <b className="font-semibold text-[#C9F2E8]">RAG(검색 증강 생성)란?</b> AI가 답하기 전에 우리 회사 문서에서 관련 내용을 먼저
+              찾아보고, 그 내용을 근거로 답하게 하는 방법입니다. 문서에 없는 내용은 지어내지 않습니다.
+            </p>
             <p className="mt-6 inline-block rounded-md border-2 border-[#F2A39C] px-4 py-2 text-[17px] md:text-[19px] font-bold text-[#FFC2BB]">
               4주 뒤, 실무 RAG 포트폴리오 완성
             </p>
@@ -1021,7 +1025,7 @@ export default function Rag() {
               {won(COURSE.price)}
             </p>
             <p className="mt-2 text-[15px] text-[#AEB8C6]">
-              {COURSE.sessions}, 정원 20명, 녹화본과 교안 PDF 제공
+              {COURSE.sessions}, 정원 20명, 녹화본 링크와 교안 PDF 제공
             </p>
             <p className="mt-1 text-[13px] text-[#8A94A3]">1기만 런칭가로 받고, 2기부터는 정가로 운영합니다.</p>
           </div>

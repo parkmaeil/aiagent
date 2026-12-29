@@ -212,7 +212,7 @@ export default function Home() {
           </Link>
           <nav className="flex items-center gap-6 text-[14px]">
             <a href="#open" className="hidden sm:inline text-[#5B6676] hover:text-[#0B1A2A]">
-              모집 중인 과정
+              컨설팅 교육 신청
             </a>
             {PAST.length > 0 && (
               <a href="#past" className="hidden sm:inline text-[#5B6676] hover:text-[#0B1A2A]">

@@ -175,7 +175,8 @@ const FAQ = [
   ["인원이 모자라면 어떻게 되나요?", "최소 8명이 모이지 않으면 폐강하고, 낸 수강료는 전액 돌려드립니다."],
 ];
 
-const SERIF = { fontFamily: "'Noto Serif KR', serif" };
+// 제목 글꼴: 본문과 같은 Pretendard(고딕)
+const SERIF = { fontFamily: "'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" };
 
 function Section({ id, label, sub, children, tone = "white" }) {
   return (
@@ -301,7 +302,6 @@ export default function Rag() {
     document.title = "비용 없는 사내망 RAG 구축 라이브 | 이츠코딩";
     const links = [
       "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
-      "https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap",
     ].map((href) => {
       const el = document.createElement("link");
       el.rel = "stylesheet";

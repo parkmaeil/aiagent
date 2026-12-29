@@ -54,6 +54,59 @@ const CAREERS = [
   "인공지능·정보기술개발 직업능력개발훈련교사",
 ];
 
+const HISTORY_STATS = [
+  ["2004년", "첫 대학 강의"],
+  ["12년", "IT 교육센터 운영"],
+  ["14개", "인프런 온라인 강의"],
+  ["5개", "국가 자격 (기사, 교원, 훈련교사)"],
+];
+
+const HISTORY = [
+  {
+    era: "이츠코딩",
+    range: "2022 – 현재",
+    items: [
+      ["2027", "「비용 없는 사내망 RAG 구축」 라이브 1기 개강"],
+      ["2026", "5주 완성 AI 에이전트 부트캠프 운영"],
+      ["2026", "전북인공지능고등학교 산학협력교사, 인공지능·디지털트윈 직업능력개발훈련교사 자격 취득"],
+      ["2025", "인프런 Spring AI 실전 시리즈 공개 (AI 에이전트, Multi Agent, 코드 리뷰 에이전트, PlayMCP)"],
+      ["2023", "패스트캠퍼스 백엔드 부트캠프 프로젝트 강사"],
+      ["2022", "이츠코딩 설립, 온라인 콘텐츠 개발과 기업 컨설팅 시작"],
+    ],
+  },
+  {
+    era: "학교와 기관으로",
+    range: "2019 – 2025",
+    items: [
+      ["2020", "조선대학교 신산업융합학부 초빙객원교수, 스마트인재개발원 인공지능사관학교 강의"],
+      ["2019", "광주소프트웨어마이스터고 산학협력교사 (SW 강의와 프로젝트 실습, 2025년까지)"],
+      ["2019", "한국전력공사 디지털변환 In-house 코딩교육 수행"],
+      ["2019", "인프런 지식공유자 시작 (Java, Spring, MVC 프레임워크 강의)"],
+    ],
+  },
+  {
+    era: "비트소프트웨어교육센터",
+    range: "2009 – 2021",
+    items: [
+      ["2017", "국가기간·전략산업직종훈련 4차 산업혁명 SW교육 (사물인터넷, 빅데이터 과정)"],
+      ["2015", "한국산업인력공단 NCS 기업활용 컨설턴트, 조선대학교 산업기술창업대학원 강의"],
+      ["2014", "한국사물인터넷연구원 설립 (SW 개발과 기업 기술 자문), 목포대학교 LINC 사업단 교육"],
+      ["2013", "정보통신산업진흥원(NIPA) SW 융합 채용연수과정 공동책임자"],
+      ["2011", "광주정보문화산업진흥원 IT·SW 전문인력 양성교육"],
+      ["2009", "비트소프트웨어교육센터 설립, IT 국비위탁교육과 해외취업 사업 운영"],
+    ],
+  },
+  {
+    era: "현장 개발과 첫 강의",
+    range: "2004 – 2008",
+    items: [
+      ["2008", "호남대학교 해외취업 프로그램 운영, 교원자격(전자계산)과 정보기술개발 직업훈련교사 자격 취득"],
+      ["2007", "알엠텍 기술연구소에서 공장자동화 SW 구축"],
+      ["2004", "조선이공대학교 컴퓨터정보과 SW 프로그래밍 강의"],
+    ],
+  },
+];
+
 const WHAT = [
   ["라이브 과정", "실시간으로 함께 만들고, 회차마다 결과물이 남는 소수 정원 과정"],
   ["온라인 강의", "인프런과 패스트캠퍼스에서 Java, Spring, Spring AI 강의 운영"],
@@ -80,6 +133,9 @@ export default function Home() {
             </a>
             <a href="#past" className="hidden sm:inline text-[#5B6676] hover:text-[#0E1A2B]">
               지난 과정
+            </a>
+            <a href="#history" className="hidden lg:inline text-[#5B6676] hover:text-[#0E1A2B]">
+              히스토리
             </a>
             <a href="#b2b" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">
               위탁교육 문의
@@ -326,6 +382,45 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* HISTORY */}
+      <section id="history" className="scroll-mt-20 bg-[#F4F6F9] border-y border-[#E3E7EC]">
+        <div className="max-w-[1120px] mx-auto px-5 md:px-8 py-16 md:py-24">
+          <SectionHead title="이츠코딩 히스토리" sub="현장 개발자에서 교육센터, 학교, 그리고 이츠코딩까지" />
+          <dl className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-12">
+            {HISTORY_STATS.map(([n, l]) => (
+              <div key={l} className="flex flex-col rounded-md bg-white border border-[#E3E7EC] px-5 py-5">
+                <dt className="text-[13.5px] text-[#5B6676] order-2">{l}</dt>
+                <dd className="text-[28px] md:text-[32px] font-black text-[#0E1A2B] leading-none mb-2">{n}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="space-y-10">
+            {HISTORY.map((g, gi) => (
+              <div key={g.era} className="grid md:grid-cols-[220px_1fr] gap-x-10 gap-y-4">
+                <div className="md:sticky md:top-24 self-start">
+                  <p className={`text-[19px] font-bold ${gi === 0 ? "text-[#138A7E]" : "text-[#0E1A2B]"}`}>{g.era}</p>
+                  <p className="mt-1 text-[14px] text-[#5B6676]">{g.range}</p>
+                </div>
+                <ol className="relative border-l-2 border-[#C9D0DA] pl-7 space-y-5">
+                  {g.items.map(([y, t], i) => (
+                    <li key={y + i} className="relative">
+                      <span
+                        aria-hidden="true"
+                        className={`absolute -left-[35px] top-[7px] h-3 w-3 rounded-full border-2 border-white ${
+                          gi === 0 && i === 0 ? "bg-[#2EC4B6] ring-4 ring-[#2EC4B6]/20" : "bg-[#8A94A3]"
+                        }`}
+                      />
+                      <p className="text-[13px] font-semibold text-[#5B6676]">{y}</p>
+                      <p className="mt-0.5 text-[15.5px] leading-[1.65] text-[#1E2A3A]">{t}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* B2B */}

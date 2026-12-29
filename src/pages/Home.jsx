@@ -30,6 +30,32 @@ const OPEN = [
   },
 ];
 
+const NEXT = {
+  label: "2기 · 피지컬 AI",
+  title: "ESP32-S3 보드를 활용한 AIoT 음성 서비스 제작 과정",
+  summary:
+    "손바닥만 한 ESP32-S3 보드에 마이크와 스피커를 달고, Spring AI 서버와 연결해 말로 묻고 말로 답하는 AI 기기를 직접 만듭니다. 화면 속 AI를 넘어 현실의 기기를 움직이는 피지컬 AI의 첫걸음입니다.",
+  ask: "구미라면축제 언제 해? 카카오톡으로 알려줘",
+  answer: "음성으로 축제 일정을 안내하고, 지도 링크가 담긴 카카오톡을 보내 드렸어요.",
+  flow: [
+    ["음성 입력", "ESP32-S3 + I2S 마이크"],
+    ["음성 인식", "WebSocket 수신, Whisper STT"],
+    ["도구 선택", "Spring AI가 의도를 읽고 Tool 호출"],
+    ["실행", "공공데이터 API, 카카오톡 전송"],
+    ["음성 응답", "TTS, I2S 스피커 출력"],
+  ],
+  parts: ["ESP32-S3", "INMP441 마이크", "MAX98357 스피커", "OLED 0.96", "DHT11 온습도 센서"],
+  learn: [
+    "ESP32-S3 회로 구성과 I2S 오디오 입출력",
+    "WebSocket 음성 스트리밍과 Spring Boot 서버",
+    "Whisper STT 앞단의 무음·잡음 3단계 필터링",
+    "Spring AI Tool Calling으로 공공데이터(축제, 관광, 우리말샘) 연결",
+    "MCP(JSON-RPC)로 기기 쪽 C++ 도구(온습도, 소리 제어) 등록",
+    "카카오톡 메시지 전송과 TTS 음성 응답",
+  ],
+  demo: "https://youtu.be/YoUFRIFQV-c",
+};
+
 const PAST = [
   {
     to: "/aiagent",
@@ -386,6 +412,101 @@ export default function Home() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NEXT */}
+      <section id="next" className="scroll-mt-20 relative overflow-hidden bg-[#0B1A2A] text-white">
+        <div aria-hidden="true" className="absolute right-[-160px] top-[-160px] h-[520px] w-[520px] rounded-full bg-[#7ED9A2] opacity-[0.14] blur-[120px]" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.5] [background-image:radial-gradient(rgba(94,219,196,.22)_1.2px,transparent_1.2px)] [background-size:26px_26px] [mask-image:linear-gradient(90deg,transparent_0%,#000_60%)]"
+        />
+        <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
+          <SectionHead dark title="다음 라이브 과정" sub="준비 중인 과정입니다. 일정이 정해지면 가장 먼저 알려 드립니다" />
+
+          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-12 items-start">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-[#5EDBC4] px-3 py-1 text-[13px] font-black text-[#0B1A2A]">{NEXT.label}</span>
+                <span className="rounded-full border border-white/20 px-3 py-1 text-[13px] text-[#C9D3DE]">준비 중, 일정 미정</span>
+              </div>
+              <h3 className="mt-5 text-[28px] md:text-[38px] font-black leading-[1.22] tracking-[-0.025em]">{NEXT.title}</h3>
+              <p className="mt-5 max-w-[34em] text-[16px] leading-[1.8] text-[#B7C5D3]">{NEXT.summary}</p>
+
+              {/* 대화 예시 */}
+              <div className="mt-8 max-w-[30em] space-y-3" aria-label="기기와 나누는 대화 예시">
+                <p className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-[#5EDBC4] px-4 py-3 text-[15.5px] font-semibold text-[#0B1A2A]">
+                  🎙 {NEXT.ask}
+                </p>
+                <p className="w-fit max-w-[88%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15.5px] text-white">🔊 {NEXT.answer}</p>
+              </div>
+
+              <ul className="mt-8 flex flex-wrap gap-2" aria-label="사용하는 부품">
+                {NEXT.parts.map((t) => (
+                  <li key={t} className="rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-[13.5px] text-[#DCE5EE]">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a
+                  href={KAKAO_CHANNEL_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center rounded-md bg-[#FEE500] px-6 py-3.5 text-[15.5px] font-bold text-[#191919] hover:bg-[#F5DC00]"
+                >
+                  개강 소식 받기
+                </a>
+                <a
+                  href={NEXT.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/25 px-6 py-3.5 text-[15.5px] font-semibold text-white hover:bg-white/10"
+                >
+                  <span aria-hidden="true" className="text-[#5EDBC4]">▶</span>
+                  시연 영상 보기
+                </a>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              {/* 음성 흐름 */}
+              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-6 md:p-7">
+                <p className="text-[15px] font-bold text-[#5EDBC4]">말 한마디가 실행되기까지</p>
+                <ol className="mt-5 space-y-0">
+                  {NEXT.flow.map(([t, d], i) => (
+                    <li key={t} className="relative flex gap-4 pb-5 last:pb-0">
+                      {i < NEXT.flow.length - 1 && (
+                        <span aria-hidden="true" className="absolute left-[15px] top-8 bottom-0 w-px bg-gradient-to-b from-[#5EDBC4]/60 to-[#5EDBC4]/10" />
+                      )}
+                      <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#5EDBC4]/50 bg-[#0B1A2A] text-[13px] font-black text-[#5EDBC4] tabular-nums">
+                        {i + 1}
+                      </span>
+                      <span className="pt-0.5">
+                        <span className="block text-[16px] font-bold">{t}</span>
+                        <span className="block text-[14px] text-[#A9B8C7]">{d}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {/* 배우는 내용 */}
+              <div className="rounded-xl bg-white text-[#0B1A2A] p-6 md:p-7">
+                <p className="text-[15px] font-bold">이런 걸 배웁니다</p>
+                <ul className="mt-4 space-y-2.5">
+                  {NEXT.learn.map((t) => (
+                    <li key={t} className="flex items-start gap-3 text-[14.5px] leading-[1.6] text-[#2B3646]">
+                      <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#2EC4B6]" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>

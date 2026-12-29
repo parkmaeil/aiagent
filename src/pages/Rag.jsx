@@ -560,7 +560,7 @@ export default function Rag() {
       <nav className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#D5DAE1]">
         <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
           <a href="/" aria-label="이츠코딩 홈">
-            <img src="/logo4.png" alt="이츠코딩" className="h-8 w-auto" />
+            <img src="/itscoding-logo.svg" alt="이츠코딩" className="h-8 w-auto" />
           </a>
           <div className="flex items-center gap-6 text-[14px]">
             <a href="#screens" className="hidden md:inline text-[#5B6676] hover:text-[#0E1A2B]">실습 화면</a>
@@ -1068,7 +1068,7 @@ export default function Rag() {
       <footer className="border-t border-[#D5DAE1] bg-white">
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-12 grid md:grid-cols-[1fr_auto] gap-8 text-[13px] text-[#5B6676] leading-[1.9]">
           <div>
-            <img src="/logo4.png" alt="이츠코딩" className="h-7 w-auto mb-4" />
+            <img src="/itscoding-logo.svg" alt="이츠코딩" className="h-7 w-auto mb-4" />
             <p>상호명 이츠코딩, 대표 박매일, 사업자등록번호 485-42-01156</p>
             <p>광주 서구 금호동 1110, 010-7504-1975, bitcocom@empas.com</p>
             <p className="mt-3 text-[12px] text-[#8A94A3]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>

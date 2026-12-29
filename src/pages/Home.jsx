@@ -32,7 +32,7 @@ const PAST = [
     to: "/aiagent",
     title: "5주 완성 AI 에이전트 부트캠프",
     summary: "Spring AI와 MCP로 현업 수준의 지능형 에이전트 시스템을 만드는 과정입니다.",
-    meta: "2026년 2월 23일 – 3월 30일, 5주 주 3회 실시간 라이브 (LAB, COACH)",
+    period: "2026년 2월 23일 – 3월 30일, 주 3회 라이브",
     tags: ["Spring AI", "MCP", "Multi Agent", "RAG"],
   },
 ];
@@ -160,16 +160,38 @@ export default function Home() {
       </header>
 
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-[#E3E7EC]">
+      <section className="relative overflow-hidden border-b border-[#CDEBE3] bg-[linear-gradient(160deg,#DDF4EC_0%,#EEF9F5_45%,#FFFFFF_100%)]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-60 [background-image:linear-gradient(#EEF2F5_1px,transparent_1px),linear-gradient(90deg,#EEF2F5_1px,transparent_1px)] [background-size:56px_56px]"
+          className="absolute inset-0 opacity-70 [background-image:linear-gradient(#D3EEE6_1px,transparent_1px),linear-gradient(90deg,#D3EEE6_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(180deg,#000_0%,transparent_90%)]"
         />
+        <div
+          aria-hidden="true"
+          className="absolute -right-24 -top-24 h-[420px] w-[420px] md:h-[620px] md:w-[620px] rounded-full bg-[radial-gradient(circle,#7ED9A2_0%,rgba(46,196,182,0.35)_40%,transparent_70%)] opacity-60"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 360 240"
+          className="absolute right-[-60px] bottom-[-30px] w-[300px] md:right-[4%] md:top-1/2 md:bottom-auto md:-translate-y-1/2 md:w-[440px] opacity-[0.22] md:opacity-[0.18]"
+        >
+          <defs>
+            <linearGradient id="heroMark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#7ED9A2" />
+              <stop offset="1" stopColor="#2EC4B6" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="360" height="240" rx="120" fill="url(#heroMark)" />
+          <g fill="none" stroke="#FFFFFF" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="118,72 60,120 118,168" />
+            <line x1="204" y1="52" x2="156" y2="188" />
+            <polyline points="242,72 300,120 242,168" />
+          </g>
+        </svg>
         <div className="relative max-w-[1120px] mx-auto px-5 md:px-8 pt-16 pb-16 md:pt-24 md:pb-20">
-          <p className="text-[15px] font-semibold text-[#138A7E]">OPENING · INTELLIGENCE · GROWTH</p>
+          <p className="text-[15px] font-semibold text-[#0F7A6F]">OPENING · INTELLIGENCE · GROWTH</p>
           <h1 className="mt-5 text-[38px] leading-[1.22] md:text-[58px] md:leading-[1.15] font-black tracking-[-0.025em]">
-            직접 만들어 보며 배우는
-            <br />
+            직접 만들어 보며 배우는{" "}
+            <br className="hidden md:block" />
             AI·백엔드 라이브 과정
           </h1>
           <p className="mt-6 max-w-[34em] text-[17px] md:text-[19px] leading-[1.75] text-[#3B4656]">
@@ -249,30 +271,42 @@ export default function Home() {
       <section id="past" className="scroll-mt-20 bg-[#F4F6F9] border-y border-[#E3E7EC]">
         <div className="max-w-[1120px] mx-auto px-5 md:px-8 py-16 md:py-24">
           <SectionHead title="지난 라이브 과정" sub="모집이 끝난 과정입니다. 과정 소개는 계속 볼 수 있습니다" />
-          <div className="grid md:grid-cols-2 gap-6">
-            {PAST.map((c) => (
-              <Link
-                key={c.to}
-                to={c.to}
-                className="group flex flex-col rounded-lg border border-[#C9D0DA] bg-white p-7 hover:border-[#0E1A2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#138A7E]"
-              >
-                <span className="self-start rounded-full bg-[#E3E7EC] px-3 py-1 text-[13px] font-semibold text-[#5B6676]">모집 종료</span>
-                <h3 className="mt-4 text-[22px] font-bold leading-snug">{c.title}</h3>
-                <p className="mt-3 text-[15px] leading-[1.7] text-[#3B4656]">{c.summary}</p>
-                <p className="mt-3 text-[14px] text-[#5B6676]">{c.meta}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {c.tags.map((t) => (
-                    <li key={t} className="rounded-md bg-[#F1F4F7] px-3 py-1.5 text-[13px] text-[#3B4656]">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-6 pt-5 border-t border-[#E3E7EC] text-[15px] font-semibold text-[#0E1A2B] group-hover:underline underline-offset-4">
-                  과정 소개 보기
+          <div className="grid md:grid-cols-[1.6fr_1fr] gap-6 items-start">
+            <details className="group rounded-lg border border-[#C9D0DA] bg-white">
+              <summary className="list-none cursor-pointer flex items-center justify-between gap-4 px-6 py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#138A7E] rounded-lg">
+                <span>
+                  <span className="block text-[18px] font-bold">
+                    지난 과정 <span className="text-[#138A7E]">{PAST.length}개</span>
+                  </span>
+                  <span className="mt-1 block text-[14px] text-[#5B6676]">최근: {PAST[0].title}</span>
                 </span>
-              </Link>
-            ))}
-            <div className="rounded-lg border-2 border-dashed border-[#C9D0DA] p-7 flex flex-col justify-center">
+                <span className="text-[28px] leading-none font-light text-[#5B6676] transition-transform group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <ul className="border-t border-[#E3E7EC]">
+                {PAST.map((c) => (
+                  <li key={c.to} className="border-b last:border-b-0 border-[#E3E7EC]">
+                    <Link
+                      to={c.to}
+                      className="group/row flex items-center justify-between gap-5 px-6 py-5 hover:bg-[#F7FAFB] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#138A7E]"
+                    >
+                      <span className="min-w-0">
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-full bg-[#E3E7EC] px-2.5 py-0.5 text-[12px] font-semibold text-[#5B6676]">모집 종료</span>
+                          <span className="text-[13px] text-[#5B6676]">{c.period}</span>
+                        </span>
+                        <span className="mt-2 block text-[17px] font-bold leading-snug group-hover/row:underline underline-offset-4">{c.title}</span>
+                        <span className="mt-1 block text-[14.5px] leading-[1.6] text-[#3B4656]">{c.summary}</span>
+                        <span className="mt-2 block text-[13px] text-[#5B6676]">{c.tags.join(" · ")}</span>
+                      </span>
+                      <span className="shrink-0 text-[14px] font-semibold text-[#0E1A2B] whitespace-nowrap">소개 보기 ›</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+            <div className="rounded-lg border-2 border-dashed border-[#C9D0DA] p-6 md:p-7">
               <p className="text-[18px] font-bold">다음 과정 소식 받기</p>
               <p className="mt-2 text-[15px] leading-[1.7] text-[#3B4656]">
                 카카오톡 채널을 추가하시면 새 라이브 과정이 열릴 때 가장 먼저 알려 드립니다.
@@ -281,7 +315,7 @@ export default function Home() {
                 href={KAKAO_CHANNEL_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 self-start rounded-md bg-[#FEE500] px-5 py-2.5 text-[15px] font-semibold text-[#191919] hover:bg-[#F5DC00]"
+                className="mt-5 inline-block rounded-md bg-[#FEE500] px-5 py-2.5 text-[15px] font-semibold text-[#191919] hover:bg-[#F5DC00]"
               >
                 카카오톡 채널 추가
               </a>

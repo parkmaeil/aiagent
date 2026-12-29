@@ -40,7 +40,7 @@ const SPEC = [
   ["요일과 시간", "화, 목 저녁 8시 – 10시"],
   ["구성", COURSE.sessions],
   ["정원", COURSE.seats],
-  ["방식", "실시간 라이브, 녹화본 제공"],
+  ["방식", "실시간 온라인, 녹화본 제공"],
 ];
 
 const SESSIONS = [
@@ -196,6 +196,7 @@ const FOR_WHOM = [
   "Java와 Spring으로 사내 AI 챗봇을 만들어야 하는 개발자",
   "외부 API 없이 RAG를 도입하려는 사내 IT 담당자",
   "Python RAG 강의를 듣고 Java로 구현해 보고 싶은 분",
+  "Java·Spring 기초를 익힌 일반인과 대학생, 특성화고 학생",
 ];
 
 const PREP = [
@@ -219,9 +220,9 @@ const STEPS = [
 
 const FAQ = [
   ["GPU가 없는 노트북이나 PC에서도 되나요?", "됩니다. 노트북이든 데스크톱 PC든 GPU 없이 실습할 수 있습니다. 위 채팅 화면도 GPU 없이 4B 크기 모델로 돌린 결과입니다. 메모리는 16GB 이상을 권장합니다."],
-  ["설치하다 막히면 어떻게 하나요?", "첫 시간 전에 설치 점검표를 보내 드리고, 막히는 부분은 카카오톡으로 미리 도와드립니다. 라이브 시간에는 실습에 집중합니다."],
+  ["설치하다 막히면 어떻게 하나요?", "첫 시간 전에 설치 점검표를 보내 드리고, 막히는 부분은 카카오톡으로 미리 도와드립니다. 수업 시간에는 실습에 집중합니다."],
   ["현금영수증은 어떻게 받나요?", "신청서에서 현금영수증을 고르시면, 입금을 확인한 뒤 신청서에 적은 전화번호로 발행해 드립니다."],
-  ["라이브에 빠지면 다시 볼 수 있나요?", "회차별 녹화본을 수강 기간 동안 다시 보실 수 있습니다."],
+  ["수업에 빠지면 다시 볼 수 있나요?", "회차별 녹화본을 수강 기간 동안 다시 보실 수 있습니다."],
   ["인원이 모자라면 어떻게 되나요?", "최소 8명이 모이지 않으면 폐강하고, 낸 수강료는 전액 돌려드립니다."],
 ];
 
@@ -369,7 +370,7 @@ function ApplyForm({ onClose }) {
       const r = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...f, course: `${COURSE.cohort} 비용 없는 사내망 RAG 구축 라이브` }),
+        body: JSON.stringify({ ...f, course: `${COURSE.cohort} 비용 없는 사내망 RAG 구축 기업 컨설팅 교육` }),
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || "신청을 보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
@@ -537,7 +538,7 @@ export default function Rag() {
 
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "비용 없는 사내망 RAG 구축 라이브 | 이츠코딩";
+    document.title = "비용 없는 사내망 RAG 구축 기업 컨설팅 교육 | 이츠코딩";
     const links = [
       "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
     ].map((href) => {
@@ -561,7 +562,7 @@ export default function Rag() {
 
   return (
     <div
-      className="min-h-screen bg-white text-[#2A3545] antialiased pb-20 md:pb-0"
+      className="min-h-screen bg-white text-[#2A3545] antialiased pb-20 md:pb-0 [word-break:keep-all]"
       style={{ fontFamily: "'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" }}
     >
       {/* NAV */}
@@ -608,7 +609,7 @@ export default function Rag() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13.5px] text-[#C9F2E8]">
               <span className="h-2 w-2 rounded-full bg-[#5EDBC4] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
-              이츠코딩 라이브 {COURSE.cohort} 모집 중, 선착순 20명
+              이츠코딩 기업 컨설팅 교육 {COURSE.cohort} 모집 중, 재직자·일반인·학생 참여 가능
             </p>
             <h1 className="mt-6 text-[44px] leading-[1.14] md:text-[68px] md:leading-[1.08] font-black tracking-[-0.035em]" style={SERIF}>
               비용 없는
@@ -846,7 +847,7 @@ export default function Rag() {
       </Section>
 
       {/* FOR WHOM & PREP */}
-      <Section label="수강 대상과 준비물" sub="GPU 없는 노트북이나 PC면 충분합니다">
+      <Section label="수강 대상과 준비물" sub="재직자, 일반인, 학생 누구나 참여할 수 있고, GPU 없는 노트북이나 PC면 충분합니다">
         <div className="grid md:grid-cols-2 gap-12">
           <div>
             <h3 className="text-[18px] font-bold text-[#0B1A2A] mb-5" style={SERIF}>
@@ -923,7 +924,7 @@ export default function Rag() {
               role="img"
               aria-label="자체 제작 교재 표지: 비용 없는 사내망 RAG 구축 실습 교재"
             >
-              <span className="text-[10px] font-bold text-[#F2A39C]">이츠코딩 라이브 1기 교재</span>
+              <span className="text-[10px] font-bold text-[#F2A39C]">이츠코딩 기업 컨설팅 교육 1기 교재</span>
               <span className="mt-3 text-[19px] font-black leading-[1.2]">
                 비용 없는
                 <br />

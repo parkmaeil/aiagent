@@ -56,7 +56,7 @@ const NEXT = {
   demo: "https://youtu.be/YoUFRIFQV-c",
 };
 
-// 실제로 진행한 과정만 넣습니다. 비어 있으면 "지난 라이브 과정" 섹션과 메뉴가 보이지 않습니다.
+// 실제로 진행한 과정만 넣습니다. 비어 있으면 "지난 교육 과정" 섹션과 메뉴가 보이지 않습니다.
 const PAST = [];
 
 const VALUES = [
@@ -88,7 +88,7 @@ const HISTORY = [
     era: "이츠코딩",
     range: "2022 – 현재",
     items: [
-      ["2027", "「비용 없는 사내망 RAG 구축」 라이브 1기 개강"],
+      ["2027", "「비용 없는 사내망 RAG 구축」 기업 컨설팅 교육 1기 개강"],
       ["2026", "광주소프트웨어마이스터고등학교 산학협력교사 (3월~11월)"],
       ["2026", "운남어린이도서관 문화교실: 스마트폰 하나로 인생 2막 AI 마스터 클래스 (5월~11월)"],
       ["2026", "제주산학융합원 온디바이스 AI 성장 스케일업 지원 사업 (귤곰컨설팅, 5월~10월)"],
@@ -160,7 +160,7 @@ const REVIEWS = [
 const WHAT = [
   ["온라인 콘텐츠 개발·공급", "인프런, 패스트캠퍼스 등에 Java, Spring, Spring AI 강의 콘텐츠를 만들어 공급"],
   ["기업 컨설팅", "Spring AI 에이전트, 사내망 RAG 등 기업의 AI·백엔드 도입 자문"],
-  ["교육", "소수 정원 라이브 과정과 학교·기관·기업 맞춤 위탁교육"],
+  ["교육", "재직자·일반인·학생이 함께하는 기업 컨설팅 교육과 학교·기관·기업 맞춤 위탁교육"],
 ];
 
 function daysUntil(iso) {
@@ -317,7 +317,7 @@ export default function Home() {
                 </span>
               </div>
               <div className="px-6 pt-3 pb-5">
-                <p className="text-[13px] text-[#5B6676]">라이브 {live.cohort.replace(" 모집 중", "")}</p>
+                <p className="text-[13px] text-[#5B6676]">기업 컨설팅 교육 {live.cohort.replace(" 모집 중", "")}, 재직자·일반인·학생 참여 가능</p>
                 <p className="mt-1 text-[25px] font-black leading-[1.25] tracking-[-0.02em]">{live.title}</p>
                 <p className="mt-2 text-[14.5px] text-[#3B4656]">
                   {live.startLabel}, {live.when}
@@ -379,7 +379,7 @@ export default function Home() {
       {/* OPEN */}
       <section id="open" className="scroll-mt-20 bg-[#F4F7F6] border-y border-[#E2E8EC]">
         <div className="max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
-          <SectionHead title="모집 중인 라이브 과정" sub="지금 신청할 수 있는 과정입니다" />
+          <SectionHead title="모집 중인 기업 컨설팅 교육" sub="지금 신청할 수 있는 과정입니다. 재직자, 일반인, 학생 누구나 참여할 수 있습니다" />
           <div className="space-y-6">
             {OPEN.map((c) => (
               <Link
@@ -394,6 +394,7 @@ export default function Home() {
                         <span className="ic-pulse h-2 w-2 rounded-full bg-[#2EC4B6]" aria-hidden="true" />
                         {c.cohort}
                       </span>
+                      <span className="rounded-full border border-[#D5DDE3] px-3 py-1 text-[13px] text-[#3B4656]">재직자·일반인·학생 참여 가능</span>
                       <span className="rounded-full bg-[#0B1A2A] px-3 py-1 text-[13px] font-black text-[#5EDBC4] tabular-nums">
                         개강 <DDay start={c.start} />
                       </span>
@@ -447,7 +448,7 @@ export default function Home() {
           className="absolute inset-0 opacity-[0.5] [background-image:radial-gradient(rgba(94,219,196,.22)_1.2px,transparent_1.2px)] [background-size:26px_26px] [mask-image:linear-gradient(90deg,transparent_0%,#000_60%)]"
         />
         <div className="relative max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
-          <SectionHead dark title="다음 라이브 과정" sub="준비 중인 과정입니다. 일정이 정해지면 가장 먼저 알려 드립니다" />
+          <SectionHead dark title="다음 기업 컨설팅 교육" sub="준비 중인 과정입니다. 일정이 정해지면 가장 먼저 알려 드립니다" />
 
           <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-12 items-start">
             <div>
@@ -537,7 +538,7 @@ export default function Home() {
       {/* PAST */}
       {PAST.length > 0 && (
       <section id="past" className="scroll-mt-20 max-w-[1160px] mx-auto px-5 md:px-8 py-16 md:py-24">
-        <SectionHead title="지난 라이브 과정" sub="모집이 끝난 과정입니다. 과정 소개는 계속 볼 수 있습니다" />
+        <SectionHead title="지난 기업 컨설팅 교육" sub="모집이 끝난 과정입니다. 과정 소개는 계속 볼 수 있습니다" />
         <div className="grid md:grid-cols-[1.6fr_1fr] gap-6 items-start">
           <details className="group rounded-xl border border-[#D5DDE3] bg-white">
             <summary className="list-none cursor-pointer flex items-center justify-between gap-4 px-6 py-5 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2EC4B6]">
@@ -578,7 +579,7 @@ export default function Home() {
           </details>
           <div className="rounded-xl bg-[#FFF9C4] p-6 md:p-7">
             <p className="text-[18px] font-bold">다음 과정 소식 받기</p>
-            <p className="mt-2 text-[15px] leading-[1.7] text-[#3B4656]">카카오톡 채널을 추가하시면 새 라이브 과정이 열릴 때 가장 먼저 알려 드립니다.</p>
+            <p className="mt-2 text-[15px] leading-[1.7] text-[#3B4656]">카카오톡 채널을 추가하시면 새 교육 과정이 열릴 때 가장 먼저 알려 드립니다.</p>
             <a
               href={KAKAO_CHANNEL_URL}
               target="_blank"

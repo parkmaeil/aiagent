@@ -32,7 +32,7 @@ export default async function handler(req, res) {
   if (clean(body.website, 200)) return res.status(200).json({ ok: true });
 
   const data = {
-    course: clean(body.course, 80) || "비용 없는 사내망 RAG 구축 라이브",
+    course: clean(body.course, 80) || "비용 없는 사내망 RAG 구축 기업 컨설팅 교육",
     name: clean(body.name, MAX.name),
     phone: clean(body.phone, MAX.phone),
     email: clean(body.email, MAX.email),

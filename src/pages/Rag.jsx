@@ -177,12 +177,18 @@ const FAQ = [
 
 const SERIF = { fontFamily: "'Noto Serif KR', serif" };
 
-function Section({ id, label, children, tone = "white" }) {
+function Section({ id, label, sub, children, tone = "white" }) {
   return (
     <section id={id} className={`scroll-mt-20 border-t border-[#D5DAE1] ${tone === "gray" ? "bg-[#F4F6F9]" : "bg-white"}`}>
-      <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24 grid md:grid-cols-[200px_1fr] gap-8 md:gap-16">
-        <h2 className="text-[15px] font-semibold text-[#0E1A2B] md:pt-2">{label}</h2>
-        <div className="min-w-0">{children}</div>
+      <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24 grid md:grid-cols-[260px_1fr] gap-8 md:gap-14">
+        <div className="md:sticky md:top-24 self-start">
+          <span className="block w-10 h-[3px] bg-[#C8372D] mb-5" aria-hidden="true" />
+          <h2 className="text-[28px] md:text-[32px] leading-[1.3] font-black text-[#0E1A2B] tracking-[-0.02em]" style={SERIF}>
+            {label}
+          </h2>
+          {sub && <p className="mt-3 text-[15px] leading-[1.6] text-[#5B6676]">{sub}</p>}
+        </div>
+        <div className="min-w-0 md:pt-2">{children}</div>
       </div>
     </section>
   );
@@ -397,7 +403,7 @@ export default function Rag() {
       </div>
 
       {/* WHY */}
-      <Section label="왜 이 구성인가">
+      <Section label="왜 이 구성인가" sub="비용, 보안, 표준을 한 번에 해결합니다">
         <div className="grid md:grid-cols-3 gap-10 md:gap-12">
           {[
             ["API 비용이 들지 않습니다", "답변은 Ollama 로컬 LLM이, 임베딩은 ONNX 모델이 내 PC에서 처리합니다. 토큰 요금도 외부 API 키도 필요 없습니다."],
@@ -435,9 +441,9 @@ export default function Rag() {
       </Section>
 
       {/* SCREENS */}
-      <Section id="screens" label="실습 화면" tone="gray">
+      <Section id="screens" label="실습 화면" sub="수강생도 자기 PC에서 같은 화면을 만듭니다" tone="gray">
         <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-10">
-          교재를 쓰면서 직접 돌린 화면입니다. 수강생도 같은 화면을 자기 PC에서 만들게 됩니다. 눌러서 크게 볼 수 있습니다.
+          교재를 쓰면서 직접 돌린 화면입니다. 눌러서 크게 볼 수 있습니다.
         </p>
         <div className="grid md:grid-cols-3 gap-6">
           {SHOTS.map((s) => (
@@ -460,9 +466,9 @@ export default function Rag() {
       </Section>
 
       {/* SYSTEM */}
-      <Section label="완성하는 시스템">
+      <Section label="완성하는 시스템" sub="내 PC에서 만들어 사내 서버로 옮깁니다">
         <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-10">
-          세 부품 모두 무료이고, 내 PC에서 만든 그대로 사내 서버로 옮길 수 있습니다.
+          입력부터 답변까지 아래 세 덩어리로 이루어지고, 부품은 모두 무료로 씁니다.
         </p>
         <div className="border border-[#C9D0DA] rounded-md">
           <div className="grid md:grid-cols-[1fr_1.4fr_1fr] divide-y md:divide-y-0 md:divide-x divide-[#D5DAE1]">
@@ -494,9 +500,9 @@ export default function Rag() {
       </Section>
 
       {/* SCHEDULE */}
-      <Section id="schedule" label="8회 커리큘럼" tone="gray">
+      <Section id="schedule" label="8회 커리큘럼" sub="4주 동안 회차마다 결과물이 남습니다" tone="gray">
         <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-10">
-          매회 실습으로 끝나고, 앞 회차에서 만든 환경 위에 다음 회차를 쌓습니다. 회차마다 손에 남는 결과물이 있습니다.
+          매회 실습으로 끝나고, 앞 회차에서 만든 환경 위에 다음 회차를 쌓습니다.
         </p>
         <ol className="border-t-2 border-[#0E1A2B] bg-white">
           {SESSIONS.map((s, i) => (
@@ -531,7 +537,7 @@ export default function Rag() {
       </Section>
 
       {/* FOR WHOM & PREP */}
-      <Section label="수강 대상과 준비물">
+      <Section label="수강 대상과 준비물" sub="GPU 없는 노트북이면 충분합니다">
         <div className="grid md:grid-cols-2 gap-12">
           <div>
             <h3 className="text-[18px] font-bold text-[#0E1A2B] mb-5" style={SERIF}>
@@ -563,7 +569,7 @@ export default function Rag() {
       </Section>
 
       {/* INSTRUCTOR */}
-      <Section label="강사" tone="gray">
+      <Section label="강사" sub="Java와 Spring을 20년 넘게 가르쳤습니다" tone="gray">
         <div className="grid sm:grid-cols-[180px_1fr] gap-8 items-start">
           <img src="/park.jpg" alt="박매일 강사" className="w-44 h-44 object-cover rounded-md" />
           <div>
@@ -598,7 +604,7 @@ export default function Rag() {
       </Section>
 
       {/* APPLY */}
-      <Section id="apply" label="수강 안내">
+      <Section id="apply" label="수강 안내" sub="신청부터 확정까지 세 단계입니다">
         <ol className="grid md:grid-cols-3 gap-8 md:gap-10 mb-14">
           {STEPS.map(([t, d], i) => (
             <li key={t} className="border-t border-[#0E1A2B] pt-5">
@@ -641,7 +647,7 @@ export default function Rag() {
       </Section>
 
       {/* FAQ */}
-      <Section label="자주 묻는 질문" tone="gray">
+      <Section label="자주 묻는 질문" sub="신청 전에 많이 묻는 내용입니다" tone="gray">
         <div className="border-t border-[#D5DAE1]">
           {FAQ.map(([q, a]) => (
             <details key={q} className="group border-b border-[#D5DAE1]">

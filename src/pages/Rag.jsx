@@ -199,7 +199,7 @@ const FOR_WHOM = [
 ];
 
 const PREP = [
-  ["PC", "Windows 10(22H2 이상) 또는 11. GPU는 없어도 됩니다."],
+  ["노트북 또는 PC", "Windows 10(22H2 이상) 또는 11. GPU는 없어도 됩니다."],
   ["메모리", "16GB 이상을 권장합니다."],
   ["저장 공간", "30GB 이상 비워 두세요."],
   ["선수 지식", "Java와 Spring 기초. Python은 몰라도 됩니다."],
@@ -218,7 +218,7 @@ const STEPS = [
 ];
 
 const FAQ = [
-  ["GPU가 없는 노트북에서도 되나요?", "됩니다. 위 채팅 화면도 GPU 없이 4B 크기 모델로 돌린 결과입니다. 메모리는 16GB 이상을 권장합니다."],
+  ["GPU가 없는 노트북이나 PC에서도 되나요?", "됩니다. 노트북이든 데스크톱 PC든 GPU 없이 실습할 수 있습니다. 위 채팅 화면도 GPU 없이 4B 크기 모델로 돌린 결과입니다. 메모리는 16GB 이상을 권장합니다."],
   ["설치하다 막히면 어떻게 하나요?", "첫 시간 전에 설치 점검표를 보내 드리고, 막히는 부분은 카카오톡으로 미리 도와드립니다. 라이브 시간에는 실습에 집중합니다."],
   ["현금영수증은 어떻게 받나요?", "신청서에서 현금영수증을 고르시면, 입금을 확인한 뒤 신청서에 적은 전화번호로 발행해 드립니다."],
   ["라이브에 빠지면 다시 볼 수 있나요?", "회차별 녹화본을 수강 기간 동안 다시 보실 수 있습니다."],
@@ -823,7 +823,7 @@ export default function Rag() {
       </Section>
 
       {/* FOR WHOM & PREP */}
-      <Section label="수강 대상과 준비물" sub="GPU 없는 노트북이면 충분합니다">
+      <Section label="수강 대상과 준비물" sub="GPU 없는 노트북이나 PC면 충분합니다">
         <div className="grid md:grid-cols-2 gap-12">
           <div>
             <h3 className="text-[18px] font-bold text-[#0E1A2B] mb-5" style={SERIF}>
@@ -862,7 +862,7 @@ export default function Rag() {
             <p className="text-[24px] font-bold text-[#0E1A2B]" style={SERIF}>
               박매일
             </p>
-            <p className="text-[14px] text-[#5B6676] mt-1">이츠코딩 대표, Spring AI 교재 저자</p>
+            <p className="text-[14px] text-[#5B6676] mt-1">이츠코딩 대표, Spring AI 교재 저자 (이지스퍼블리싱)</p>
             <p className="mt-5 text-[15px] leading-[1.8] text-[#3B4656] max-w-[36em]">
               20년 넘게 실무와 교육 현장을 오가며 Java와 Spring 백엔드를 가르쳐 왔습니다. 인프런과 패스트캠퍼스에서 Java, Spring,
               Spring AI 강의를 운영하고 있습니다. 이번 과정은 전자정부 RAG 템플릿을 사내망 환경에서 끝까지 돌려 본 실습 원고로
@@ -1006,6 +1006,17 @@ export default function Rag() {
             수강 신청하기
           </a>
         </div>
+        <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-[#3B4656]">
+          신청 전에 궁금한 점이 있으면 편하게 물어보세요.
+          <a
+            href={KAKAO_CHANNEL_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center rounded-md bg-[#FEE500] px-4 py-2 text-[15px] font-semibold text-[#191919] hover:bg-[#F5DC00]"
+          >
+            카카오톡 상담
+          </a>
+        </p>
         <p className="mt-5 text-[13px] leading-[1.7] text-[#5B6676] max-w-[44em]">
           {COURSE.periodNote} 개강 전에 취소하면 전액 환불합니다. 강의가 시작된 뒤에는 환불되지 않습니다. 최소 인원이 모이지
           않아 폐강하면 전액 환불합니다.
@@ -1040,6 +1051,17 @@ export default function Rag() {
             </details>
           ))}
         </div>
+        <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-[#3B4656]">
+          찾는 답이 없으면 카카오톡으로 물어보세요.
+          <a
+            href={KAKAO_CHANNEL_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center rounded-md bg-[#FEE500] px-4 py-2 text-[15px] font-semibold text-[#191919] hover:bg-[#F5DC00]"
+          >
+            카카오톡 상담
+          </a>
+        </p>
       </Section>
 
       {/* FOOTER */}

@@ -206,8 +206,8 @@ const PREP = [
 ];
 
 const BENEFITS = [
-  ["강의 교안 PDF", "8회 동안 쓰는 슬라이드와 실습 자료를 PDF로 드립니다. 강의가 끝난 뒤에도 실무에서 다시 펴 볼 수 있습니다."],
-  ["Spring AI 교재 50% 할인", "박매일 강사가 쓴 이지스퍼블리싱 Spring AI 교재를 절반 가격에 구입하실 수 있습니다."],
+  ["교재와 교안 PDF", "자체 제작 실습 교재와 8회 동안 쓰는 슬라이드를 PDF로 드립니다. 강의가 끝난 뒤에도 실무에서 다시 펴 볼 수 있습니다."],
+  ["Spring AI 교재 50% 할인", "박매일 강사가 쓴 「Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문」(이지스퍼블리싱)을 절반 가격에 구입하실 수 있습니다."],
   ["인프런 강의 50% 쿠폰 3장", "박매일 강사의 인프런 강의 가운데 듣고 싶은 강의 3개를 골라 주시면 50% 할인 쿠폰을 드립니다."],
 ];
 
@@ -886,6 +886,73 @@ export default function Rag() {
               ))}
             </div>
           </div>
+        </div>
+      </Section>
+
+      {/* BOOKS */}
+      <Section label="교재" sub="자체 제작 교재와 강사의 Spring AI 책으로 배웁니다">
+        <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-10">
+          수업은 자체 제작 교재를 따라 진행하고, Spring AI의 기본기가 더 필요하면 강사가 쓴 책으로 보충합니다.
+        </p>
+        <div className="grid gap-6">
+          <article className="rounded-md border border-[#C9D0DA] bg-white p-6 md:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8">
+            <div
+              className="shrink-0 self-center sm:self-start w-[160px] aspect-[496/637] rounded-[3px] bg-[#0E1A2B] text-white px-4 py-5 flex flex-col shadow-[6px_8px_0_#D5DAE1]"
+              role="img"
+              aria-label="자체 제작 교재 표지: 비용 없는 사내망 RAG 구축 실습 교재"
+            >
+              <span className="text-[10px] font-bold text-[#F2A39C]">이츠코딩 라이브 1기 교재</span>
+              <span className="mt-3 text-[19px] font-black leading-[1.2]">
+                비용 없는
+                <br />
+                사내망
+                <br />
+                RAG 구축
+              </span>
+              <span className="mt-2 h-[3px] w-8 bg-[#C8372D]" />
+              <span className="mt-3 text-[10px] leading-[1.5] text-[#C9D0DA]">
+                Spring AI 1.1.8
+                <br />
+                전자정부 표준프레임워크 5.1.0
+              </span>
+              <span className="mt-auto text-[10px] text-[#C9D0DA]">박매일 지음</span>
+            </div>
+            <div className="flex flex-col">
+              <p className="text-[13px] font-semibold text-[#C8372D]">수업 교재 · PDF 제공</p>
+              <h3 className="mt-1 text-[20px] font-bold leading-snug text-[#0E1A2B]">비용 없는 사내망 RAG 구축 실습 교재</h3>
+              <p className="mt-1 text-[14px] text-[#5B6676]">이츠코딩 자체 제작</p>
+              <ul className="mt-4 space-y-1.5 text-[14.5px] leading-[1.6] text-[#3B4656]">
+                <li>8회 수업 전 과정을 순서대로 담았습니다</li>
+                <li>설치 화면, 설정 파일, 실행 로그를 그대로 따라 할 수 있습니다</li>
+                <li>막히는 곳과 해결 방법을 장마다 정리했습니다</li>
+              </ul>
+              <p className="mt-auto pt-4 text-[14px] font-semibold text-[#0E1A2B]">수강생 전원 무료 제공</p>
+            </div>
+          </article>
+
+          <article className="rounded-md border border-[#C9D0DA] bg-white p-6 md:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8">
+            <img
+              src="/rag/book-springai.png"
+              width="496"
+              height="637"
+              alt="Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문 표지"
+              className="shrink-0 self-center sm:self-start w-[160px] h-auto rounded-[3px] border border-[#E3E7EC] shadow-[6px_8px_0_#D5DAE1]"
+              loading="lazy"
+            />
+            <div className="flex flex-col">
+              <p className="text-[13px] font-semibold text-[#C8372D]">강사 저서 · 이지스퍼블리싱</p>
+              <h3 className="mt-1 text-[20px] font-bold leading-snug text-[#0E1A2B]">Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문</h3>
+              <p className="mt-1 text-[14px] text-[#5B6676]">박매일 지음</p>
+              <ul className="mt-4 space-y-1.5 text-[14.5px] leading-[1.6] text-[#3B4656]">
+                <li>LLM, RAG, 도구 호출, MCP, 멀티모달, 벡터 DB</li>
+                <li>Spring AI로 AI 기능을 만드는 기본기를 처음부터 다룹니다</li>
+                <li>강의 전에 읽거나, 수업 뒤 복습용으로 좋습니다</li>
+              </ul>
+              <p className="mt-auto pt-4 text-[14px] font-semibold text-[#0E1A2B]">
+                수강생 <span className="text-[#C8372D]">50% 할인</span> 구입
+              </p>
+            </div>
+          </article>
         </div>
       </Section>
 

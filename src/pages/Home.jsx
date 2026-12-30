@@ -873,6 +873,9 @@ export default function Home() {
             <a href="mailto:bitcocom@empas.com" className="text-white hover:underline">
               이메일 문의
             </a>
+            <a href="/card" className="text-white hover:underline">
+              디지털 명함
+            </a>
             <a href="/privacy" className="text-white hover:underline font-semibold">
               개인정보처리방침
             </a>

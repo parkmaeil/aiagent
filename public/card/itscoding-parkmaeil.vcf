@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:박;매일;;;
+FN;CHARSET=UTF-8:박매일
+ORG;CHARSET=UTF-8:이츠코딩
+TITLE;CHARSET=UTF-8:대표
+TEL;TYPE=CELL:+82-10-7504-1975
+EMAIL;TYPE=INTERNET:bitcocom@empas.com
+URL:https://itscoding.kr
+ADR;TYPE=WORK;CHARSET=UTF-8:;;금호동 1110;서구;광주광역시;;대한민국
+NOTE;CHARSET=UTF-8:온라인 콘텐츠 개발·공급 / 기업 컨설팅 / 기업 교육
+END:VCARD

@@ -1,6 +1,27 @@
 {
   "rewrites": [
-    { "source": "/rag", "destination": "/rag.html" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/rag",
+      "destination": "/rag.html"
+    },
+    {
+      "source": "/card",
+      "destination": "/card.html"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/card/(.*)\\.vcf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/vcard; charset=utf-8"
+        }
+      ]
+    }
   ]
 }

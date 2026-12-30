@@ -6,10 +6,12 @@ import Rag from './pages/Rag.jsx'
 import Home from './pages/Home.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Card from './pages/Card.jsx'
+import NoticeBar from './components/NoticeBar.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
    <BrowserRouter>
+      <NoticeBar />
       <Routes>
         <Route path="" element={<Home />} />
         <Route path="aiagent" element={<Navigate to="/" replace />} />

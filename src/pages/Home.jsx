@@ -689,7 +689,12 @@ export default function Home() {
           <div className="grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-12 items-start">
             <div>
               <div className="flex gap-6 items-start">
-                <img src="/park.jpg" alt="박매일 강사" className="w-32 h-[154px] md:w-44 md:h-[212px] object-cover rounded-xl shrink-0" />
+                <div className="shrink-0 w-32 md:w-44">
+                  <img src="/park.jpg" alt="박매일 강사" className="w-32 h-[154px] md:w-44 md:h-[212px] object-cover rounded-xl" />
+                  <a href="/card" className="mt-2.5 flex items-center justify-center gap-1.5 h-9 rounded-lg border border-[#D5DDE3] text-[13.5px] font-bold text-[#0F7A6F] hover:border-[#2EC4B6] hover:bg-[#EEF9F5] focus-visible:outline-2 focus-visible:outline-[#2EC4B6]">
+                    <span aria-hidden="true" className="font-black text-[#2EC4B6]">&lt;/&gt;</span> 디지털 명함
+                  </a>
+                </div>
                 <div>
                   <p className="text-[26px] font-black">박매일</p>
                   <p className="mt-1 text-[14px] text-[#5B6676]">이츠코딩 대표, Spring AI 교재 저자 (이지스퍼블리싱)</p>

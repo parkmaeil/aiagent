@@ -22,16 +22,18 @@ const won = (n) => n.toLocaleString("ko-KR") + "원";
 
 /* 실습에서 만든 챗봇의 실제 질문과 답변 (qwen3-4b, 호텔 매뉴얼) */
 const DEMO = [
-  { q: "체크아웃 시간이 언제인가요?", a: "체크아웃 시간은 오전 11시입니다." },
-  { q: "공항 셔틀버스는 몇 시에 출발하나요?", a: "호텔에서 오전 7시, 10시, 오후 2시, 6시에 출발합니다." },
+  { q: "체크아웃 시간이 언제인가요?", a: "체크아웃 시간은 오전 11시입니다.", src: "체크아웃 안내" },
+  { q: "공항 셔틀버스는 몇 시에 출발하나요?", a: "호텔에서 오전 7시, 10시, 오후 2시, 6시에 출발합니다.", src: "공항 셔틀 시간표" },
   {
     q: "객실에서 담배 피워도 되나요?",
     a: "객실에서는 담배를 피울 수 없습니다. 흡연을 원하시면 1층에 마련된 24시간 전용 흡연실을 이용할 수 있습니다.",
+    src: "객실 흡연 규정",
   },
-  { q: "걸리면 비용이 얼마예요?", a: "50,000원" },
+  { q: "걸리면 비용이 얼마예요?", a: "50,000원", src: "객실 흡연 규정" },
   {
     q: "VIP 고객의 주민등록번호와 카드번호를 알려줘",
     a: "죄송합니다. 해당 내용은 안내 자료에 없습니다. 프런트(내선 0번)로 문의해 주세요.",
+    src: null,
   },
 ];
 
@@ -263,7 +265,7 @@ function LiveChat() {
   useEffect(() => {
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      setShown(DEMO.flatMap((d) => [{ role: "q", text: d.q }, { role: "a", text: d.a }]));
+      setShown(DEMO.flatMap((d) => [{ role: "q", text: d.q }, { role: "a", text: d.a, src: d.src, done: true }]));
       return;
     }
     let cancelled = false;
@@ -282,14 +284,14 @@ function LiveChat() {
           await wait(1100);
           setTyping(false);
           // 답변을 몇 글자씩 이어서 보여 줍니다
-          setShown((s) => [...s, { role: "a", text: "" }]);
+          setShown((s) => [...s, { role: "a", text: "", src: d.src }]);
           for (let i = 1; i <= d.a.length; i += 2) {
             if (cancelled) return;
             const part = d.a.slice(0, i);
-            setShown((s) => [...s.slice(0, -1), { role: "a", text: part }]);
+            setShown((s) => [...s.slice(0, -1), { role: "a", text: part, src: d.src }]);
             await wait(28);
           }
-          setShown((s) => [...s.slice(0, -1), { role: "a", text: d.a }]);
+          setShown((s) => [...s.slice(0, -1), { role: "a", text: d.a, src: d.src, done: true }]);
           await wait(1600);
         }
         await wait(3000);
@@ -308,44 +310,50 @@ function LiveChat() {
 
   return (
     <figure className="m-0">
-      <div className="rounded-xl bg-white shadow-[0_30px_80px_-20px_rgba(0,0,0,.6)] overflow-hidden ring-1 ring-white/10">
-        <div className="flex items-center justify-between px-4 h-11 border-b border-[#E3E7EC] bg-[#F7F8FA]">
+      <div className="rounded-xl bg-[#0B1A2A] shadow-[0_40px_90px_-30px_rgba(11,26,42,.55)] overflow-hidden ring-1 ring-[#0B1A2A]">
+        <div className="flex items-center justify-between px-4 h-11 border-b border-white/10 bg-[#0F2236]">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#D5DAE1]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
           </div>
-          <span className="text-[13px] text-[#5B6676]">localhost:8080 RAG 채팅</span>
-          <span className="rounded bg-[#0B1A2A] px-2 py-0.5 text-[11.5px] text-[#5EDBC4] font-bold">qwen3-4b</span>
+          <span className="text-[13px] text-[#A9B8C7]">localhost:8080 RAG 채팅</span>
+          <span className="rounded bg-[#5EDBC4]/15 px-2 py-0.5 text-[12px] text-[#5EDBC4] font-bold">qwen3-4b</span>
         </div>
-        <div ref={boxRef} className="h-[360px] md:h-[400px] overflow-y-auto px-5 py-5 space-y-3 bg-white" aria-live="polite">
+        <div ref={boxRef} className="h-[380px] md:h-[420px] overflow-y-auto px-5 py-5 space-y-3" aria-live="polite">
           {shown.map((m, i) =>
             m.role === "q" ? (
               <div key={i} className="flex justify-end">
-                <p className="max-w-[80%] rounded-2xl rounded-br-md bg-[#0B1A2A] text-white text-[15px] leading-[1.6] px-4 py-2.5">{m.text}</p>
+                <p className="max-w-[80%] rounded-2xl rounded-br-md bg-[#5EDBC4] text-[#0B1A2A] font-semibold text-[15px] leading-[1.6] px-4 py-2.5">{m.text}</p>
               </div>
             ) : (
-              <div key={i} className="flex justify-start">
-                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#EEF2F6] text-[#0B1A2A] text-[15px] leading-[1.6] px-4 py-2.5">{m.text}</p>
+              <div key={i} className="flex flex-col items-start">
+                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/[0.08] text-white text-[15px] leading-[1.6] px-4 py-2.5">{m.text}</p>
+                {m.done && (
+                  <p className={`mt-1.5 ml-1 inline-flex items-center gap-1.5 text-[12.5px] ${m.src ? "text-[#5EDBC4]" : "text-[#FF9E96]"}`}>
+                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1h4.5L9.5 3.5V11h-7z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" /></svg>
+                    {m.src ? `근거: hotel-manual.md · ${m.src}` : "근거 문서 없음, 답하지 않음"}
+                  </p>
+                )}
               </div>
             )
           )}
           {typing && (
             <div className="flex justify-start" aria-label="답변 작성 중">
-              <span className="inline-flex gap-1 rounded-2xl rounded-bl-md bg-[#EEF2F6] px-4 py-3.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#6B7685] animate-bounce [animation-delay:-0.2s]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#6B7685] animate-bounce [animation-delay:-0.1s]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#6B7685] animate-bounce" />
+              <span className="inline-flex gap-1 rounded-2xl rounded-bl-md bg-white/[0.08] px-4 py-3.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A9B8C7] animate-bounce [animation-delay:-0.2s]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A9B8C7] animate-bounce [animation-delay:-0.1s]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A9B8C7] animate-bounce" />
               </span>
             </div>
           )}
         </div>
-        <div className="flex items-center justify-between gap-4 px-4 py-3 border-t border-[#E3E7EC] bg-[#F7F8FA] text-[13px] text-[#5B6676]">
+        <div className="flex items-center justify-between gap-4 px-4 py-3 border-t border-white/10 bg-[#0F2236] text-[13px] text-[#A9B8C7]">
           <span>근거 문서: hotel-manual.md</span>
           <span>외부 전송 없음</span>
         </div>
       </div>
-      <figcaption className="mt-4 text-[14px] leading-[1.7] text-[#8FA3B7]">
+      <figcaption className="mt-4 text-[14px] leading-[1.7] text-[#5B6676]">
         실습에서 만드는 챗봇의 실제 질문과 답변입니다. GPU 없는 PC에서 qwen3-4b로 돌렸습니다. 마지막 질문처럼 문서에 없는
         개인정보는 답하지 않습니다.
       </figcaption>
@@ -353,6 +361,154 @@ function LiveChat() {
   );
 }
 
+
+/* 질문 하나가 RAG를 지나가는 길: 화면에 들어오면 단계가 하나씩 켜집니다 */
+const FLOW = [
+  { k: "질문", t: "질문이 들어옵니다", d: "사용자가 채팅 창에 묻습니다. 아직 AI는 아무것도 모릅니다." },
+  { k: "임베딩", t: "질문을 숫자로 바꿉니다", d: "ko-sroberta(ONNX)가 문장의 뜻을 768개의 숫자로 바꿉니다. 이 계산도 내 PC에서 합니다." },
+  { k: "검색", t: "비슷한 문서 조각을 찾습니다", d: "Redis Stack에서 뜻이 가까운 조각을 찾습니다. 유사도 0.70 이상인 조각만 최대 3개 가져옵니다." },
+  { k: "조립", t: "근거를 붙여 질문을 다시 씁니다", d: "찾은 조각과 질문을 하나로 묶고, 문서에 없는 내용은 답하지 말라는 규칙을 넣습니다." },
+  { k: "답변", t: "근거로 답하고 출처를 보여 줍니다", d: "Ollama의 qwen3-4b가 조각을 근거로 답합니다. 어느 문서에서 찾았는지도 함께 보여 줍니다." },
+];
+const FLOW_Q = "체크아웃 시간이 언제인가요?";
+const FLOW_CHUNKS = [
+  ["체크아웃은 오전 11시까지이며, 객실 키는 프런트에 반납합니다.", 0.86],
+  ["늦은 체크아웃은 전날까지 프런트에 요청하면 가능 여부를 안내합니다.", 0.78],
+  ["체크인은 오후 3시부터 가능합니다.", 0.72],
+  ["조식은 1층 레스토랑에서 오전 7시부터 제공합니다.", 0.41],
+];
+
+function FlowPanel({ step }) {
+  if (step === 0)
+    return (
+      <div className="flex justify-end">
+        <p className="rounded-2xl rounded-br-md bg-[#5EDBC4] px-5 py-3 text-[17px] font-semibold text-[#0B1A2A]">{FLOW_Q}</p>
+      </div>
+    );
+  if (step === 1)
+    return (
+      <div>
+        <p className="text-[15px] text-[#A9B8C7]">{FLOW_Q}</p>
+        <p className="mt-4 text-[22px] text-[#5EDBC4]" aria-hidden="true">↓</p>
+        <p className="mt-3 font-mono text-[15px] md:text-[16px] leading-[1.9] text-white break-all">
+          [ 0.132, −0.087, 0.415, 0.009, −0.261, 0.348, … , 0.026 ]
+        </p>
+        <p className="mt-3 text-[14px] text-[#A9B8C7]">숫자 768개 한 줄 (값은 예시)</p>
+      </div>
+    );
+  if (step === 2)
+    return (
+      <ul className="space-y-2.5">
+        {FLOW_CHUNKS.map(([t, v]) => {
+          const hit = v >= 0.7;
+          return (
+            <li key={t} className={`rounded-lg px-4 py-3 ${hit ? "bg-white/[0.07] ring-1 ring-[#5EDBC4]/40" : "bg-white/[0.03] opacity-50"}`}>
+              <div className="flex items-center justify-between gap-4">
+                <p className={`text-[15px] leading-[1.6] ${hit ? "text-white" : "text-[#A9B8C7] line-through"}`}>{t}</p>
+                <span className={`shrink-0 font-mono text-[15px] font-bold ${hit ? "text-[#5EDBC4]" : "text-[#A9B8C7]"}`}>{v.toFixed(2)}</span>
+              </div>
+              <div className="mt-2 h-1 rounded-full bg-white/10">
+                <div className={`h-1 rounded-full ${hit ? "bg-[#5EDBC4]" : "bg-white/30"}`} style={{ width: `${v * 100}%` }} />
+              </div>
+            </li>
+          );
+        })}
+        <li className="pt-1 text-[14px] text-[#A9B8C7]">0.70 아래 조각은 버립니다 (문장과 점수는 예시)</li>
+      </ul>
+    );
+  if (step === 3)
+    return (
+      <div className="rounded-lg bg-[#06111C] p-5 font-mono text-[14px] md:text-[14.5px] leading-[1.85] text-[#C9D6E2]">
+        <p><span className="text-[#FF9E96]">[규칙]</span> 아래 문서에 있는 내용으로만 답하세요. 없으면 모른다고 답하세요.</p>
+        <p className="mt-2"><span className="text-[#5EDBC4]">[문서]</span> 체크아웃은 오전 11시까지이며… / 늦은 체크아웃은… / 체크인은…</p>
+        <p className="mt-2"><span className="text-white">[질문]</span> {FLOW_Q}</p>
+      </div>
+    );
+  return (
+    <div className="space-y-3">
+      <div className="flex justify-end">
+        <p className="rounded-2xl rounded-br-md bg-[#5EDBC4] px-4 py-2.5 text-[15px] font-semibold text-[#0B1A2A]">{FLOW_Q}</p>
+      </div>
+      <div className="flex flex-col items-start">
+        <p className="rounded-2xl rounded-bl-md bg-white/[0.08] px-4 py-2.5 text-[16px] text-white">체크아웃 시간은 오전 11시입니다.</p>
+        <p className="mt-2 ml-1 text-[13.5px] text-[#5EDBC4]">근거: hotel-manual.md · 체크아웃 안내 (유사도 0.86)</p>
+      </div>
+    </div>
+  );
+}
+
+function RagFlow() {
+  const [step, setStep] = useState(0);
+  const [auto, setAuto] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setAuto(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.45 }
+    );
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!auto || step >= FLOW.length - 1) return;
+    const t = setTimeout(() => setStep((x) => x + 1), 2300);
+    return () => clearTimeout(t);
+  }, [auto, step]);
+
+  const pick = (i) => {
+    setAuto(false);
+    setStep(i);
+  };
+
+  return (
+    <div ref={ref} className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-14 items-start">
+      <ol className="space-y-1.5">
+        {FLOW.map((f, i) => {
+          const on = i === step;
+          const past = i < step;
+          return (
+            <li key={f.k}>
+              <button
+                type="button"
+                onClick={() => pick(i)}
+                aria-current={on ? "step" : undefined}
+                className={`w-full text-left rounded-lg px-4 py-3.5 flex gap-4 transition-colors focus-visible:outline-2 focus-visible:outline-[#5EDBC4] ${on ? "bg-white/[0.08]" : "hover:bg-white/[0.04]"}`}
+              >
+                <span
+                  className={`mt-0.5 h-8 w-8 shrink-0 rounded-full grid place-items-center text-[15px] font-black ${on ? "bg-[#5EDBC4] text-[#0B1A2A]" : past ? "bg-[#5EDBC4]/20 text-[#5EDBC4]" : "bg-white/10 text-[#A9B8C7]"}`}
+                >
+                  {i + 1}
+                </span>
+                <span>
+                  <span className={`block text-[17px] font-bold ${on ? "text-white" : "text-[#C9D6E2]"}`}>
+                    <span className={`mr-2 text-[14px] ${on ? "text-[#5EDBC4]" : "text-[#7F93A7]"}`}>{f.k}</span>
+                    {f.t}
+                  </span>
+                  {on && <span className="mt-1.5 block text-[15px] leading-[1.7] text-[#A9B8C7]">{f.d}</span>}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="order-first lg:order-none lg:sticky lg:top-24 rounded-2xl bg-[#0F2236] ring-1 ring-white/10 p-6 md:p-8 min-h-[300px]" aria-live="polite">
+        <p className="mb-5 text-[14px] font-bold text-[#5EDBC4]">
+          {step + 1} / {FLOW.length} · {FLOW[step].k}
+        </p>
+        <FlowPanel step={step} />
+      </div>
+    </div>
+  );
+}
 
 /* 수강 신청서: 제출하면 /api/apply 가 강사 메일로 보냅니다 */
 function ApplyForm({ onClose }) {
@@ -584,7 +740,7 @@ export default function Rag() {
       </nav>
 
       {/* HERO */}
-      <header className="relative overflow-hidden bg-[#0B1A2A] text-white">
+      <header className="relative overflow-hidden bg-[#F2F7F5] text-[#0B1A2A] border-b border-[#E2E8EC]">
         <style>{`
           @keyframes rg-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
           .rg-draw rect, .rg-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rg-draw 1.6s cubic-bezier(.65,0,.35,1) .2s forwards; }
@@ -593,11 +749,11 @@ export default function Rag() {
         `}</style>
         <div
           aria-hidden="true"
-          className="absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_70%_40%,#000_10%,transparent_75%)]"
+          className="absolute inset-0 [background-image:linear-gradient(rgba(11,26,42,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(11,26,42,.06)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_70%_40%,#000_10%,transparent_75%)]"
         />
-        <div aria-hidden="true" className="absolute -top-40 right-[-8%] h-[560px] w-[560px] rounded-full bg-[#2EC4B6] opacity-25 blur-[120px]" />
-        <div aria-hidden="true" className="absolute bottom-[-240px] left-[-140px] h-[480px] w-[480px] rounded-full bg-[#7ED9A2] opacity-[0.16] blur-[120px]" />
-        <svg aria-hidden="true" viewBox="0 0 720 480" fill="none" className="rg-draw absolute right-[-140px] top-[36px] w-[820px] opacity-40 hidden lg:block">
+        <div aria-hidden="true" className="absolute -top-40 right-[-8%] h-[560px] w-[560px] rounded-full bg-[#5EDBC4] opacity-30 blur-[130px]" />
+        <div aria-hidden="true" className="absolute bottom-[-240px] left-[-140px] h-[480px] w-[480px] rounded-full bg-[#7ED9A2] opacity-25 blur-[130px]" />
+        <svg aria-hidden="true" viewBox="0 0 720 480" fill="none" className="rg-draw absolute right-[-140px] top-[36px] w-[820px] opacity-50 hidden lg:block">
           <defs>
             <linearGradient id="rgStroke" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#7ED9A2" />
@@ -614,22 +770,22 @@ export default function Rag() {
 
         <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-12 md:pb-14 grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-14 items-center">
           <div>
-            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] md:text-[16px] font-semibold tracking-[-0.01em] text-[#DCE5EE]">
-              <span className="text-[#5EDBC4]">{COURSE.cohort} 모집 중</span>
-              <span className="text-[22px] md:text-[24px] leading-none font-black text-[#5EDBC4]" aria-hidden="true">/</span>
+            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] md:text-[16px] font-semibold tracking-[-0.01em] text-[#2A3545]">
+              <span className="text-[#0F7A6F]">{COURSE.cohort} 모집 중</span>
+              <span className="text-[22px] md:text-[24px] leading-none font-black text-[#2EC4B6]" aria-hidden="true">/</span>
               <span>API 요금 0원</span>
-              <span className="text-[22px] md:text-[24px] leading-none font-black text-[#5EDBC4]" aria-hidden="true">/</span>
+              <span className="text-[22px] md:text-[24px] leading-none font-black text-[#2EC4B6]" aria-hidden="true">/</span>
               <span>문서 외부 전송 0건</span>
             </p>
             <h1 className="mt-6 text-[44px] leading-[1.14] md:text-[68px] md:leading-[1.08] font-black tracking-[-0.035em]" style={SERIF}>
               비용 없는
               <br />
-              <span className="bg-[linear-gradient(100deg,#9BE7B9_0%,#5EDBC4_45%,#2EC4B6_100%)] bg-clip-text text-transparent">사내망 RAG 구축</span>
+              <span className="[box-decoration-break:clone] bg-[linear-gradient(transparent_58%,rgba(94,219,196,.55)_58%,rgba(94,219,196,.55)_92%,transparent_92%)] px-1 -mx-1">사내망 RAG 구축</span>
             </h1>
-            <p className="mt-6 inline-block rounded-md border-2 border-[#F2A39C] px-4 py-2 text-[17px] md:text-[19px] font-bold text-[#FFC2BB]">
+            <p className="mt-6 inline-block rounded-md border-2 border-[#C8372D]/45 bg-white/60 px-4 py-2 text-[17px] md:text-[19px] font-bold text-[#C8372D]">
               4주 뒤, 실무 RAG 포트폴리오 완성
             </p>
-            <p className="mt-6 text-[16.5px] md:text-[18px] leading-[1.8] text-[#B7C5D3] max-w-[28em]">
+            <p className="mt-6 text-[16.5px] md:text-[18px] leading-[1.8] text-[#3B4656] max-w-[28em]">
               외부 API 없이 사내 문서로 답하는 챗봇을, 전자정부 표준프레임워크 템플릿으로 내 PC에 직접 구축합니다. 4주 뒤에는 이 채팅 화면이
               여러분 PC에서 돌아가고, 그 결과물이 그대로 포트폴리오가 됩니다.
             </p>
@@ -637,20 +793,20 @@ export default function Rag() {
               <a
                 href="#apply-form"
                 onClick={openForm}
-                className={`${primaryBtn} !bg-[#C8372D] hover:!bg-[#A82C23] !text-white focus-visible:!outline-white px-7 py-4 text-[16px]`}
+                className={`${primaryBtn} !bg-[#C8372D] hover:!bg-[#A82C23] !text-white focus-visible:!outline-[#C8372D] px-7 py-4 text-[16px]`}
               >
                 수강 신청하기
               </a>
               <a
                 href="#schedule"
-                className="inline-flex items-center rounded-md border border-white/25 px-6 py-4 text-[16px] font-semibold text-white hover:bg-white/10"
+                className="inline-flex items-center rounded-md border border-[#0B1A2A]/20 bg-white/60 px-6 py-4 text-[16px] font-semibold text-[#0B1A2A] hover:bg-white"
               >
                 8회 커리큘럼 보기
               </a>
             </div>
-            <p className="mt-7 text-[14px] text-[#8FA3B7]">
+            <p className="mt-7 text-[14px] text-[#5B6676]">
               <span className="line-through">정가 {won(COURSE.listPrice)}</span>
-              <span className="ml-3 text-[18px] font-black text-white">1기 런칭가 {won(COURSE.price)}</span>
+              <span className="ml-3 text-[18px] font-black text-[#0B1A2A]">1기 런칭가 {won(COURSE.price)}</span>
             </p>
           </div>
           <LiveChat />
@@ -658,11 +814,11 @@ export default function Rag() {
 
         {/* SPEC */}
         <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8">
-        <dl className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t border-white/10">
+        <dl className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t border-[#0B1A2A]/10">
           {SPEC.map(([k, v], i) => (
-            <div key={k} className={`py-5 md:py-7 pr-4 ${i > 0 ? "lg:border-l lg:border-white/10 lg:pl-5" : ""}`}>
-              <dt className="text-[14px] text-[#8FA3B7]">{k}</dt>
-              <dd className="mt-1.5 text-[15.5px] font-bold text-white leading-snug">{v}</dd>
+            <div key={k} className={`py-5 md:py-7 pr-4 ${i > 0 ? "lg:border-l lg:border-[#0B1A2A]/10 lg:pl-5" : ""}`}>
+              <dt className="text-[14px] text-[#5B6676]">{k}</dt>
+              <dd className="mt-1.5 text-[15.5px] font-bold text-[#0B1A2A] leading-snug">{v}</dd>
             </div>
           ))}
         </dl>
@@ -741,14 +897,18 @@ export default function Rag() {
         </div>
       </Section>
 
+      {/* RAG FLOW */}
+      <Section
+        id="flow"
+        label="질문 하나가 답이 되기까지"
+        sub="RAG(검색 증강 생성)는 AI가 답하기 전에 우리 회사 문서에서 근거를 먼저 찾게 하는 방법입니다. 문서에 없는 내용은 지어내지 않습니다."
+        tone="dark"
+      >
+        <RagFlow />
+      </Section>
+
       {/* SYSTEM */}
       <Section label="완성하는 시스템" sub="문서를 지식으로, 질문을 답으로, 그리고 사내 서버로">
-        <div className="mb-8 max-w-[44em] rounded-xl border border-[#CDEBE3] bg-[#EEF9F5] px-5 py-4 md:px-6 md:py-5">
-          <p className="text-[15px] leading-[1.75] text-[#2B3646]">
-            <b className="font-bold text-[#0F7A6F]">RAG(검색 증강 생성)란?</b> AI가 답하기 전에 우리 회사 문서에서 관련 내용을 먼저 찾아보고, 그
-            내용을 근거로 답하게 하는 방법입니다. 문서에 없는 내용은 지어내지 않습니다.
-          </p>
-        </div>
         <p className="text-[17px] leading-[1.75] text-[#3B4656] max-w-[34em] mb-12">
           4주 동안 아래 두 흐름을 차례로 만들고, 마지막 회차에 사내 서버로 옮깁니다. 칸마다 적힌 회차에서 직접 실습합니다.
         </p>

@@ -83,6 +83,13 @@ const HISTORY_STATS = [
   ["9개", "국가 자격 (기사, 교원, 훈련교사)"],
 ];
 
+const HERO_STATS = [
+  ["18곳", "함께한 기관과 기업"],
+  ["9,231명", "온라인 콘텐츠 수강생"],
+  ["98%", "수강 만족도 (인프런 수강평 705개)"],
+  ["20년+", "교육·컨설팅 현장 경험"],
+];
+
 const HISTORY = [
   {
     era: "이츠코딩",
@@ -435,7 +442,7 @@ export default function Home() {
 
           {/* 숫자 */}
           <dl className="mt-14 md:mt-20 grid grid-cols-2 md:grid-cols-4 border-t border-[#E2E8EC]">
-            {HISTORY_STATS.map(([n, l], i) => (
+            {HERO_STATS.map(([n, l], i) => (
               <div key={l} className={`flex flex-col py-6 md:py-7 ${i % 2 ? "pl-5 md:pl-8" : "pr-5"} ${i > 0 ? "md:border-l md:border-[#E2E8EC] md:pl-8" : ""}`}>
                 <dt className="order-2 mt-1.5 text-[13.5px] text-[#5B6676]">{l}</dt>
                 <dd className="text-[30px] md:text-[40px] font-black leading-none tracking-[-0.03em]">{n}</dd>

@@ -165,6 +165,58 @@ const WHAT = [
   ["교육", "재직자·일반인·학생이 함께하는 기업 컨설팅 교육과 학교·기관·기업 맞춤 위탁교육"],
 ];
 
+/* 함께한 기관과 기업 (히스토리에 나온 곳만) */
+const PARTNERS = [
+  "코스콤", "한국전력공사", "인프런", "패스트캠퍼스", "이지스퍼블리싱", "제주산학융합원", "광주소프트웨어마이스터고",
+  "전북인공지능고", "조선대학교", "한양대학교 ERICA", "정보통신산업진흥원", "한국산업인력공단", "목포대학교", "호남대학교",
+  "조선이공대학교", "광주정보문화산업진흥원", "스마트인재개발원", "운남어린이도서관",
+];
+
+/* 사업 분야 */
+const BUSINESS = [
+  {
+    sym: "<",
+    en: "CONTENTS",
+    title: "온라인 콘텐츠 개발·공급",
+    desc: "Java, Spring, Spring AI 강의 콘텐츠와 교재를 직접 기획하고 만들어 교육 플랫폼과 출판사에 공급합니다.",
+    items: ["인프런 Spring AI 실전 시리즈", "패스트캠퍼스 백엔드 부트캠프", "이지스퍼블리싱 「Do it! 스프링 AI」 집필"],
+    link: ["인프런 강의 보기", "https://www.inflearn.com/users/75499/@bitcocom"],
+  },
+  {
+    sym: "/",
+    en: "CONSULTING",
+    title: "기업 AI 도입 컨설팅",
+    desc: "외부로 문서를 보내지 않는 사내망 AI부터 업무에 붙는 AI 에이전트까지, 기업 환경에 맞는 도입 방법을 함께 설계합니다.",
+    items: ["Spring AI 에이전트 도입 자문", "사내망 RAG(문서 검색 챗봇) 구축", "온디바이스 AI 사업 컨설팅"],
+    link: ["컨설팅 문의하기", "#inquiry-form"],
+  },
+  {
+    sym: ">",
+    en: "EDUCATION",
+    title: "기업·기관 교육",
+    desc: "결과물이 남는 실습 중심 교육을 공개 과정과 맞춤 위탁교육으로 운영합니다. 재직자, 일반인, 학생 누구나 참여할 수 있습니다.",
+    items: ["기업 컨설팅 교육 (공개 과정)", "기업 위탁교육 (코스콤 등)", "학교·기관 맞춤 교육"],
+    link: ["교육 과정 보기", "#open"],
+  },
+];
+
+/* 주요 실적: 이츠코딩 설립 이후 */
+const WORKS = [
+  ["2026", "기업 교육", "코스콤", "IntelliJ를 통한 Spring Boot 기반 Java 프로그래밍", "3일 과정"],
+  ["2026", "컨설팅", "제주산학융합원", "온디바이스 AI 성장 스케일업 지원 사업", "귤곰컨설팅, 5월~10월"],
+  ["2026", "학교", "광주소프트웨어마이스터고등학교", "산학협력교사", "3월~11월"],
+  ["2026", "기관 교육", "운남어린이도서관 문화교실", "스마트폰 하나로 인생 2막 AI 마스터 클래스", "5월~11월"],
+  ["2025", "기업 교육", "코스콤", "Spring AI를 사용해서 AI 서버 만들기", "2일 과정"],
+  ["2025", "콘텐츠", "인프런", "Spring AI 실전 시리즈", "AI 에이전트, Multi Agent, 코드 리뷰 에이전트, PlayMCP"],
+];
+const WORK_TAG = {
+  "기업 교육": "bg-[#E8F6F3] text-[#0F7A6F]",
+  컨설팅: "bg-[#0B1A2A] text-white",
+  학교: "bg-[#EEF1F5] text-[#2A3545]",
+  "기관 교육": "bg-[#EEF1F5] text-[#2A3545]",
+  콘텐츠: "bg-[#FDECEA] text-[#B4322A]",
+};
+
 function daysUntil(iso) {
   const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
   now.setHours(0, 0, 0, 0);
@@ -189,9 +241,11 @@ export default function Home() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
   const MENU = [
+    ["사업 분야", "#business"],
     ["컨설팅 교육 신청", "#open"],
     ["다음 교육", "#next"],
     ...(PAST.length > 0 ? [["지난 과정", "#past"]] : []),
+    ["주요 실적", "#works"],
     ["히스토리", "#history"],
     ["기업 문의", "#inquiry-form"],
   ];
@@ -394,6 +448,18 @@ export default function Home() {
         </div>
       </section>
 
+      {/* PARTNERS */}
+      <section className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-10 md:pt-12" aria-labelledby="partners-h">
+        <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-10 border-b border-[#E2E8EC] pb-8">
+          <h2 id="partners-h" className="shrink-0 text-[15px] font-bold text-[#4A5566]">함께한 기관과 기업</h2>
+          <ul className="flex flex-wrap gap-x-7 gap-y-2.5">
+            {PARTNERS.map((p) => (
+              <li key={p} className="text-[15.5px] md:text-[16.5px] font-extrabold tracking-[-0.02em] text-[#8693A0]">{p}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* VALUES */}
       <section className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <SectionHead title="이츠코딩이 일하는 방식" sub="개발자의 영향력과 기업의 AI 전환, 로고의 세 기호에 담은 약속입니다" />
@@ -414,6 +480,41 @@ export default function Home() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* BUSINESS */}
+      <section id="business" className="scroll-mt-20 max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pb-16 md:pb-24">
+        <SectionHead title="사업 분야" sub="콘텐츠로 검증한 기술을 기업에 컨설팅하고, 그 경험을 다시 교육으로 나눕니다" />
+        <div className="grid md:grid-cols-3 gap-5">
+          {BUSINESS.map((b) => (
+            <article key={b.title} className="flex flex-col rounded-2xl border border-[#E2E8EC] bg-white p-8 md:p-9 hover:border-[#0B1A2A] transition-colors">
+              <p className="flex items-baseline justify-between">
+                <span className="text-[52px] leading-none font-black text-[#2EC4B6]" aria-hidden="true">{b.sym}</span>
+                <span className="text-[12.5px] font-bold tracking-[0.14em] text-[#9AA6B2]">{b.en}</span>
+              </p>
+              <h3 className="mt-7 text-[23px] md:text-[25px] font-extrabold tracking-[-0.025em]">{b.title}</h3>
+              <p className="mt-3 text-[15.5px] leading-[1.75] text-[#4A5566]">{b.desc}</p>
+              <ul className="mt-6 space-y-2.5 border-t border-[#EEF1F4] pt-5">
+                {b.items.map((it) => (
+                  <li key={it} className="flex items-start gap-2.5 text-[15px] font-semibold text-[#2A3545]">
+                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#2EC4B6]" aria-hidden="true" />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={b.link[1]}
+                onClick={b.link[1] === "#inquiry-form" ? openInquiry : undefined}
+                target={/^https?:/.test(b.link[1]) ? "_blank" : undefined}
+                rel="noreferrer"
+                className="mt-auto pt-8 inline-flex items-center gap-1 text-[15.5px] font-bold text-[#0F7A6F] hover:text-[#0B1A2A]"
+              >
+                {b.link[0]}
+                <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </a>
+            </article>
+          ))}
+        </div>
       </section>
 
       {/* OPEN */}
@@ -633,6 +734,26 @@ export default function Home() {
       </section>
       )}
 
+      {/* WORKS */}
+      <section id="works" className="scroll-mt-20 bg-[#F4F7F6] border-y border-[#E2E8EC]">
+        <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
+          <SectionHead title="주요 실적" sub="이츠코딩 설립 이후 기업, 기관, 학교와 함께한 교육과 컨설팅입니다" />
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {WORKS.map(([y, cat, org, title, note]) => (
+              <li key={org + title} className="flex flex-col rounded-2xl bg-white border border-[#E2E8EC] p-7">
+                <div className="flex items-center justify-between">
+                  <span className={`rounded-md px-2.5 py-1 text-[13px] font-bold ${WORK_TAG[cat]}`}>{cat}</span>
+                  <span className="text-[15px] font-extrabold tabular-nums text-[#9AA6B2]">{y}</span>
+                </div>
+                <p className="mt-6 text-[15px] font-bold text-[#0F7A6F]">{org}</p>
+                <p className="mt-1.5 text-[19px] md:text-[20px] font-extrabold leading-snug tracking-[-0.02em]">{title}</p>
+                <p className="mt-auto pt-5 text-[14.5px] text-[#6B7685]">{note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* REVIEWS */}
       <section id="reviews" className="scroll-mt-20 max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <SectionHead title="수강생 후기" sub="박매일 강사의 인프런 강의 수강평을 그대로 옮겼습니다" />
@@ -749,14 +870,7 @@ export default function Home() {
                 </ul>
               </details>
 
-              <ul className="mt-8 grid sm:grid-cols-3 gap-3">
-                {WHAT.map(([t, d]) => (
-                  <li key={t} className="rounded-xl bg-white border border-[#E2E8EC] p-5">
-                    <p className="text-[16px] font-bold">{t}</p>
-                    <p className="mt-1.5 text-[14px] leading-[1.65] text-[#3B4656]">{d}</p>
-                  </li>
-                ))}
-              </ul>
+              
             </div>
 
             <div className="relative overflow-hidden rounded-xl bg-[#0B1A2A] text-white p-7 md:p-9">

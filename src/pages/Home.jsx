@@ -1128,8 +1128,9 @@ export default function Home() {
 
       {/* B2B */}
       <section id="b2b" className="scroll-mt-20 relative overflow-hidden bg-[#0B1A2A] text-white">
-        <div aria-hidden="true" className="absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#2EC4B6] opacity-20 blur-[110px]" />
-        <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-16 md:pt-24 pb-10 grid md:grid-cols-[1fr_auto] gap-8 items-end">
+        <img src="/b2b-ai.jpg" alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-60 md:opacity-90" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#0B1A2A_0%,rgba(11,26,42,.96)_38%,rgba(11,26,42,.55)_70%,rgba(11,26,42,.25)_100%)] max-md:bg-[linear-gradient(180deg,rgba(11,26,42,.92),rgba(11,26,42,.97))]" />
+        <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-16 md:pt-28 pb-10 grid md:grid-cols-[1fr_auto] gap-8 items-end">
           <div>
             <SectionHead dark title="기업 컨설팅·위탁교육 문의" sub="AI로 일하는 기업, 이츠코딩이 함께 설계합니다. 학교·기관·기업에 맞춘 교육도 직접 진행합니다" />
             <p className="-mt-4 max-w-[38em] text-[16px] leading-[1.75] text-[#C9D3DE]">

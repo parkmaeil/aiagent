@@ -242,62 +242,96 @@ function DDay({ start }) {
   return <>진행 중</>;
 }
 
-/* 메인 공지사항: public/notice.json 에서 date가 있는 공지를 최신순으로 보여 줍니다 */
+/* 메인 공지사항: public/notice.json 에서 date가 있는 공지를 최신순으로 한 줄씩 돌려 보여 줍니다 */
+function NoticeLink({ n, className, children }) {
+  if (!n.href) return <span className={className}>{children}</span>;
+  if (/^https?:/.test(n.href)) return <a href={n.href} target="_blank" rel="noreferrer" className={className}>{children}</a>;
+  if (n.href.startsWith("/#")) return <a href={n.href.slice(1)} className={className}>{children}</a>;
+  return <Link to={n.href} className={className}>{children}</Link>;
+}
+
+function NoticeTag({ n }) {
+  if (!n.label) return null;
+  return (
+    <span className={`shrink-0 rounded px-1.5 py-0.5 text-[12.5px] font-bold ${n.tone === "alert" ? "bg-[#C8372D] text-white" : "bg-[#0B1A2A] text-[#5EDBC4]"}`}>{n.label}</span>
+  );
+}
+
 function NoticeBoard() {
   const all = useNotices();
-  const [more, setMore] = useState(false);
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [open, setOpen] = useState(false);
   const list = all.filter((n) => isDate(n.date)).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-  if (list.length === 0) return null;
-  const shown = more ? list : list.slice(0, 4);
+  const len = list.length;
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (len < 2 || paused || open || reduce) return;
+    const t = setTimeout(() => setI((x) => (x + 1) % len), 4000);
+    return () => clearTimeout(t);
+  }, [i, len, paused, open]);
+  if (len === 0) return null;
+  const cur = list[i % len];
+  const step = (d) => setI((x) => (x + d + len) % len);
+  const btn = "grid h-9 w-9 place-items-center rounded-full text-[#4A5566] hover:bg-white hover:text-[#0B1A2A] focus-visible:outline-2 focus-visible:outline-[#2EC4B6]";
+
   return (
-    <section aria-labelledby="notice-h" className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-12 md:pt-16">
-      <div className="rounded-2xl border border-[#E2E8EC] bg-white shadow-[0_1px_2px_rgba(11,26,42,.05),0_14px_34px_-18px_rgba(11,26,42,.22)]">
-        <div className="flex items-center justify-between gap-4 px-6 md:px-8 pt-6 pb-4 border-b border-[#EEF1F4]">
-          <h2 id="notice-h" className="text-[20px] md:text-[22px] font-black tracking-[-0.02em]">공지사항</h2>
-          <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[14px] font-semibold text-[#5B6676] hover:text-[#0B1A2A]">
-            카카오톡 채널 소식 보기
-          </a>
-        </div>
-        <ul>
-          {shown.map((n) => {
-            const alert = n.tone === "alert";
-            const ext = /^https?:/.test(n.href || "");
-            const body = (
+    <section aria-labelledby="notice-h" className="bg-[#EEF2F1]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8">
+        <div className="flex items-center gap-4 md:gap-8 min-h-[72px] py-3">
+          <h2 id="notice-h" className="shrink-0 flex items-center gap-2 text-[16px] md:text-[17px] font-black tracking-[-0.02em]">
+            <span className="text-[#2EC4B6]" aria-hidden="true">/</span> <span className="hidden sm:inline">공지사항</span><span className="sm:hidden">공지</span>
+          </h2>
+          <div className="relative min-w-0 flex-1 overflow-hidden h-[48px] md:h-[28px]" aria-live="polite">
+            <div key={cur.id} className="ic-notice-in absolute inset-0 flex flex-col md:flex-row md:items-center justify-center gap-x-3 gap-y-0.5">
+              <NoticeLink n={cur} className="group flex min-w-0 items-center gap-3 md:flex-1">
+                <NoticeTag n={cur} />
+                <span className="min-w-0 truncate text-[15px] md:text-[16px] font-semibold text-[#0B1A2A] group-hover:underline underline-offset-4"><span className="md:hidden">{cur.short || cur.text}</span><span className="hidden md:inline">{cur.text}</span></span>
+              </NoticeLink>
+              <span className="shrink-0 text-[13px] md:text-[14px] tabular-nums text-[#6B7685]">{cur.date.replaceAll("-", ".")}</span>
+            </div>
+          </div>
+          <div className="shrink-0 flex items-center gap-0.5">
+            {len > 1 && (
               <>
-                <span className="md:w-[86px] shrink-0 text-[14px] tabular-nums text-[#6B7685]">{n.date.replaceAll("-", ".")}</span>
-                {n.label && (
-                  <span className={`shrink-0 rounded-md px-2 py-0.5 text-[13px] font-bold ${alert ? "bg-[#C8372D] text-white" : "bg-[#E8F6F3] text-[#0F7A6F]"}`}>{n.label}</span>
-                )}
-                <span className="min-w-0 basis-full md:basis-auto md:flex-1 text-[15.5px] md:text-[16.5px] font-semibold text-[#0B1A2A] md:truncate">{n.text}</span>
-                {n.href && (
-                  <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" className="hidden md:block shrink-0 text-[#9AA6B2] group-hover:text-[#0F7A6F]">
-                    <path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
+                <span className="hidden sm:inline mr-2 text-[13px] font-semibold tabular-nums text-[#6B7685]">{(i % len) + 1} / {len}</span>
+                <button type="button" onClick={() => step(-1)} aria-label="이전 공지" className={`${btn} hidden sm:grid`}>
+                  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </button>
+                <button type="button" onClick={() => step(1)} aria-label="다음 공지" className={btn}>
+                  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </button>
               </>
-            );
-            const cls = "group flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-1.5 px-6 md:px-8 py-4";
-            return (
-              <li key={n.id} className="border-b last:border-b-0 border-[#EEF1F4]">
-                {n.href ? (
-                  ext ? (
-                    <a href={n.href} target="_blank" rel="noreferrer" className={`${cls} hover:bg-[#F7FAF9]`}>{body}</a>
-                  ) : n.href.startsWith("/#") ? (
-                    <a href={n.href.slice(1)} className={`${cls} hover:bg-[#F7FAF9]`}>{body}</a>
-                  ) : (
-                    <Link to={n.href} className={`${cls} hover:bg-[#F7FAF9]`}>{body}</Link>
-                  )
-                ) : (
-                  <p className={`${cls} m-0`}>{body}</p>
-                )}
+            )}
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="notice-all"
+              aria-label={open ? "공지 목록 닫기" : "공지 전체 보기"}
+              className={`${btn} ml-1 text-[20px] leading-none font-light transition-transform ${open ? "rotate-45" : ""}`}
+            >
+              +
+            </button>
+          </div>
+        </div>
+        {open && (
+          <ul id="notice-all" className="border-t border-[#D9E1DF] pb-4">
+            {list.map((n) => (
+              <li key={n.id} className="border-b border-[#D9E1DF] last:border-b-0">
+                <NoticeLink n={n} className="group flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-1 py-3.5">
+                  <span className="w-[88px] shrink-0 text-[14px] tabular-nums text-[#6B7685]">{n.date.replaceAll("-", ".")}</span>
+                  <NoticeTag n={n} />
+                  <span className="min-w-0 basis-full md:basis-auto md:flex-1 text-[15.5px] font-semibold text-[#0B1A2A] group-hover:underline underline-offset-4">{n.text}</span>
+                </NoticeLink>
               </li>
-            );
-          })}
-        </ul>
-        {list.length > 4 && (
-          <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className="w-full border-t border-[#EEF1F4] py-3.5 text-[14.5px] font-bold text-[#4A5566] hover:text-[#0B1A2A]">
-            {more ? "접기" : `지난 공지 ${list.length - 4}개 더 보기`}
-          </button>
+            ))}
+            <li className="pt-3 text-right">
+              <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[14px] font-semibold text-[#4A5566] hover:text-[#0B1A2A]">
+                카카오톡 채널 소식 보기
+              </a>
+            </li>
+          </ul>
         )}
       </div>
     </section>
@@ -342,9 +376,12 @@ export default function Home() {
         .ic-draw path, .ic-draw rect { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ic-draw 1.6s cubic-bezier(.65,0,.35,1) .2s forwards; }
         .ic-draw .ic-d2 { animation-delay: .9s; } .ic-draw .ic-d3 { animation-delay: 1.1s; } .ic-draw .ic-d4 { animation-delay: 1.3s; }
         .ic-pulse { animation: ic-pulse 1.8s ease-in-out infinite; }
+        @keyframes ic-notice { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        .ic-notice-in { animation: ic-notice .45s ease-out both; }
         @media (prefers-reduced-motion: reduce) {
           .ic-draw path, .ic-draw rect { animation: none; stroke-dashoffset: 0; }
           .ic-pulse { animation: none; }
+          .ic-notice-in { animation: none; }
         }
       `}</style>
 

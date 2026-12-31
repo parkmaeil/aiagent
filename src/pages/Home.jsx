@@ -288,12 +288,12 @@ function NoticeBoard() {
   const reduce = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
-    <section aria-labelledby="notice-h" className="bg-[#EEF2F1] border-y border-[#E2E8EC]">
-      <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8">
+    <section aria-labelledby="notice-h" className="bg-[#08131F] text-white border-t border-white/10">
+      <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 border-b border-white/10">
         <div className="flex items-center gap-4 md:gap-8" style={{ height: H }}>
-          <h2 id="notice-h" className="shrink-0 flex items-center gap-2 text-[16px] md:text-[17px] font-black tracking-[-0.02em]">
+          <h2 id="notice-h" className="shrink-0 flex items-center gap-2 text-[16px] md:text-[17px] font-black tracking-[-0.02em] text-white">
             공지사항
-            <span className="ml-3 md:ml-5 h-4 w-px bg-[#C9D3D1]" aria-hidden="true" />
+            <span className="ml-3 md:ml-5 h-4 w-px bg-white/20" aria-hidden="true" />
           </h2>
           <div
             className="relative min-w-0 flex-1 overflow-hidden"
@@ -315,11 +315,11 @@ function NoticeBoard() {
                 const visible = idx === i || (i === len && idx === len);
                 return (
                   <li key={n.id + (clone ? "-c" : "")} aria-hidden={!visible || clone || undefined} className="flex items-center gap-3 md:gap-4" style={{ height: H }}>
-                    <span className="min-w-0 truncate text-[15px] md:text-[16px] font-semibold text-[#0B1A2A]">
+                    <span className="min-w-0 truncate text-[15px] md:text-[16px] font-semibold text-[#E6EDF3]">
                       <span className="md:hidden">{n.short || n.text}</span>
                       <span className="hidden md:inline">{n.text}</span>
                     </span>
-                    <span className="hidden sm:inline shrink-0 text-[13.5px] tabular-nums text-[#6B7685]">{n.date.replaceAll("-", ".")}</span>
+                    <span className="hidden sm:inline shrink-0 text-[13.5px] tabular-nums text-[#7F93A7]">{n.date.replaceAll("-", ".")}</span>
                     {!n.href && n.body && (
                       <button
                         type="button"
@@ -328,7 +328,7 @@ function NoticeBoard() {
                           setReadId(n.id);
                           setOpen(true);
                         }}
-                        className="shrink-0 inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-[#0B1A2A]/20 bg-white px-3 py-1 text-[13px] font-bold text-[#0B1A2A] hover:border-[#0B1A2A]"
+                        className="shrink-0 inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-white/25 px-3 py-1 text-[13px] font-bold text-[#5EDBC4] hover:border-[#5EDBC4]"
                       >
                         내용 보기
                         <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -338,7 +338,7 @@ function NoticeBoard() {
                       <NoticeLink
                         n={n}
                         tabIndex={visible && !clone ? undefined : -1}
-                        className="shrink-0 inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-[#0B1A2A]/20 bg-white px-3 py-1 text-[13px] font-bold text-[#0B1A2A] hover:border-[#0B1A2A]"
+                        className="shrink-0 inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-white/25 px-3 py-1 text-[13px] font-bold text-[#5EDBC4] hover:border-[#5EDBC4]"
                       >
                         {n.cta || "바로가기"}
                         <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -350,7 +350,7 @@ function NoticeBoard() {
             </ul>
           </div>
           {len > 1 && (
-            <span className="hidden md:inline shrink-0 text-[13px] font-semibold tabular-nums text-[#6B7685]" aria-hidden="true">
+            <span className="hidden md:inline shrink-0 text-[13px] font-semibold tabular-nums text-[#7F93A7]" aria-hidden="true">
               {(i % len) + 1} / {len}
             </span>
           )}
@@ -359,23 +359,23 @@ function NoticeBoard() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="notice-all"
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 h-9 text-[14px] font-bold text-[#4A5566] hover:bg-white hover:text-[#0B1A2A] focus-visible:outline-2 focus-visible:outline-[#2EC4B6]"
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 h-9 text-[14px] font-bold text-[#A9B8C7] hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#2EC4B6]"
           >
             <span className="hidden sm:inline">{open ? "닫기" : "전체 보기"}</span>
             <span className={`text-[20px] leading-none font-light transition-transform ${open ? "rotate-45" : ""}`} aria-hidden="true">+</span>
           </button>
         </div>
         {open && (
-          <ul id="notice-all" className="border-t border-[#D9E1DF] pb-4">
+          <ul id="notice-all" className="border-t border-white/10 pb-4">
             {list.map((n) => {
               const reading = readId === n.id;
               return (
-                <li key={n.id} className="border-b border-[#D9E1DF] last:border-b-0 py-3.5">
+                <li key={n.id} className="border-b border-white/10 last:border-b-0 py-3.5">
                   <div className="flex flex-wrap md:flex-nowrap items-center gap-x-5 gap-y-1">
-                    <span className="w-[88px] shrink-0 text-[14px] tabular-nums text-[#6B7685]">{n.date.replaceAll("-", ".")}</span>
-                    <span className="min-w-0 basis-full md:basis-auto md:flex-1 text-[15.5px] font-semibold text-[#0B1A2A]">{n.text}</span>
+                    <span className="w-[88px] shrink-0 text-[14px] tabular-nums text-[#7F93A7]">{n.date.replaceAll("-", ".")}</span>
+                    <span className="min-w-0 basis-full md:basis-auto md:flex-1 text-[15.5px] font-semibold text-[#E6EDF3]">{n.text}</span>
                     {n.href ? (
-                      <NoticeLink n={n} className="inline-flex items-center gap-0.5 shrink-0 text-[14px] font-bold text-[#0F7A6F] hover:text-[#0B1A2A]">
+                      <NoticeLink n={n} className="inline-flex items-center gap-0.5 shrink-0 text-[14px] font-bold text-[#5EDBC4] hover:text-white">
                         {n.cta || "바로가기"}
                         <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       </NoticeLink>
@@ -385,7 +385,7 @@ function NoticeBoard() {
                           type="button"
                           onClick={() => setReadId(reading ? null : n.id)}
                           aria-expanded={reading}
-                          className="inline-flex items-center gap-0.5 shrink-0 text-[14px] font-bold text-[#0F7A6F] hover:text-[#0B1A2A]"
+                          className="inline-flex items-center gap-0.5 shrink-0 text-[14px] font-bold text-[#5EDBC4] hover:text-white"
                         >
                           {reading ? "접기" : "내용 보기"}
                           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" className={reading ? "rotate-180" : ""}><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -394,13 +394,13 @@ function NoticeBoard() {
                     )}
                   </div>
                   {reading && n.body && (
-                    <div className="mt-3 md:ml-[108px] rounded-xl bg-white px-5 py-4 text-[15.5px] leading-[1.8] text-[#2A3545] whitespace-pre-line">{n.body}</div>
+                    <div className="mt-3 md:ml-[108px] rounded-xl bg-white/[0.06] px-5 py-4 text-[15.5px] leading-[1.8] text-[#C9D3DE] whitespace-pre-line">{n.body}</div>
                   )}
                 </li>
               );
             })}
             <li className="pt-3 text-right">
-              <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[14px] font-semibold text-[#4A5566] hover:text-[#0B1A2A]">
+              <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[14px] font-semibold text-[#A9B8C7] hover:text-white">
                 카카오톡 채널 소식 보기
               </a>
             </li>

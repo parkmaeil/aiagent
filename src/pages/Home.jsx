@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { useNotices, isDate } from "../lib/notices.js";
 
 /* ------------------------------------------------------------------
  * 이츠코딩 메인 화면
@@ -241,6 +242,68 @@ function DDay({ start }) {
   return <>진행 중</>;
 }
 
+/* 메인 공지사항: public/notice.json 에서 date가 있는 공지를 최신순으로 보여 줍니다 */
+function NoticeBoard() {
+  const all = useNotices();
+  const [more, setMore] = useState(false);
+  const list = all.filter((n) => isDate(n.date)).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  if (list.length === 0) return null;
+  const shown = more ? list : list.slice(0, 4);
+  return (
+    <section aria-labelledby="notice-h" className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-12 md:pt-16">
+      <div className="rounded-2xl border border-[#E2E8EC] bg-white shadow-[0_1px_2px_rgba(11,26,42,.05),0_14px_34px_-18px_rgba(11,26,42,.22)]">
+        <div className="flex items-center justify-between gap-4 px-6 md:px-8 pt-6 pb-4 border-b border-[#EEF1F4]">
+          <h2 id="notice-h" className="text-[20px] md:text-[22px] font-black tracking-[-0.02em]">공지사항</h2>
+          <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[14px] font-semibold text-[#5B6676] hover:text-[#0B1A2A]">
+            카카오톡 채널 소식 보기
+          </a>
+        </div>
+        <ul>
+          {shown.map((n) => {
+            const alert = n.tone === "alert";
+            const ext = /^https?:/.test(n.href || "");
+            const body = (
+              <>
+                <span className="md:w-[86px] shrink-0 text-[14px] tabular-nums text-[#6B7685]">{n.date.replaceAll("-", ".")}</span>
+                {n.label && (
+                  <span className={`shrink-0 rounded-md px-2 py-0.5 text-[13px] font-bold ${alert ? "bg-[#C8372D] text-white" : "bg-[#E8F6F3] text-[#0F7A6F]"}`}>{n.label}</span>
+                )}
+                <span className="min-w-0 basis-full md:basis-auto md:flex-1 text-[15.5px] md:text-[16.5px] font-semibold text-[#0B1A2A] md:truncate">{n.text}</span>
+                {n.href && (
+                  <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" className="hidden md:block shrink-0 text-[#9AA6B2] group-hover:text-[#0F7A6F]">
+                    <path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
+              </>
+            );
+            const cls = "group flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-1.5 px-6 md:px-8 py-4";
+            return (
+              <li key={n.id} className="border-b last:border-b-0 border-[#EEF1F4]">
+                {n.href ? (
+                  ext ? (
+                    <a href={n.href} target="_blank" rel="noreferrer" className={`${cls} hover:bg-[#F7FAF9]`}>{body}</a>
+                  ) : n.href.startsWith("/#") ? (
+                    <a href={n.href.slice(1)} className={`${cls} hover:bg-[#F7FAF9]`}>{body}</a>
+                  ) : (
+                    <Link to={n.href} className={`${cls} hover:bg-[#F7FAF9]`}>{body}</Link>
+                  )
+                ) : (
+                  <p className={`${cls} m-0`}>{body}</p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {list.length > 4 && (
+          <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className="w-full border-t border-[#EEF1F4] py-3.5 text-[14.5px] font-bold text-[#4A5566] hover:text-[#0B1A2A]">
+            {more ? "접기" : `지난 공지 ${list.length - 4}개 더 보기`}
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -452,17 +515,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PARTNERS */}
-      <section className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-10 md:pt-12" aria-labelledby="partners-h">
-        <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-10 border-b border-[#E2E8EC] pb-8">
-          <h2 id="partners-h" className="shrink-0 text-[15px] font-bold text-[#4A5566]">함께한 기관과 기업</h2>
-          <ul className="flex flex-wrap gap-x-7 gap-y-2.5">
-            {PARTNERS.map((p) => (
-              <li key={p} className="text-[15.5px] md:text-[16.5px] font-extrabold tracking-[-0.02em] text-[#8693A0]">{p}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* NOTICE */}
+      <NoticeBoard />
 
       {/* VALUES */}
       <section className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
@@ -942,6 +996,14 @@ export default function Home() {
             );
           })}
         </ol>
+        <div className="mt-14 rounded-2xl bg-[#F4F7F6] px-6 md:px-8 py-7">
+          <h3 className="text-[16px] font-extrabold text-[#0B1A2A]">함께한 기관과 기업</h3>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5">
+            {PARTNERS.map((p) => (
+              <li key={p} className="text-[15px] md:text-[16px] font-bold tracking-[-0.02em] text-[#6B7685]">{p}</li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* B2B */}

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
+import { useNotices, todaySeoul, isDate } from "../lib/notices.js";
 
 /*
   사이트 맨 위 한 줄 공지. 문구는 public/notice.json 에서 고칩니다.
@@ -13,15 +14,13 @@ import { Link, useLocation } from "react-router";
   - short  : 휴대폰용 짧은 문구 (선택)
   - cta    : 링크 글자 (선택, 기본 "자세히 보기")
   - href   : 누르면 갈 주소 (선택, 예: /rag 또는 https://...)
-  - until  : YYYY-MM-DD, 그날까지 보입니다
+  - until  : YYYY-MM-DD, 그날까지 맨 위 한 줄 공지로 보입니다 (메인 화면에서는 안 보이고, 메인은 공지사항 목록으로 보여 줍니다)
+  - date   : YYYY-MM-DD, 올린 날. 메인 공지사항 목록에 날짜순으로 나옵니다
   JSON이 잘못되면 공지바만 안 보이고 사이트는 그대로입니다.
 */
 
 const KEY = "itscoding-notice-closed";
 
-function today() {
-  return new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
-}
 function readClosed() {
   try {
     return JSON.parse(localStorage.getItem(KEY) || "[]");
@@ -29,32 +28,19 @@ function readClosed() {
     return [];
   }
 }
-function valid(x) {
-  return x && typeof x.id === "string" && typeof x.text === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.until || "");
-}
 
 export default function NoticeBar() {
   const { pathname } = useLocation();
   const [closed, setClosed] = useState([]);
-  const [list, setList] = useState([]);
-
+  const all = useNotices();
   useEffect(() => {
     setClosed(readClosed());
-    let off = false;
-    fetch("/notice.json", { cache: "no-cache" })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((d) => {
-        if (off) return;
-        const arr = Array.isArray(d) ? d : d ? [d] : [];
-        setList(arr.filter(valid));
-      })
-      .catch(() => {});
-    return () => {
-      off = true;
-    };
   }, []);
+  const list = all.filter((x) => isDate(x.until) && x.bar !== false);
 
-  const t = today();
+  const t = todaySeoul();
+  // 메인에는 공지사항 목록이 따로 있어 맨 위 한 줄 공지는 띄우지 않습니다
+  if (pathname === "/") return null;
   const n = list.find((x) => x.until >= t && !closed.includes(x.id) && (!x.href || x.href !== pathname));
   if (!n) return null;
 

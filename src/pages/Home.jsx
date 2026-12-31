@@ -253,40 +253,87 @@ function NoticeLink({ n, className, children, tabIndex }) {
 function NoticeBoard() {
   const all = useNotices();
   const [open, setOpen] = useState(false);
+  const [i, setI] = useState(0);
+  const [anim, setAnim] = useState(true);
+  const [paused, setPaused] = useState(false);
   const list = all.filter((n) => isDate(n.date)).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-  if (list.length === 0) return null;
-  const dur = Math.max(24, list.length * 12);
-  const Item = ({ n, hidden }) => (
-    <li className="flex shrink-0 items-center gap-3 pr-14" aria-hidden={hidden || undefined}>
-      <span className="text-[15px] md:text-[16px] font-semibold text-[#0B1A2A] whitespace-nowrap">{n.text}</span>
-      <span className="text-[13.5px] tabular-nums text-[#6B7685] whitespace-nowrap">{n.date.replaceAll("-", ".")}</span>
-      {n.href && (
-        <NoticeLink
-          n={n}
-          tabIndex={hidden ? -1 : undefined}
-          className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-[#0B1A2A]/20 bg-white px-3 py-1 text-[13px] font-bold text-[#0B1A2A] hover:border-[#0B1A2A]"
-        >
-          {n.cta || "바로가기"}
-          <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </NoticeLink>
-      )}
-      <span className="ml-11 h-3.5 w-px bg-[#C9D3D1]" aria-hidden="true" />
-    </li>
-  );
+  const len = list.length;
+  const H = 64;
+
+  // 3.5초마다 한 칸 위로 굴립니다. 마지막 뒤에 첫 공지를 한 번 더 붙여 끊김 없이 처음으로 돌아갑니다.
+  useEffect(() => {
+    if (len < 2 || paused || open) return;
+    const t = setTimeout(() => {
+      setAnim(true);
+      setI((x) => x + 1);
+    }, 3500);
+    return () => clearTimeout(t);
+  }, [i, len, paused, open]);
+  useEffect(() => {
+    if (i < len || len < 2) return;
+    const t = setTimeout(() => {
+      setAnim(false);
+      setI(0);
+    }, 520);
+    return () => clearTimeout(t);
+  }, [i, len]);
+
+  if (len === 0) return null;
+  const rows = len > 1 ? [...list, list[0]] : list;
+  const reduce = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
     <section aria-labelledby="notice-h" className="bg-[#EEF2F1] border-y border-[#E2E8EC]">
       <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8">
-        <div className="flex items-center gap-4 md:gap-8 h-[64px]">
+        <div className="flex items-center gap-4 md:gap-8" style={{ height: H }}>
           <h2 id="notice-h" className="shrink-0 flex items-center gap-2 text-[16px] md:text-[17px] font-black tracking-[-0.02em]">
             <span className="text-[#2EC4B6]" aria-hidden="true">/</span> 공지사항
           </h2>
-          <div className="ic-ticker relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_4%,#000_96%,transparent)]">
-            <ul className="ic-ticker-track flex w-max" style={{ animationDuration: `${dur}s` }}>
-              {list.map((n) => <Item key={n.id} n={n} />)}
-              {list.map((n) => <Item key={n.id + "-2"} n={n} hidden />)}
+          <div
+            className="relative min-w-0 flex-1 overflow-hidden"
+            style={{ height: H }}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+          >
+            <ul
+              className="m-0 p-0"
+              style={{
+                transform: `translateY(-${i * H}px)`,
+                transition: anim && !reduce ? "transform .5s cubic-bezier(.4,0,.2,1)" : "none",
+              }}
+            >
+              {rows.map((n, idx) => {
+                const clone = idx === len && len > 1;
+                const visible = idx === i || (i === len && idx === len);
+                return (
+                  <li key={n.id + (clone ? "-c" : "")} aria-hidden={!visible || clone || undefined} className="flex items-center gap-3 md:gap-4" style={{ height: H }}>
+                    <span className="min-w-0 truncate text-[15px] md:text-[16px] font-semibold text-[#0B1A2A]">
+                      <span className="md:hidden">{n.short || n.text}</span>
+                      <span className="hidden md:inline">{n.text}</span>
+                    </span>
+                    <span className="hidden sm:inline shrink-0 text-[13.5px] tabular-nums text-[#6B7685]">{n.date.replaceAll("-", ".")}</span>
+                    {n.href && (
+                      <NoticeLink
+                        n={n}
+                        tabIndex={visible && !clone ? undefined : -1}
+                        className="shrink-0 inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-[#0B1A2A]/20 bg-white px-3 py-1 text-[13px] font-bold text-[#0B1A2A] hover:border-[#0B1A2A]"
+                      >
+                        {n.cta || "바로가기"}
+                        <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      </NoticeLink>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
+          {len > 1 && (
+            <span className="hidden md:inline shrink-0 text-[13px] font-semibold tabular-nums text-[#6B7685]" aria-hidden="true">
+              {(i % len) + 1} / {len}
+            </span>
+          )}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -362,13 +409,10 @@ export default function Home() {
         .ic-draw path, .ic-draw rect { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ic-draw 1.6s cubic-bezier(.65,0,.35,1) .2s forwards; }
         .ic-draw .ic-d2 { animation-delay: .9s; } .ic-draw .ic-d3 { animation-delay: 1.1s; } .ic-draw .ic-d4 { animation-delay: 1.3s; }
         .ic-pulse { animation: ic-pulse 1.8s ease-in-out infinite; }
-        @keyframes ic-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .ic-ticker-track { animation: ic-ticker 36s linear infinite; }
-        .ic-ticker:hover .ic-ticker-track, .ic-ticker:focus-within .ic-ticker-track { animation-play-state: paused; }
+        
         @media (prefers-reduced-motion: reduce) {
           .ic-draw path, .ic-draw rect { animation: none; stroke-dashoffset: 0; }
           .ic-pulse { animation: none; }
-          .ic-ticker-track { animation: none; }
         }
       `}</style>
 

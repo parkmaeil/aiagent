@@ -409,7 +409,6 @@ function NoticeBoard() {
 export default function Home() {
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [era, setEra] = useState(0);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
@@ -1072,33 +1071,51 @@ export default function Home() {
       {/* HISTORY */}
       <section id="history" className="scroll-mt-20 max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <SectionHead title="이츠코딩 히스토리" sub="현장 개발자에서 교육센터, 학교를 거쳐 콘텐츠 개발과 기업 컨설팅까지" />
-        <div role="tablist" aria-label="시기 선택" className="flex flex-wrap border-b border-[#E2E8EC]">
-          {HISTORY.map((g, idx) => (
-            <button
-              key={g.era}
-              role="tab"
-              type="button"
-              aria-selected={era === idx}
-              aria-controls="era-panel"
-              onClick={() => setEra(idx)}
-              className={`-mb-px border-b-[3px] mr-8 pb-3 text-left focus-visible:outline-2 focus-visible:outline-[#2EC4B6] ${era === idx ? "border-[#0B1A2A] text-[#0B1A2A]" : "border-transparent text-[#9AA6B2] hover:text-[#4A5566]"}`}
-            >
-              <span className="block text-[17px] md:text-[19px] font-extrabold">{g.era}</span>
-              <span className="block text-[13.5px] font-semibold tabular-nums">{g.range}</span>
-            </button>
-          ))}
-        </div>
-        <ol id="era-panel" role="tabpanel" className="mt-2">
-          {HISTORY[era].items.map(([y, t], idx) => {
-            const showYear = idx === 0 || HISTORY[era].items[idx - 1][0] !== y;
-            return (
-              <li key={t} className="grid grid-cols-[72px_1fr] md:grid-cols-[140px_1fr] gap-4 border-b border-[#EEF1F4] py-5">
-                <span className={`text-[22px] md:text-[28px] font-extrabold tabular-nums leading-none tracking-[-0.03em] ${showYear ? "text-[#0B1A2A]" : "text-transparent select-none"}`}>{y}</span>
-                <span className="text-[16px] md:text-[17px] leading-[1.6] text-[#2A3545]">{t}</span>
-              </li>
-            );
-          })}
-        </ol>
+        {(() => {
+          const Era = ({ g, first }) => (
+            <div className={first ? "" : "mt-12"}>
+              <div className="flex items-baseline gap-3 border-b-2 border-[#0B1A2A] pb-3">
+                <h3 className="text-[19px] md:text-[21px] font-extrabold">{g.era}</h3>
+                <span className="text-[14px] font-semibold tabular-nums text-[#6B7685]">{g.range}</span>
+              </div>
+              <ol>
+                {g.items.map(([y, t], idx) => {
+                  const showYear = idx === 0 || g.items[idx - 1][0] !== y;
+                  return (
+                    <li key={t} className="grid grid-cols-[64px_1fr] md:grid-cols-[140px_1fr] gap-4 border-b border-[#EEF1F4] py-5">
+                      <span className={`text-[20px] md:text-[28px] font-extrabold tabular-nums leading-none tracking-[-0.03em] ${showYear ? "text-[#0B1A2A]" : "text-transparent select-none"}`}>{y}</span>
+                      <span className="text-[16px] md:text-[17px] leading-[1.6] text-[#2A3545]">{t}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          );
+          const [cur, ...past] = HISTORY;
+          return (
+            <>
+              <Era g={cur} first />
+              <details className="group mt-8">
+                <summary className="list-none cursor-pointer flex items-center justify-between gap-4 rounded-xl border border-[#E2E8EC] bg-white px-5 md:px-6 py-4 shadow-[0_1px_2px_rgba(11,26,42,.05),0_14px_34px_-18px_rgba(11,26,42,.22)] focus-visible:outline-2 focus-visible:outline-[#2EC4B6]">
+                  <span>
+                    <span className="block text-[16px] md:text-[17px] font-bold text-[#0B1A2A]">이전 이력 더 보기</span>
+                    <span className="block mt-0.5 text-[13.5px] text-[#6B7685]">
+                      {past[past.length - 1].range.split(" ")[0]}년부터 · {past.map((g) => g.era).join(", ")}
+                    </span>
+                  </span>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#D5DDE3] text-[22px] leading-none font-light text-[#3B4656] transition-transform group-open:rotate-45" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <div className="pt-4">
+                  {past.map((g) => (
+                    <Era key={g.era} g={g} />
+                  ))}
+                </div>
+              </details>
+            </>
+          );
+        })()}
         <div className="mt-14 rounded-2xl bg-[#F4F7F6] px-6 md:px-8 py-7">
           <h3 className="text-[16px] font-extrabold text-[#0B1A2A]">함께한 기관과 기업</h3>
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5">

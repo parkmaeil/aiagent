@@ -36,11 +36,12 @@ export default function NoticeBar() {
   useEffect(() => {
     setClosed(readClosed());
   }, []);
-  const list = all.filter((x) => isDate(x.until) && x.bar !== false);
+  // 메인 화면은 아래 공지사항 목록이 있어서, 중요 공지(tone: "alert")만 맨 위에 띄웁니다
+  const list = all.filter((x) => isDate(x.until) && x.bar !== false && (pathname !== "/" || x.tone === "alert"));
 
   const t = todaySeoul();
   // 메인에는 공지사항 목록이 따로 있어 맨 위 한 줄 공지는 띄우지 않습니다
-  if (pathname === "/") return null;
+
   const n = list.find((x) => x.until >= t && !closed.includes(x.id) && (!x.href || x.href !== pathname));
   if (!n) return null;
 

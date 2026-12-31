@@ -292,7 +292,8 @@ function NoticeBoard() {
       <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8">
         <div className="flex items-center gap-4 md:gap-8" style={{ height: H }}>
           <h2 id="notice-h" className="shrink-0 flex items-center gap-2 text-[16px] md:text-[17px] font-black tracking-[-0.02em]">
-            <span className="text-[#2EC4B6]" aria-hidden="true">/</span> 공지사항
+            공지사항
+            <span className="ml-3 md:ml-5 h-4 w-px bg-[#C9D3D1]" aria-hidden="true" />
           </h2>
           <div
             className="relative min-w-0 flex-1 overflow-hidden"
@@ -608,9 +609,6 @@ export default function Home() {
           </dl>
         </div>
       </section>
-
-      {/* NOTICE */}
-      <NoticeBoard />
 
       {/* VALUES */}
       <section className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
@@ -1172,6 +1170,9 @@ export default function Home() {
           )}
         </div>
       </section>
+
+      {/* NOTICE */}
+      <NoticeBoard />
 
       {/* FOOTER */}
       <footer className="bg-[#08131F] text-[#8FA3B7]">

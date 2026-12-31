@@ -209,12 +209,14 @@ const WORKS = [
   ["2026", "기관 교육", "운남어린이도서관 문화교실", "스마트폰 하나로 인생 2막 AI 마스터 클래스", "5월~11월"],
   ["2025", "기업 교육", "코스콤", "Spring AI를 사용해서 AI 서버 만들기", "2일 과정"],
   ["2025", "콘텐츠", "인프런", "Spring AI 실전 시리즈", "AI 에이전트, Multi Agent, 코드 리뷰 에이전트, PlayMCP"],
+  ["2023", "교육", "패스트캠퍼스", "백엔드 부트캠프 프로젝트 강사", "Java·Spring 백엔드"],
 ];
 const WORK_TAG = {
   "기업 교육": "bg-[#E8F6F3] text-[#0F7A6F]",
   컨설팅: "bg-[#0B1A2A] text-white",
   학교: "bg-[#EEF1F5] text-[#2A3545]",
   "기관 교육": "bg-[#EEF1F5] text-[#2A3545]",
+  교육: "bg-[#E8F6F3] text-[#0F7A6F]",
   콘텐츠: "bg-[#FDECEA] text-[#B4322A]",
 };
 
@@ -478,11 +480,12 @@ export default function Home() {
       </section>
 
       {/* BUSINESS */}
-      <section id="business" className="scroll-mt-20 max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pb-16 md:pb-24">
+      <section id="business" className="scroll-mt-20 bg-[#F4F7F6] border-y border-[#E2E8EC]">
+        <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <SectionHead title="사업 분야" sub="콘텐츠로 검증한 기술을 기업에 컨설팅하고, 그 경험을 다시 교육으로 나눕니다" />
         <div className="grid md:grid-cols-3 gap-5">
           {BUSINESS.map((b) => (
-            <article key={b.title} className="flex flex-col rounded-2xl border border-[#E2E8EC] bg-white p-8 md:p-9 hover:border-[#0B1A2A] transition-colors">
+            <article key={b.title} className="flex flex-col rounded-2xl border border-[#E2E8EC] bg-white p-8 md:p-9 shadow-[0_1px_2px_rgba(11,26,42,.05),0_14px_34px_-18px_rgba(11,26,42,.22)] hover:border-[#0B1A2A] transition-colors">
               <p className="flex items-baseline justify-between">
                 <span className="text-[52px] leading-none font-black text-[#2EC4B6]" aria-hidden="true">{b.sym}</span>
                 <span className="text-[12.5px] font-bold tracking-[0.14em] text-[#9AA6B2]">{b.en}</span>
@@ -510,10 +513,11 @@ export default function Home() {
             </article>
           ))}
         </div>
+        </div>
       </section>
 
       {/* OPEN */}
-      <section id="open" className="scroll-mt-20 bg-[#F4F7F6] border-y border-[#E2E8EC]">
+      <section id="open" className="scroll-mt-20 bg-white">
         <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
           <SectionHead title="모집 중인 기업 컨설팅 교육" sub="지금 신청할 수 있는 과정입니다. 재직자, 일반인, 학생 누구나 참여할 수 있습니다" />
           <div className="space-y-6">
@@ -733,9 +737,9 @@ export default function Home() {
       <section id="works" className="scroll-mt-20 bg-[#F4F7F6] border-y border-[#E2E8EC]">
         <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
           <SectionHead title="주요 실적" sub="이츠코딩 설립 이후 기업, 기관, 학교와 함께한 교육과 컨설팅입니다" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {WORKS.map(([y, cat, org, title, note]) => (
-              <li key={org + title} className="flex flex-col rounded-2xl bg-white border border-[#E2E8EC] p-7">
+              <li key={org + title} className="flex flex-col rounded-2xl bg-white border border-[#E2E8EC] p-7 shadow-[0_1px_2px_rgba(11,26,42,.05),0_14px_34px_-18px_rgba(11,26,42,.22)]">
                 <div className="flex items-center justify-between">
                   <span className={`rounded-md px-2.5 py-1 text-[13px] font-bold ${WORK_TAG[cat]}`}>{cat}</span>
                   <span className="text-[15px] font-extrabold tabular-nums text-[#9AA6B2]">{y}</span>
@@ -848,7 +852,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <details className="group mt-8 rounded-xl border border-[#D5DDE3] bg-white">
+              <details className="group mt-8 rounded-xl border border-[#E2E8EC] bg-white shadow-[0_1px_2px_rgba(11,26,42,.05),0_14px_34px_-18px_rgba(11,26,42,.22)]">
                 <summary className="list-none cursor-pointer flex items-center justify-between gap-4 px-5 py-4 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2EC4B6]">
                   <span className="text-[17px] font-bold">
                     강사 경력 <span className="text-[#0F7A6F]">20년</span>

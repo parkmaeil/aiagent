@@ -511,29 +511,9 @@ export default function Home() {
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F3F9F7_0%,#FFFFFF_100%)] text-[#0B1A2A]">
-        {/* 로고 알약이 선으로 그려지는 무늬 */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 720 480"
-          className="ic-draw absolute right-[-180px] top-[38%] w-[560px] md:right-[-90px] md:top-[44px] md:w-[760px] opacity-[0.35]"
-          fill="none"
-        >
-          <defs>
-            <linearGradient id="icStroke" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#7ED9A2" />
-              <stop offset="1" stopColor="#2EC4B6" />
-            </linearGradient>
-          </defs>
-          <rect x="6" y="6" width="708" height="468" rx="234" stroke="url(#icStroke)" strokeWidth="2" pathLength="1" />
-          <g stroke="url(#icStroke)" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" opacity=".55">
-            <path className="ic-d2" d="M246 148 L134 240 L246 332" pathLength="1" />
-            <path className="ic-d3" d="M408 108 L312 372" pathLength="1" />
-            <path className="ic-d4" d="M474 148 L586 240 L474 332" pathLength="1" />
-          </g>
-        </svg>
 
         <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-14 pb-10 md:pt-24 md:pb-14">
-          <div className="grid lg:grid-cols-[1.25fr_1fr] gap-12 lg:gap-10 items-end">
+          <div className="grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-10 items-center">
             <div>
               <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] md:text-[16px] font-semibold tracking-[-0.01em] text-[#4A5566]">
                 <span>온라인 콘텐츠 개발·공급</span>
@@ -568,10 +548,18 @@ export default function Home() {
               </div>
             </div>
 
-            {/* 모집 중 티켓 */}
+            {/* 메인 이미지 + 모집 중 티켓 */}
+            <div className="relative lg:pl-6">
+            <img
+              src="/img/hero-main.jpg"
+              width="1600"
+              height="900"
+              alt="노트북과 Spring AI·Java 책, IT's Coding 머그컵, 빛나는 AI 두뇌가 있는 이츠코딩 작업 공간 일러스트"
+              className="w-full aspect-[16/10] object-cover object-[60%_center] rounded-3xl ring-1 ring-[#DCEFEA] shadow-[0_30px_70px_-34px_rgba(11,26,42,.35)]"
+            />
             <Link
               to={live.to}
-              className="group relative block max-w-[460px] lg:ml-auto w-full rounded-xl bg-white text-[#0B1A2A] ring-1 ring-[#E2E8EC] shadow-[0_30px_70px_-28px_rgba(11,26,42,.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5EDBC4]"
+              className="group relative -mt-12 md:-mt-16 ml-4 md:ml-6 lg:-ml-8 block max-w-[380px] w-[calc(100%-2rem)] rounded-xl bg-white text-[#0B1A2A] ring-1 ring-[#E2E8EC] shadow-[0_30px_70px_-28px_rgba(11,26,42,.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5EDBC4]"
             >
               <div className="flex items-center justify-between px-6 pt-5">
                 <span className="inline-flex items-center gap-2 text-[13.5px] font-bold text-[#0F7A6F]">
@@ -606,6 +594,7 @@ export default function Home() {
                 <span className="rounded-md bg-[#C8372D] px-4 py-3 text-[15px] font-bold text-white group-hover:bg-[#A82C23]">자세히 보기</span>
               </div>
             </Link>
+            </div>
           </div>
 
           {/* 숫자 */}

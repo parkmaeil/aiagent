@@ -511,6 +511,15 @@ export default function Home() {
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F3F9F7_0%,#FFFFFF_100%)] text-[#0B1A2A]">
+        {/* 메인 이미지: 테두리 없이 오른쪽 배경에 스며들게 */}
+        <img
+          src="/img/hero-main.jpg"
+          width="1600"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-4 hidden lg:block lg:w-[62%] max-w-[1120px] [mask-image:linear-gradient(90deg,transparent_0%,transparent_14%,#000_44%,#000_90%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_14%,#000_80%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
+        />
 
         <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-14 pb-10 md:pt-24 md:pb-14">
           <div className="grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-10 items-center">
@@ -548,18 +557,19 @@ export default function Home() {
               </div>
             </div>
 
-            {/* 메인 이미지 + 모집 중 티켓 */}
+            {/* 메인 이미지 + 모집 중 티켓 (PC는 이미지가 배경에 깔리고, 휴대폰은 여기서 보입니다) */}
             <div className="relative lg:pl-6">
             <img
               src="/img/hero-main.jpg"
               width="1600"
               height="900"
-              alt="노트북과 Spring AI·Java 책, IT's Coding 머그컵, 빛나는 AI 두뇌가 있는 이츠코딩 작업 공간 일러스트"
-              className="w-full aspect-[16/10] object-cover object-[60%_center] rounded-3xl ring-1 ring-[#DCEFEA] shadow-[0_30px_70px_-34px_rgba(11,26,42,.35)]"
+              alt=""
+              aria-hidden="true"
+              className="lg:hidden -mx-5 w-[calc(100%+2.5rem)] max-w-none [mask-image:linear-gradient(180deg,transparent,#000_15%,#000_75%,transparent)]"
             />
             <Link
               to={live.to}
-              className="group relative -mt-12 md:-mt-16 ml-4 md:ml-6 lg:-ml-8 block max-w-[380px] w-[calc(100%-2rem)] rounded-xl bg-white text-[#0B1A2A] ring-1 ring-[#E2E8EC] shadow-[0_30px_70px_-28px_rgba(11,26,42,.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5EDBC4]"
+              className="group relative -mt-10 lg:mt-[330px] lg:ml-auto lg:mr-10 block max-w-[380px] w-full rounded-xl bg-white text-[#0B1A2A] ring-1 ring-[#E2E8EC] shadow-[0_30px_70px_-28px_rgba(11,26,42,.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5EDBC4]"
             >
               <div className="flex items-center justify-between px-6 pt-5">
                 <span className="inline-flex items-center gap-2 text-[13.5px] font-bold text-[#0F7A6F]">

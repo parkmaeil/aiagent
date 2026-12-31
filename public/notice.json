@@ -10,8 +10,6 @@
   {
     "id": "rag-1-open",
     "date": "2026-12-31",
-    "tone": "normal",
-    "label": "모집",
     "text": "비용 없는 사내망 RAG 구축 1기, 2027년 1월 12일 개강",
     "short": "RAG 구축 1기, 1월 12일 개강",
     "cta": "자세히 보기",
@@ -21,7 +19,6 @@
   {
     "id": "physical-ai-2-plan",
     "date": "2026-12-31",
-    "label": "예정",
     "text": "2기 피지컬 AI: ESP32-S3 보드를 활용한 AIoT 음성 서비스 제작 과정 준비 중",
     "href": "/#next",
     "bar": false,

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useNotices, isDate } from "../lib/notices.js";
+import { HeroArt, BizArt, GrowthArt, NetworkArt } from "../components/LineArt.jsx";
 
 /* ------------------------------------------------------------------
  * 이츠코딩 메인 화면
@@ -185,7 +186,7 @@ const BUSINESS = [
   {
     sym: "<",
     en: "CONTENTS",
-    img: "/img/biz-contents.jpg",
+    art: "contents",
     title: "온라인 콘텐츠 개발·공급",
     desc: "Java, Spring, Spring AI 강의 콘텐츠와 교재를 직접 기획하고 만들어 교육 플랫폼과 출판사에 공급합니다.",
     items: ["인프런 Spring AI 실전 시리즈", "패스트캠퍼스 백엔드 부트캠프", "이지스퍼블리싱 「Do it! 스프링 AI」 집필"],
@@ -194,7 +195,7 @@ const BUSINESS = [
   {
     sym: "/",
     en: "CONSULTING",
-    img: "/img/biz-consulting.jpg",
+    art: "consulting",
     title: "기업 AI 도입 컨설팅",
     desc: "외부로 문서를 보내지 않는 사내망 AI부터 업무에 붙는 AI 에이전트까지, 기업 환경에 맞는 도입 방법을 함께 설계합니다.",
     items: ["Spring AI 에이전트 도입 자문", "사내망 RAG(문서 검색 챗봇) 구축", "온디바이스 AI 사업 컨설팅"],
@@ -203,7 +204,7 @@ const BUSINESS = [
   {
     sym: ">",
     en: "EDUCATION",
-    img: "/img/biz-education.jpg",
+    art: "education",
     title: "기업·기관 교육",
     desc: "결과물이 남는 실습 중심 교육을 공개 과정과 맞춤 위탁교육으로 운영합니다. 재직자, 일반인, 학생 누구나 참여할 수 있습니다.",
     items: ["기업 컨설팅 교육 (공개 과정)", "기업 위탁교육 (코스콤 등)", "학교·기관 맞춤 교육"],
@@ -443,12 +444,15 @@ export default function Home() {
       <style>{`
         @keyframes ic-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
         @keyframes ic-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-        .ic-draw path, .ic-draw rect { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ic-draw 1.6s cubic-bezier(.65,0,.35,1) .2s forwards; }
+        .ic-draw [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ic-draw 1.6s cubic-bezier(.65,0,.35,1) .2s forwards; }
+        @keyframes ic-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .ic-float1 { animation: ic-float 6s ease-in-out infinite; } .ic-float2 { animation: ic-float 7s ease-in-out 1s infinite; } .ic-float3 { animation: ic-float 6.5s ease-in-out .5s infinite; }
         .ic-draw .ic-d2 { animation-delay: .9s; } .ic-draw .ic-d3 { animation-delay: 1.1s; } .ic-draw .ic-d4 { animation-delay: 1.3s; }
         .ic-pulse { animation: ic-pulse 1.8s ease-in-out infinite; }
         
         @media (prefers-reduced-motion: reduce) {
-          .ic-draw path, .ic-draw rect { animation: none; stroke-dashoffset: 0; }
+          .ic-draw [pathLength] { animation: none; stroke-dashoffset: 0; }
+          .ic-float1, .ic-float2, .ic-float3 { animation: none; }
           .ic-pulse { animation: none; }
         }
       `}</style>
@@ -511,15 +515,8 @@ export default function Home() {
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F3F9F7_0%,#FFFFFF_100%)] text-[#0B1A2A]">
-        {/* 메인 이미지: 테두리 없이 오른쪽 배경에 스며들게 */}
-        <img
-          src="/img/hero-main.jpg"
-          width="1600"
-          height="900"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-4 hidden lg:block lg:w-[62%] max-w-[1120px] [mask-image:linear-gradient(90deg,transparent_0%,transparent_14%,#000_44%,#000_90%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_14%,#000_80%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
-        />
+        {/* 라인 일러스트: 로고 알약과 RAG 흐름 */}
+        <HeroArt className="pointer-events-none absolute right-6 xl:right-[max(1.5rem,calc((100vw-1240px)/2))] top-2 hidden lg:block w-[46%] max-w-[640px]" />
 
         <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-14 pb-10 md:pt-24 md:pb-14">
           <div className="grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-10 items-center">
@@ -559,17 +556,10 @@ export default function Home() {
 
             {/* 메인 이미지 + 모집 중 티켓 (PC는 이미지가 배경에 깔리고, 휴대폰은 여기서 보입니다) */}
             <div className="relative lg:pl-6">
-            <img
-              src="/img/hero-main.jpg"
-              width="1600"
-              height="900"
-              alt=""
-              aria-hidden="true"
-              className="lg:hidden -mx-5 w-[calc(100%+2.5rem)] max-w-none [mask-image:linear-gradient(180deg,transparent,#000_15%,#000_75%,transparent)]"
-            />
+            <HeroArt className="lg:hidden w-full max-w-[460px] mx-auto" />
             <Link
               to={live.to}
-              className="group relative -mt-10 lg:mt-[330px] lg:ml-auto lg:mr-10 block max-w-[380px] w-full rounded-xl bg-white text-[#0B1A2A] ring-1 ring-[#E2E8EC] shadow-[0_30px_70px_-28px_rgba(11,26,42,.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5EDBC4]"
+              className="group relative mt-2 lg:mt-[320px] lg:ml-auto lg:mr-6 block max-w-[380px] w-full rounded-xl bg-white text-[#0B1A2A] ring-1 ring-[#E2E8EC] shadow-[0_30px_70px_-28px_rgba(11,26,42,.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5EDBC4]"
             >
               <div className="flex items-center justify-between px-6 pt-5">
                 <span className="inline-flex items-center gap-2 text-[13.5px] font-bold text-[#0F7A6F]">
@@ -624,13 +614,7 @@ export default function Home() {
 
       {/* VALUES */}
       <section className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
-        <img
-          src="/img/biz-growth.jpg"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className="pointer-events-none absolute right-5 md:right-8 top-6 md:top-10 hidden md:block w-[44%] max-w-[540px] opacity-80 [mask-image:linear-gradient(90deg,transparent,#000_30%,#000_85%,transparent),linear-gradient(180deg,#000_55%,transparent)] [mask-composite:intersect]"
-        />
+        <GrowthArt className="pointer-events-none absolute right-5 md:right-8 top-10 md:top-14 hidden md:block w-[40%] max-w-[480px]" />
         <SectionHead title="이츠코딩이 일하는 방식" sub="개발자의 영향력과 기업의 AI 전환, 로고의 세 기호에 담은 약속입니다" />
         <ol className="relative z-10 grid md:grid-cols-3 gap-px bg-[#E2E8EC] rounded-xl overflow-hidden border border-[#E2E8EC]">
           {VALUES.map(([mark, ko, en, d]) => (
@@ -658,7 +642,7 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-5">
           {BUSINESS.map((b) => (
             <article key={b.title} className="flex flex-col overflow-hidden rounded-2xl border border-[#E2E8EC] bg-white shadow-[0_1px_2px_rgba(11,26,42,.05),0_14px_34px_-18px_rgba(11,26,42,.22)] hover:border-[#0B1A2A] transition-colors">
-              <img src={b.img} alt="" aria-hidden="true" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+              <BizArt kind={b.art} />
               <div className="flex flex-1 flex-col p-8 md:p-9 pt-6 md:pt-7">
               <p className="flex items-baseline justify-between">
                 <span className="text-[52px] leading-none font-black text-[#2EC4B6]" aria-hidden="true">{b.sym}</span>
@@ -1140,8 +1124,8 @@ export default function Home() {
 
       {/* B2B */}
       <section id="b2b" className="scroll-mt-20 relative overflow-hidden bg-[#0B1A2A] text-white">
-        <img src="/b2b-ai.jpg" alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-60 md:opacity-90" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#0B1A2A_0%,rgba(11,26,42,.96)_38%,rgba(11,26,42,.55)_70%,rgba(11,26,42,.25)_100%)] max-md:bg-[linear-gradient(180deg,rgba(11,26,42,.92),rgba(11,26,42,.97))]" />
+        <NetworkArt className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-full md:w-[60%] max-w-[860px] opacity-80" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#0B1A2A_0%,rgba(11,26,42,.9)_40%,rgba(11,26,42,.2)_100%)] max-md:bg-[rgba(11,26,42,.75)]" />
         <div className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 pt-16 md:pt-28 pb-10 grid md:grid-cols-[1fr_auto] gap-8 items-end">
           <div>
             <SectionHead dark title="기업 컨설팅·위탁교육 문의" sub="AI로 일하는 기업, 이츠코딩이 함께 설계합니다. 학교·기관·기업에 맞춘 교육도 직접 진행합니다" />

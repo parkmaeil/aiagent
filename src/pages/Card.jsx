@@ -32,8 +32,14 @@ export default function Card() {
 
   return (
     <div className="min-h-screen bg-[#0B1A2A] text-white [word-break:keep-all] relative overflow-hidden">
-      <div aria-hidden="true" className="absolute left-1/2 top-40 -translate-x-1/2 h-[620px] w-[620px] rounded-full bg-[#2EC4B6] opacity-[0.16] blur-[140px]" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(circle_at_50%_30%,#000_20%,transparent_70%)]" />
+      <svg aria-hidden="true" viewBox="0 0 720 480" className="pointer-events-none absolute left-1/2 top-24 w-[720px] -translate-x-1/2 opacity-[0.09]" fill="none">
+        <rect x="6" y="6" width="708" height="468" rx="234" stroke="#5EDBC4" strokeWidth="2" />
+        <g stroke="#5EDBC4" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M246 148 L134 240 L246 332" />
+          <path d="M408 108 L312 372" />
+          <path d="M474 148 L586 240 L474 332" />
+        </g>
+      </svg>
 
       <header className="relative max-w-[560px] mx-auto px-5 h-16 flex items-center justify-between">
         <Link to="/" aria-label="이츠코딩 홈">

@@ -185,6 +185,7 @@ const BUSINESS = [
   {
     sym: "<",
     en: "CONTENTS",
+    img: "/img/biz-contents.jpg",
     title: "온라인 콘텐츠 개발·공급",
     desc: "Java, Spring, Spring AI 강의 콘텐츠와 교재를 직접 기획하고 만들어 교육 플랫폼과 출판사에 공급합니다.",
     items: ["인프런 Spring AI 실전 시리즈", "패스트캠퍼스 백엔드 부트캠프", "이지스퍼블리싱 「Do it! 스프링 AI」 집필"],
@@ -193,6 +194,7 @@ const BUSINESS = [
   {
     sym: "/",
     en: "CONSULTING",
+    img: "/img/biz-consulting.jpg",
     title: "기업 AI 도입 컨설팅",
     desc: "외부로 문서를 보내지 않는 사내망 AI부터 업무에 붙는 AI 에이전트까지, 기업 환경에 맞는 도입 방법을 함께 설계합니다.",
     items: ["Spring AI 에이전트 도입 자문", "사내망 RAG(문서 검색 챗봇) 구축", "온디바이스 AI 사업 컨설팅"],
@@ -201,6 +203,7 @@ const BUSINESS = [
   {
     sym: ">",
     en: "EDUCATION",
+    img: "/img/biz-education.jpg",
     title: "기업·기관 교육",
     desc: "결과물이 남는 실습 중심 교육을 공개 과정과 맞춤 위탁교육으로 운영합니다. 재직자, 일반인, 학생 누구나 참여할 수 있습니다.",
     items: ["기업 컨설팅 교육 (공개 과정)", "기업 위탁교육 (코스콤 등)", "학교·기관 맞춤 교육"],
@@ -621,9 +624,16 @@ export default function Home() {
       <NoticeBoard />
 
       {/* VALUES */}
-      <section className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
+      <section className="relative max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
+        <img
+          src="/img/biz-growth.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none absolute right-5 md:right-8 top-6 md:top-10 hidden md:block w-[44%] max-w-[540px] opacity-80 [mask-image:linear-gradient(90deg,transparent,#000_30%,#000_85%,transparent),linear-gradient(180deg,#000_55%,transparent)] [mask-composite:intersect]"
+        />
         <SectionHead title="이츠코딩이 일하는 방식" sub="개발자의 영향력과 기업의 AI 전환, 로고의 세 기호에 담은 약속입니다" />
-        <ol className="grid md:grid-cols-3 gap-px bg-[#E2E8EC] rounded-xl overflow-hidden border border-[#E2E8EC]">
+        <ol className="relative z-10 grid md:grid-cols-3 gap-px bg-[#E2E8EC] rounded-xl overflow-hidden border border-[#E2E8EC]">
           {VALUES.map(([mark, ko, en, d]) => (
             <li key={en} className="bg-white p-7 md:p-9">
               <span
@@ -648,7 +658,9 @@ export default function Home() {
         <SectionHead title="사업 분야" sub="콘텐츠로 검증한 기술을 기업에 컨설팅하고, 그 경험을 다시 교육으로 나눕니다" />
         <div className="grid md:grid-cols-3 gap-5">
           {BUSINESS.map((b) => (
-            <article key={b.title} className="flex flex-col rounded-2xl border border-[#E2E8EC] bg-white p-8 md:p-9 shadow-[0_1px_2px_rgba(11,26,42,.05),0_14px_34px_-18px_rgba(11,26,42,.22)] hover:border-[#0B1A2A] transition-colors">
+            <article key={b.title} className="flex flex-col overflow-hidden rounded-2xl border border-[#E2E8EC] bg-white shadow-[0_1px_2px_rgba(11,26,42,.05),0_14px_34px_-18px_rgba(11,26,42,.22)] hover:border-[#0B1A2A] transition-colors">
+              <img src={b.img} alt="" aria-hidden="true" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+              <div className="flex flex-1 flex-col p-8 md:p-9 pt-6 md:pt-7">
               <p className="flex items-baseline justify-between">
                 <span className="text-[52px] leading-none font-black text-[#2EC4B6]" aria-hidden="true">{b.sym}</span>
                 <span className="text-[12.5px] font-bold tracking-[0.14em] text-[#9AA6B2]">{b.en}</span>
@@ -673,6 +685,7 @@ export default function Home() {
                 {b.link[0]}
                 <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </a>
+              </div>
             </article>
           ))}
         </div>

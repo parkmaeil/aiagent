@@ -515,7 +515,7 @@ export default function Home() {
       </header>
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F3F9F7_0%,#FFFFFF_100%)] text-[#0B1A2A]">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F1F8F6_0%,#F4F9F8_100%)] text-[#0B1A2A] border-b border-[#E2E8EC] shadow-[0_1px_0_rgba(11,26,42,.02),0_12px_24px_-22px_rgba(11,26,42,.25)]">
         {/* 라인 일러스트: 로고 알약과 RAG 흐름 */}
         <HeroArt className="pointer-events-none absolute right-6 xl:right-[max(1.5rem,calc((100vw-1240px)/2))] top-2 hidden lg:block w-[46%] max-w-[640px]" />
 

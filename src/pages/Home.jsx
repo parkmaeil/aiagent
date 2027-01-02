@@ -507,7 +507,21 @@ export default function Home() {
                 <br className="md:hidden" />
                 개발자,
                 <br />
-                <span className="text-[#0F8F82]">AI로 일하는 기업</span>
+                <span className="text-[#0F8F82]">
+                  {/* AI의 A: 이츠코딩 로고의 / 만 민트로 강조하고 나머지 획은 회색 */}
+                  <span className="sr-only">A</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 40 42"
+                    className="inline-block align-baseline"
+                    style={{ height: "0.74em", width: "0.7em", marginRight: "0.02em", overflow: "visible" }}
+                  >
+                    <path d="M20 3 L36 40" fill="none" stroke="#A9B4C0" strokeWidth="7.5" strokeLinecap="round" />
+                    <path d="M10.5 28 L29.5 28" fill="none" stroke="#A9B4C0" strokeWidth="6.5" strokeLinecap="round" />
+                    <path d="M4 40 L20 3" fill="none" stroke="#2EC4B6" strokeWidth="8.5" strokeLinecap="round" />
+                  </svg>
+                  I로 일하는 기업
+                </span>
               </h1>
               <p className="mt-7 max-w-[30em] text-[16.5px] md:text-[18px] leading-[1.8] text-[#3B4656]">
                 개발자에게는 AI 시대에 통하는 실력을, 기업에는 AI로 일하는 방법을 만듭니다. 이츠코딩은 AI·백엔드 온라인 콘텐츠를 개발해

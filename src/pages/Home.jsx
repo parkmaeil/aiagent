@@ -426,7 +426,17 @@ export default function Home() {
       {/* HEADER */}
       <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-[#E2E8EC]">
         <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
-          <Link to="/" aria-label="이츠코딩 홈">
+          <Link
+            to="/"
+            aria-label="이츠코딩 홈"
+            onClick={(e) => {
+              // 이미 메인에 있으면 맨 위로 올라가고, 주소의 #위치 표시도 지웁니다
+              e.preventDefault();
+              window.history.replaceState(null, "", "/");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              setMenuOpen(false);
+            }}
+          >
             <img src="/itscoding-logo.svg" alt="이츠코딩" className="h-8 w-auto" />
           </Link>
           <nav className="flex items-center gap-2 md:gap-6 text-[14px]" aria-label="주 메뉴">

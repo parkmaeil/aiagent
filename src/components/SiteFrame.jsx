@@ -21,7 +21,7 @@ export function useTitle(title) {
 
 export default function SiteFrame({ children }) {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#0B1A2A] font-['Pretendard',sans-serif] [word-break:keep-all]">
+    <div className="min-h-screen flex flex-col bg-white text-[#0B1A2A] ic-font [word-break:keep-all]">
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
       <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-[#E2E8EC]">
         <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-4">

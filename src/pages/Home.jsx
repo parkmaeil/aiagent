@@ -402,7 +402,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-[#0B1A2A] font-['Pretendard',sans-serif] [word-break:keep-all]">
+    <div className="min-h-screen bg-white text-[#0B1A2A] ic-font [word-break:keep-all]">
       <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"

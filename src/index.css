@@ -18,3 +18,7 @@
 .ic-prose th, .ic-prose td { border-bottom: 1px solid #E2E8EC; padding: 10px 12px; text-align: left; }
 .ic-prose th { border-bottom: 2px solid #0B1A2A; font-weight: 700; }
 .ic-prose code { background: #EEF2F1; padding: 2px 6px; border-radius: 5px; font-size: .9em; }
+
+/* 글꼴: 본문은 Noto Sans KR(부드럽고 단정하게), 제목은 Pretendard(또렷하게) */
+.ic-font { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+.ic-font :is(h1, h2, h3, h4) { font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif; }

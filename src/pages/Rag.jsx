@@ -720,8 +720,7 @@ export default function Rag() {
 
   return (
     <div
-      className="min-h-screen bg-white text-[#2A3545] antialiased pb-20 md:pb-0 [word-break:keep-all]"
-      style={{ fontFamily: "'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif" }}
+      className="ic-font min-h-screen bg-white text-[#2A3545] antialiased pb-20 md:pb-0 [word-break:keep-all]"
     >
       {/* NAV */}
       <nav className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-[#E2E8EC]">

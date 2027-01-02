@@ -9,10 +9,6 @@
       "destination": "/card.html"
     },
     {
-      "source": "/admin",
-      "destination": "/admin/index.html"
-    },
-    {
       "source": "/notice",
       "destination": "/notice.html"
     },
@@ -56,6 +52,13 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "/admin/",
+      "permanent": false
     }
   ]
 }

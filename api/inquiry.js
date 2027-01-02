@@ -5,7 +5,7 @@
  * 환경 변수는 수강 신청(api/apply.js)과 같은 값을 씁니다.
  *   RESEND_API_KEY  (필수)
  *   APPLY_TO_EMAIL  (선택) 기본값 bitcocom@empas.com
- *   APPLY_FROM      (선택) 기본값 "이츠코딩 컨설팅·교육 문의 <onboarding@resend.dev>"
+ *   APPLY_FROM      (선택) 기본값 "이츠코딩 <apply@itscoding.kr>"
  */
 
 const TARGETS = ["기업 재직자", "공공기관 직원", "대학생", "고등학생(특성화고·마이스터고)", "기타"];
@@ -56,7 +56,7 @@ export default async function handler(req, res) {
   }
 
   const to = process.env.APPLY_TO_EMAIL || "bitcocom@empas.com";
-  const from = process.env.APPLY_FROM || "이츠코딩 컨설팅·교육 문의 <onboarding@resend.dev>";
+  const from = process.env.APPLY_FROM || "이츠코딩 <apply@itscoding.kr>";
   const at = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
 
   const rows = [

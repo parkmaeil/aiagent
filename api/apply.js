@@ -6,9 +6,9 @@
  * Vercel 프로젝트 Settings → Environment Variables 에 아래 값을 넣어 주세요.
  *   RESEND_API_KEY  (필수) Resend(resend.com)에서 만든 API 키
  *   APPLY_TO_EMAIL  (선택) 신청서를 받을 메일. 기본값 bitcocom@empas.com
- *   APPLY_FROM      (선택) 보내는 사람. 기본값 "이츠코딩 수강신청 <onboarding@resend.dev>"
- *                   Resend에서 도메인(itscoding.kr)을 인증하기 전에는 기본값을 쓰고,
- *                   이때 받는 메일은 Resend 가입 메일과 같아야 합니다.
+ *   APPLY_FROM      (선택) 보내는 사람. 기본값 "이츠코딩 <apply@itscoding.kr>"
+ *                   (Resend에서 itscoding.kr 도메인 인증 완료, 2027-01-02)
+ *   APPLY_REPLY_TO  (선택) 신청자가 자동 회신 메일에 답장하면 받을 메일. 기본값 APPLY_TO_EMAIL
  *   APPLY_BANK_INFO (선택) 접수 완료 화면에 보여 줄 입금 계좌
  *                   예: 카카오뱅크 3333-00-0000000 (예금주 홍길동)
  *                   비워 두면 "메일로 안내" 문구가 나옵니다.
@@ -59,7 +59,7 @@ export default async function handler(req, res) {
   }
 
   const to = process.env.APPLY_TO_EMAIL || "bitcocom@empas.com";
-  const from = process.env.APPLY_FROM || "이츠코딩 수강신청 <onboarding@resend.dev>";
+  const from = process.env.APPLY_FROM || "이츠코딩 <apply@itscoding.kr>";
   const at = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
 
   const rows = [
@@ -109,7 +109,77 @@ export default async function handler(req, res) {
   }
 
   // 접수가 끝난 신청자에게만 입금 계좌를 알려 줍니다 (코드나 페이지 소스에는 남지 않음)
-  return res.status(200).json({ ok: true, bank: clean(process.env.APPLY_BANK_INFO, 200) || null });
+  const bank = clean(process.env.APPLY_BANK_INFO, 200) || null;
+
+  // 신청자에게 접수 확인 메일을 보냅니다. 실패해도 신청 접수는 그대로 성공입니다.
+  // (시험용 주소 onboarding@resend.dev 로는 남에게 보낼 수 없어 건너뜁니다)
+  if (!/resend\.dev/i.test(from)) {
+    try {
+      const mail = confirmMail(data, bank, at);
+      const r2 = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from,
+          to: [data.email],
+          reply_to: process.env.APPLY_REPLY_TO || to,
+          subject: `[이츠코딩] ${data.course} 수강 신청이 접수되었습니다`,
+          text: mail.text,
+          html: mail.html,
+        }),
+      });
+      if (!r2.ok) console.error("Resend confirm error", r2.status, await r2.text());
+    } catch (e) {
+      console.error("Resend confirm failed", e);
+    }
+  }
+
+  return res.status(200).json({ ok: true, bank });
+}
+
+/* 신청자에게 가는 접수 확인 메일. 문구를 바꾸려면 여기만 고치면 됩니다. */
+function confirmMail(d, bank, at) {
+  const lines = [
+    `${d.name}님, 안녕하세요. 이츠코딩 대표 박매일입니다.`,
+    ``,
+    `「${d.course}」 수강 신청이 정상적으로 접수되었습니다.`,
+    `신청해 주셔서 감사합니다.`,
+    ``,
+    `■ 입금 안내`,
+    bank ? `${bank}` : `입금 계좌는 확인 후 따로 안내해 드립니다.`,
+    `입금자명은 신청하신 이름(${d.name})으로 해 주세요.`,
+    d.receipt === "현금영수증" ? `입금이 확인되면 ${d.phone} 번호로 현금영수증을 발행해 드립니다.` : ``,
+    ``,
+    `■ 다음 안내`,
+    `입금이 확인되면 수업 접속 링크와 준비 사항을 이 메일 주소로 보내 드립니다.`,
+    ``,
+    `■ 신청 내용`,
+    `과정: ${d.course}`,
+    `이름: ${d.name}`,
+    `연락처: ${d.phone}`,
+    `현금영수증: ${d.receipt === "현금영수증" ? "발행" : "필요 없음"}`,
+    `접수 시각: ${at}`,
+    ``,
+    `궁금한 점은 이 메일에 답장하시거나 카카오톡 채널(https://pf.kakao.com/_xccHmG)로 물어봐 주세요.`,
+    ``,
+    `이츠코딩 대표 박매일 드림`,
+    `https://itscoding.kr`,
+  ].filter((l, i, a) => !(l === "" && a[i - 1] === ""));
+  const text = lines.join("\n");
+  const html =
+    `<div style="font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;max-width:560px;color:#0B1A2A;line-height:1.75;font-size:15px;word-break:keep-all">` +
+    `<p style="margin:0 0 20px"><img src="https://itscoding.kr/itscoding-logo.png" alt="이츠코딩" width="150" style="display:block"></p>` +
+    lines
+      .map((l) =>
+        l === ""
+          ? `<div style="height:10px"></div>`
+          : l.startsWith("■ ")
+          ? `<p style="margin:14px 0 4px;font-weight:700;color:#0F7A6F">${esc(l.slice(2))}</p>`
+          : `<p style="margin:0">${esc(l).replace(/(https:\/\/[^\s)]+)/g, '<a href="$1" style="color:#0F7A6F">$1</a>')}</p>`
+      )
+      .join("") +
+    `</div>`;
+  return { text, html };
 }
 
 function safeJson(s) {

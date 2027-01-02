@@ -256,24 +256,26 @@ function NoticeLink({ n, className, children, tabIndex }) {
 
 function NoticeBoard() {
   const all = useNotices();
-  const [open, setOpen] = useState(false);
-  const [readId, setReadId] = useState(null);
   const [i, setI] = useState(0);
   const [anim, setAnim] = useState(true);
   const [paused, setPaused] = useState(false);
-  const list = all.filter((n) => isDate(n.date)).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  // 최신 공지 5개가 차례로 돌아갑니다. 전체 목록은 /notice 에서 봅니다.
+  const list = all
+    .filter((n) => isDate(n.date))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    .slice(0, 5);
   const len = list.length;
   const H = 64;
 
   // 3.5초마다 한 칸 위로 굴립니다. 마지막 뒤에 첫 공지를 한 번 더 붙여 끊김 없이 처음으로 돌아갑니다.
   useEffect(() => {
-    if (len < 2 || paused || open) return;
+    if (len < 2 || paused) return;
     const t = setTimeout(() => {
       setAnim(true);
       setI((x) => x + 1);
     }, 3500);
     return () => clearTimeout(t);
-  }, [i, len, paused, open]);
+  }, [i, len, paused]);
   useEffect(() => {
     if (i < len || len < 2) return;
     const t = setTimeout(() => {
@@ -292,7 +294,7 @@ function NoticeBoard() {
       <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 border-b border-white/10">
         <div className="flex items-center gap-4 md:gap-8" style={{ height: H }}>
           <h2 id="notice-h" className="shrink-0 flex items-center gap-2 text-[16px] md:text-[17px] font-black tracking-[-0.02em] text-white">
-            공지사항
+            <Link to="/notice" className="hover:text-[#5EDBC4]">공지사항</Link>
             <span className="ml-3 md:ml-5 h-4 w-px bg-white/20" aria-hidden="true" />
           </h2>
           <div
@@ -320,27 +322,13 @@ function NoticeBoard() {
                       <span className="hidden md:inline">{n.text}</span>
                     </span>
                     <span className="hidden sm:inline shrink-0 text-[13.5px] tabular-nums text-[#7F93A7]">{n.date.replaceAll("-", ".")}</span>
-                    {!n.href && n.body && (
-                      <button
-                        type="button"
-                        tabIndex={visible && !clone ? undefined : -1}
-                        onClick={() => {
-                          setReadId(n.id);
-                          setOpen(true);
-                        }}
-                        className="shrink-0 inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-white/25 px-3 py-1 text-[13px] font-bold text-[#5EDBC4] hover:border-[#5EDBC4]"
-                      >
-                        내용 보기
-                        <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                      </button>
-                    )}
                     {n.href && (
                       <NoticeLink
                         n={n}
                         tabIndex={visible && !clone ? undefined : -1}
                         className="shrink-0 inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-white/25 px-3 py-1 text-[13px] font-bold text-[#5EDBC4] hover:border-[#5EDBC4]"
                       >
-                        {n.cta || "바로가기"}
+                        {n.cta}
                         <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       </NoticeLink>
                     )}
@@ -354,58 +342,15 @@ function NoticeBoard() {
               {(i % len) + 1} / {len}
             </span>
           )}
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="notice-all"
+          <Link
+            to="/notice"
             className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 h-9 text-[14px] font-bold text-[#A9B8C7] hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#2EC4B6]"
           >
-            <span className="hidden sm:inline">{open ? "닫기" : "전체 보기"}</span>
-            <span className={`text-[20px] leading-none font-light transition-transform ${open ? "rotate-45" : ""}`} aria-hidden="true">+</span>
-          </button>
+            <span className="hidden sm:inline">전체 보기</span>
+            <span className="text-[20px] leading-none font-light" aria-hidden="true">+</span>
+            <span className="sr-only sm:hidden">공지사항 전체 보기</span>
+          </Link>
         </div>
-        {open && (
-          <ul id="notice-all" className="border-t border-white/10 pb-4">
-            {list.map((n) => {
-              const reading = readId === n.id;
-              return (
-                <li key={n.id} className="border-b border-white/10 last:border-b-0 py-3.5">
-                  <div className="flex flex-wrap md:flex-nowrap items-center gap-x-5 gap-y-1">
-                    <span className="w-[88px] shrink-0 text-[14px] tabular-nums text-[#7F93A7]">{n.date.replaceAll("-", ".")}</span>
-                    <span className="min-w-0 basis-full md:basis-auto md:flex-1 text-[15.5px] font-semibold text-[#E6EDF3]">{n.text}</span>
-                    {n.href ? (
-                      <NoticeLink n={n} className="inline-flex items-center gap-0.5 shrink-0 text-[14px] font-bold text-[#5EDBC4] hover:text-white">
-                        {n.cta || "바로가기"}
-                        <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                      </NoticeLink>
-                    ) : (
-                      n.body && (
-                        <button
-                          type="button"
-                          onClick={() => setReadId(reading ? null : n.id)}
-                          aria-expanded={reading}
-                          className="inline-flex items-center gap-0.5 shrink-0 text-[14px] font-bold text-[#5EDBC4] hover:text-white"
-                        >
-                          {reading ? "접기" : "내용 보기"}
-                          <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" className={reading ? "rotate-180" : ""}><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                        </button>
-                      )
-                    )}
-                  </div>
-                  {reading && n.body && (
-                    <div className="mt-3 md:ml-[108px] rounded-xl bg-white/[0.06] px-5 py-4 text-[15.5px] leading-[1.8] text-[#C9D3DE] whitespace-pre-line">{n.body}</div>
-                  )}
-                </li>
-              );
-            })}
-            <li className="pt-3 text-right">
-              <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[14px] font-semibold text-[#A9B8C7] hover:text-white">
-                카카오톡 채널 소식 보기
-              </a>
-            </li>
-          </ul>
-        )}
       </div>
     </section>
   );
@@ -427,6 +372,7 @@ export default function Home() {
     ...(PAST.length > 0 ? [["지난 과정", "#past"]] : []),
     ["주요 실적", "#works"],
     ["히스토리", "#history"],
+    ["공지사항", "/notice"],
     ["기업 문의", "#inquiry-form"],
   ];
   const openInquiry = (e) => {
@@ -435,6 +381,14 @@ export default function Home() {
     requestAnimationFrame(() => document.getElementById("inquiry-form")?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
   const live = OPEN[0];
+  // 다른 페이지에서 /#works, /#inquiry-form 처럼 들어오면 그 자리로 내려갑니다
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    if (id === "inquiry-form") setInquiryOpen(true);
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 60);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <div className="min-h-screen bg-white text-[#0B1A2A] font-['Pretendard',sans-serif] [word-break:keep-all]">

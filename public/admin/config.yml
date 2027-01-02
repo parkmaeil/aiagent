@@ -1,0 +1,111 @@
+# 이츠코딩 공지사항 관리자 화면(/admin) 설정 — Decap CMS
+# 글을 저장하면 content/notices/ 에 파일로 커밋되고, 1분쯤 뒤 사이트에 반영됩니다.
+backend:
+  name: github
+  repo: parkmaeil/aiagent
+  branch: main
+  base_url: https://itscoding.kr
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "공지 추가: {{slug}}"
+    update: "공지 수정: {{slug}}"
+    delete: "공지 삭제: {{slug}}"
+    uploadMedia: "공지 이미지 올림: {{path}}"
+    deleteMedia: "공지 이미지 지움: {{path}}"
+
+locale: ko
+site_url: https://itscoding.kr
+display_url: https://itscoding.kr
+logo_url: /itscoding-logo.svg
+media_folder: public/img/notice
+public_folder: /img/notice
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: notices
+    label: 공지사항
+    label_singular: 공지
+    description: "게시하면 1분쯤 뒤 itscoding.kr/notice 와 메인 하단 공지 띠에 반영됩니다."
+    folder: content/notices
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{fields.date}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{date}}   {{title}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - label: 제목
+        name: title
+        widget: string
+      - label: 작성일
+        name: date
+        widget: datetime
+        default: "{{now}}"
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+      - label: 사이트에 보이기
+        name: published
+        widget: boolean
+        default: true
+        hint: 끄고 게시하면 저장만 되고 사이트에는 보이지 않습니다. 미리 써 두거나 내릴 때 쓰세요.
+      - label: 목록 맨 위에 고정
+        name: pinned
+        widget: boolean
+        default: false
+        hint: 모집 중인 과정처럼 늘 먼저 보여야 하는 공지만 켜세요.
+      - label: 본문
+        name: body
+        widget: text
+        required: false
+        hint: "엔터 한 번은 줄바꿈, 빈 줄은 문단입니다. **굵게**, - 목록, [링크 글자](https://주소) 를 쓸 수 있고 오른쪽에서 바로 확인됩니다. 본문이 없으면 공지를 누를 때 아래 '연결 주소'로 바로 갑니다."
+      - label: 대표 이미지
+        name: image
+        widget: image
+        required: false
+        choose_url: false
+        hint: 본문 맨 위에 보이고, 카카오톡으로 공지 주소를 보낼 때 미리보기 그림이 됩니다. (없으면 이츠코딩 기본 그림)
+      - label: 연결 주소
+        name: link
+        widget: string
+        required: false
+        pattern: ['^$|^(https?://|/).*', "/rag 처럼 / 로 시작하거나 https:// 로 시작해야 합니다"]
+        hint: 본문 아래 버튼으로 연결됩니다. 예) /rag, /#next, https://www.inflearn.com/...
+      - label: 버튼 글자
+        name: cta
+        widget: string
+        required: false
+        hint: 비워 두면 '자세히 보기'
+      - label: 휴대폰용 짧은 제목
+        name: short
+        widget: string
+        required: false
+        hint: 메인 하단 공지 띠에서 휴대폰일 때 대신 보입니다. 제목이 길 때만 쓰세요.
+      - label: 공유 설명
+        name: summary
+        widget: text
+        required: false
+        hint: 카카오톡·검색 미리보기에 나오는 한두 줄. 비워 두면 본문 앞부분을 씁니다.
+      - label: 사이트 맨 위 한 줄 공지로도 띄우기
+        name: bar
+        widget: boolean
+        default: false
+        hint: 켜면 /rag 같은 다른 페이지 맨 위에 한 줄로 보입니다. 메인 화면에는 '빨강'일 때만 보입니다.
+      - label: 한 줄 공지 마감일
+        name: until
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        required: false
+        default: ""
+        hint: 이 날까지만 한 줄 공지가 보입니다. 한 줄 공지를 켰다면 꼭 넣으세요.
+      - label: 한 줄 공지 색
+        name: tone
+        widget: select
+        default: normal
+        options:
+          - { label: "남색 (좋은 소식, 모집)", value: normal }
+          - { label: "빨강 (휴강, 일정 변경, 마감 임박)", value: alert }

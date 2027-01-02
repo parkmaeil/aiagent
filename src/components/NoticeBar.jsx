@@ -3,20 +3,9 @@ import { Link, useLocation } from "react-router";
 import { useNotices, todaySeoul, isDate } from "../lib/notices.js";
 
 /*
-  사이트 맨 위 한 줄 공지. 문구는 public/notice.json 에서 고칩니다.
-  (GitHub 웹에서 파일을 열고 연필 버튼으로 수정 → Commit changes → 1분쯤 뒤 반영)
-
-  notice.json 은 공지 배열이고, 기한이 남은 것 중 맨 앞 하나만 보입니다.
-  - id     : 공지마다 새로 정합니다. 닫기 기록이 id로 남습니다.
-  - tone   : "normal"(민트, 좋은 소식) 또는 "alert"(빨강, 휴강·일정 변경·마감 임박)
-  - label  : 앞에 붙는 짧은 말 (예: 모집 중, 일정 변경)
-  - text   : 공지 문구
-  - short  : 휴대폰용 짧은 문구 (선택)
-  - cta    : 링크 글자 (선택, 기본 "자세히 보기")
-  - href   : 누르면 갈 주소 (선택, 예: /rag 또는 https://...)
-  - until  : YYYY-MM-DD, 그날까지 맨 위 한 줄 공지로 보입니다 (메인 화면에서는 안 보이고, 메인은 공지사항 목록으로 보여 줍니다)
-  - date   : YYYY-MM-DD, 올린 날. 메인 공지사항 목록에 날짜순으로 나옵니다
-  JSON이 잘못되면 공지바만 안 보이고 사이트는 그대로입니다.
+  사이트 맨 위 한 줄 공지. 관리자 화면(/admin)에서 공지의 "사이트 맨 위 한 줄 공지로도 띄우기"를 켜고
+  마감일을 넣으면, 마감일이 남은 것 중 맨 앞 하나가 보입니다. (메인 화면에는 빨강 공지만)
+  데이터는 src/lib/notices.js 가 읽습니다. 작성 방법은 NOTICE.md 를 보세요.
 */
 
 const KEY = "itscoding-notice-closed";
@@ -42,7 +31,8 @@ export default function NoticeBar() {
   const t = todaySeoul();
   // 메인에는 공지사항 목록이 따로 있어 맨 위 한 줄 공지는 띄우지 않습니다
 
-  const n = list.find((x) => x.until >= t && !closed.includes(x.id) && (!x.href || x.href !== pathname));
+  // 공지사항 페이지에서는 목록에 이미 있으니 띄우지 않습니다
+  const n = pathname.startsWith("/notice") ? null : list.find((x) => x.until >= t && !closed.includes(x.id) && (!x.href || x.href !== pathname));
   if (!n) return null;
 
   const alert = n.tone === "alert";

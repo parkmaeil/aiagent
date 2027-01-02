@@ -9,7 +9,19 @@
       "destination": "/card.html"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/notice",
+      "destination": "/notice.html"
+    },
+    {
+      "source": "/notice/:slug([a-z0-9-]+)",
+      "destination": "/notice/:slug.html"
+    },
+    {
+      "source": "/((?!api/|admin/).*)",
       "destination": "/index.html"
     }
   ],
@@ -20,6 +32,28 @@
         {
           "key": "Content-Type",
           "value": "text/vcard; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/notices/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }

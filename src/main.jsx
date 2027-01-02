@@ -7,6 +7,7 @@ import Home from './pages/Home.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Card from './pages/Card.jsx'
 import NoticeBar from './components/NoticeBar.jsx'
+import { NoticeList, NoticeDetail, NotFound } from './pages/Notice.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -18,6 +19,9 @@ createRoot(document.getElementById('root')).render(
         <Route path="privacy" element={<Privacy />} />
         <Route path="rag" element={<Rag />} />
         <Route path="card" element={<Card />} />
+        <Route path="notice" element={<NoticeList />} />
+        <Route path="notice/:slug" element={<NoticeDetail />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

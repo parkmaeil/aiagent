@@ -1024,7 +1024,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="relative mt-8 border-t border-white/10 pt-6">
-                <p className="mb-3 text-[14px] font-semibold text-[#5EDBC4]">저자 강연</p>
+                <p className="mb-3 text-[14px] font-semibold text-[#5EDBC4]">저자 강연 <span className="font-normal text-[#A9B8C7]">(이지스퍼블리싱 제공)</span></p>
                 <YouTubeVideo id={BOOK_TALK.id} start={BOOK_TALK.start} title={BOOK_TALK.title} />
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-semibold">
                   <a href="#examples" className="text-[#5EDBC4] hover:text-white">

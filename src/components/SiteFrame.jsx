@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { Link, NavLink } from "react-router";
+import { YOUTUBE_CHANNEL } from "./YouTube.jsx";
 
 /* 서브 페이지(공지사항 등)가 함께 쓰는 머리글과 바닥글. 메인과 같은 색과 폭을 씁니다. */
 
@@ -72,6 +73,9 @@ export default function SiteFrame({ children }) {
             </a>
             <a href="mailto:bitcocom@empas.com" className="text-white hover:underline">
               이메일 문의
+            </a>
+            <a href={YOUTUBE_CHANNEL} target="_blank" rel="noreferrer" className="text-white hover:underline">
+              유튜브
             </a>
             <a href="/card" className="text-white hover:underline">
               디지털 명함

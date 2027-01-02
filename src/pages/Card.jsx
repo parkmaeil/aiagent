@@ -12,6 +12,7 @@ const CONTACTS = [
   ["M", "010-7504-1975", "tel:01075041975"],
   ["E", "bitcocom@empas.com", "mailto:bitcocom@empas.com"],
   ["W", "itscoding.kr", "/"],
+  ["Y", "youtube.com/@itiscoding", "https://www.youtube.com/@itiscoding"],
 ];
 
 export default function Card() {

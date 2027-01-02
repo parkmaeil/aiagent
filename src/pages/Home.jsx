@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useNotices, isDate } from "../lib/notices.js";
 import { HeroArt, BizArt, GrowthArt, NetworkArt } from "../components/LineArt.jsx";
+import { YouTubeVideo, YOUTUBE_CHANNEL } from "../components/YouTube.jsx";
 
 /* ------------------------------------------------------------------
  * 이츠코딩 메인 화면
@@ -948,6 +949,7 @@ export default function Home() {
                     {[
                       ["인프런 강의", "https://www.inflearn.com/users/75499/@bitcocom"],
                       ["패스트캠퍼스 강의", "https://fastcampus.co.kr/search?keyword=%EB%B0%95%EB%A7%A4%EC%9D%BC"],
+                      ["유튜브 채널", YOUTUBE_CHANNEL],
                     ].map(([t, h]) => (
                       <a
                         key={t}
@@ -1010,6 +1012,13 @@ export default function Home() {
                     LLM, RAG, 도구 호출, MCP, 멀티모달, 벡터 DB까지 Spring AI로 AI 에이전트를 만드는 기본기를 처음부터 다룹니다.
                   </p>
                 </div>
+              </div>
+              <div className="relative mt-8 border-t border-white/10 pt-6">
+                <p className="mb-3 text-[14px] font-semibold text-[#5EDBC4]">책 소개 영상</p>
+                <YouTubeVideo id="dp4SKO7zJmo" title="Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문 소개" />
+                <a href={YOUTUBE_CHANNEL} target="_blank" rel="noreferrer" className="mt-3 inline-block text-[14px] font-semibold text-[#C9D3DE] underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white">
+                  이츠코딩 유튜브 채널
+                </a>
               </div>
             </div>
           </div>
@@ -1138,7 +1147,7 @@ export default function Home() {
             <p className="mt-3 text-[14px] font-semibold text-[#C9F2E8]">영향력 있는 개발자, AI로 일하는 기업</p>
             <p className="mt-1 text-[13px] text-[#5F7286]">Copyright ⓒ 2022 IT'S CODING. All Rights Reserved.</p>
           </div>
-          <div className="flex md:flex-col gap-4 md:gap-2 md:text-right">
+          <div className="flex flex-wrap md:flex-col gap-x-4 gap-y-2 md:gap-2 md:text-right">
             <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-white hover:underline">
               카카오톡 상담
             </a>
@@ -1147,6 +1156,9 @@ export default function Home() {
             </a>
             <a href="mailto:bitcocom@empas.com" className="text-white hover:underline">
               이메일 문의
+            </a>
+            <a href={YOUTUBE_CHANNEL} target="_blank" rel="noreferrer" className="text-white hover:underline">
+              유튜브
             </a>
             <a href="/card" className="text-white hover:underline">
               디지털 명함

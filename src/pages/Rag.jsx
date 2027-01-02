@@ -1295,6 +1295,9 @@ export default function Rag() {
             <a href="mailto:bitcocom@empas.com" className="text-white hover:underline">
               이메일 문의
             </a>
+            <a href="https://www.youtube.com/@itiscoding" target="_blank" rel="noreferrer" className="text-white hover:underline">
+              유튜브
+            </a>
             <a href="/privacy" className="text-white hover:underline font-semibold">
               개인정보처리방침
             </a>

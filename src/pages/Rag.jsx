@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { YouTubeVideo } from "../components/YouTube.jsx";
 
 /* ------------------------------------------------------------------
  * 이 부분만 바꾸면 페이지 전체에 반영됩니다.
@@ -803,6 +804,13 @@ export default function Rag() {
               >
                 8회 커리큘럼 보기
               </a>
+              <a
+                href="#intro"
+                className="inline-flex items-center gap-2 rounded-md px-3 py-4 text-[16px] font-semibold text-[#0F7A6F] hover:text-[#0B1A2A]"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+                30초 소개 영상
+              </a>
             </div>
             <p className="mt-7 text-[14px] text-[#5B6676]">
               <span className="line-through">정가 {won(COURSE.listPrice)}</span>
@@ -824,6 +832,37 @@ export default function Rag() {
         </dl>
         </div>
       </header>
+
+      {/* INTRO: 30초 소개 영상 (유튜브 쇼츠) */}
+      <section id="intro" className="scroll-mt-20 bg-white border-b border-[#E2E8EC]">
+        <div className="max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-14 md:py-20 grid md:grid-cols-[320px_1fr] lg:grid-cols-[360px_1fr] gap-10 md:gap-14 items-center">
+          <YouTubeVideo id="njSd_JKtIK0" vertical poster="/img/rag/short-poster.jpg" title="외부 API 없이 사내 문서 챗봇 만들기, 30초 소개" className="w-full max-w-[360px] mx-auto md:mx-0 rounded-2xl shadow-[0_1px_2px_rgba(11,26,42,.05),0_20px_44px_-22px_rgba(11,26,42,.35)]" />
+          <div>
+            <p className="text-[15px] font-bold text-[#0F7A6F]">30초로 보는 이 과정</p>
+            <h2 className="mt-3 text-[30px] md:text-[40px] leading-[1.2] font-black tracking-[-0.03em]" style={SERIF}>
+              내 PC 안에서 끝나는
+              <br />
+              사내망 RAG
+            </h2>
+            <ol className="mt-8 space-y-4 text-[16.5px] leading-[1.6] text-[#2B3646]">
+              {[
+                "사내 문서를 넣으면 벡터로 바꿔 저장합니다",
+                "질문하면 관련 문서를 찾아 출처와 함께 답합니다",
+                "답변은 로컬 LLM이 만들어서 API 비용이 들지 않습니다",
+                "문서는 사내망 밖으로 나가지 않습니다",
+              ].map((t, i) => (
+                <li key={t} className="flex gap-4">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E3F7F3] text-[14px] font-black text-[#0F7A6F] tabular-nums">{i + 1}</span>
+                  <span className="pt-0.5">{t}</span>
+                </li>
+              ))}
+            </ol>
+            <a href="https://www.youtube.com/shorts/njSd_JKtIK0" target="_blank" rel="noreferrer" className="mt-8 inline-block text-[15px] font-semibold text-[#4A5566] underline underline-offset-4 decoration-[#B9C1CC] hover:text-[#0B1A2A]">
+              유튜브에서 보기
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* WHY */}
       <Section label="왜 이 구성인가" sub="비용, 보안, 표준을 한 번에 해결합니다">

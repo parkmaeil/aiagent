@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router";
 
 /* 개인정보처리방침 — 내용을 바꾸면 SINCE(시행일)도 함께 바꿔 주세요. */
-const SINCE = "2026년 12월 30일";
+const SINCE = "2027년 1월 2일";
 
 const SECTIONS = [
   {
@@ -32,6 +32,10 @@ const SECTIONS = [
           </tbody>
         </table>
         <p className="mt-3">홈페이지는 회원가입을 받지 않으며, 방문 기록을 이용한 광고 추적 쿠키를 쓰지 않습니다.</p>
+        <p className="mt-2">
+          홈페이지 개선을 위해 Vercel Web Analytics로 방문 통계(본 페이지, 들어온 경로, 기기 종류, 국가)를 모읍니다. 쿠키를 쓰지 않고 개인을 알아볼 수 없는
+          형태로만 모으며, 통계는 30일 동안 보관됩니다.
+        </p>
       </>
     ),
   },

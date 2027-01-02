@@ -617,6 +617,16 @@ export default function Home() {
                 <span className="text-[13.5px] tracking-[0.14em] text-[#5B6676]">{en}</span>
               </p>
               <p className="mt-3 text-[15.5px] leading-[1.75] text-[#3B4656]">{d}</p>
+              {mark === "/" && (
+                <p className="mt-5 flex items-center gap-2.5 border-t border-dashed border-[#D5DDE3] pt-4 text-[14px] font-semibold text-[#0F7A6F]">
+                  <svg aria-hidden="true" viewBox="0 0 40 42" className="h-[18px] w-[18px] shrink-0" style={{ overflow: "visible" }}>
+                    <path d="M20 3 L36 40" fill="none" stroke="#8D99A7" strokeWidth="7.5" strokeLinecap="round" />
+                    <path d="M10.5 28 L29.5 28" fill="none" stroke="#8D99A7" strokeWidth="6.5" strokeLinecap="round" />
+                    <path d="M4 40 L20 3" fill="none" stroke="#2EC4B6" strokeWidth="8.5" strokeLinecap="round" />
+                  </svg>
+                  기술에 지능( / ) 한 획을 더하면, AI가 됩니다
+                </p>
+              )}
             </li>
           ))}
         </ol>

@@ -512,13 +512,13 @@ export default function Home() {
                   <span className="sr-only">A</span>
                   <svg
                     aria-hidden="true"
-                    viewBox="0 0 40 42"
+                    viewBox="0 0 42 42"
                     className="inline-block align-baseline"
-                    style={{ height: "0.74em", width: "0.7em", marginRight: "0.02em", overflow: "visible" }}
+                    style={{ height: "0.74em", width: "0.74em", marginRight: "0.01em", overflow: "visible" }}
                   >
-                    <path d="M20 3 L36 40" fill="none" stroke="#A9B4C0" strokeWidth="7.5" strokeLinecap="round" />
-                    <path d="M10.5 28 L29.5 28" fill="none" stroke="#A9B4C0" strokeWidth="6.5" strokeLinecap="round" />
-                    <path d="M4 40 L20 3" fill="none" stroke="#2EC4B6" strokeWidth="8.5" strokeLinecap="round" />
+                    <path d="M21 5.5 L36 36.5" fill="none" stroke="#8D99A7" strokeWidth="11" strokeLinecap="round" />
+                    <path d="M12.5 27 L29.5 27" fill="none" stroke="#8D99A7" strokeWidth="9" strokeLinecap="round" />
+                    <path d="M6 36.5 L21 5.5" fill="none" stroke="#2EC4B6" strokeWidth="11.5" strokeLinecap="round" />
                   </svg>
                   I로 일하는 기업
                 </span>

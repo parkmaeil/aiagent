@@ -22,7 +22,7 @@ const SRC = path.join(ROOT, "content/notices");
 const OUT = path.join(ROOT, "public/notices");
 const DIST = path.join(ROOT, "dist");
 const SITE = "https://itscoding.kr";
-const DEFAULT_IMAGE = `${SITE}/og-home-v5.jpg`;
+const DEFAULT_IMAGE = `${SITE}/og-home-v6.jpg`;
 
 const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || "");
 const str = (v) => (v === undefined || v === null ? "" : String(v).trim());

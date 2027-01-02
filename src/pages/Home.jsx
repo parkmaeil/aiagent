@@ -224,6 +224,16 @@ const WORKS = [
   ["2025", "콘텐츠", "인프런", "Spring AI 실전 시리즈", "AI 에이전트, Multi Agent, 코드 리뷰 에이전트, PlayMCP"],
   ["2023", "교육", "패스트캠퍼스", "백엔드 부트캠프 프로젝트 강사", "Java·Spring 백엔드"],
 ];
+/* 《Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문》 실무 예제 5가지 (유튜브 영상) */
+const BOOK_TALK = { id: "OP_hU3qwkWo", start: 1271, title: "스프링 AI로 AI 에이전트·사내 RAG 만들기, 실습 예제 5가지 (저자 강연)" };
+const EXAMPLES = [
+  { id: "9dFW_GeFyKI", start: 9, tag: "AI 에이전트", title: "코딩 튜터 AI 에이전트", desc: "질문에 답하고 코드를 설명해 주는 코딩 튜터 에이전트를 Spring AI로 만듭니다." },
+  { id: "dp4SKO7zJmo", start: 178, tag: "RAG", title: "비용 없는 사내 RAG 시스템", desc: "외부 API 없이 사내 문서로 답하는 챗봇을 내 PC에 직접 구축합니다.", link: ["1기 라이브 강의 보기", "/rag"] },
+  { id: "Ph63GtkbeZ0", start: 145, tag: "LLM 서비스", title: "LLM 맞춤 예약 알림 서비스", desc: "LLM이 예약 정보를 읽고 사람마다 맞춘 알림 문구를 만들어 보내는 서비스입니다." },
+  { id: "YoUFRIFQV-c", start: 5, tag: "피지컬 AI", title: "ESP32-S3 AIoT 음성 서비스", desc: "ESP32-S3 보드에 음성 인식과 AI를 연결해 말로 묻고 답하는 기기를 만듭니다.", link: ["2기 과정 준비 중", "#next"] },
+  { id: "1vR9k-cEtQg", start: 218, tag: "피지컬 AI", title: "음성 제어 로봇 시뮬레이션", desc: "음성 명령을 AI가 알아듣고 시뮬레이션 속 로봇을 움직입니다." },
+];
+
 const WORK_TAG = {
   "기업 교육": "bg-[#E8F6F3] text-[#0F7A6F]",
   컨설팅: "bg-[#0B1A2A] text-white",
@@ -1014,19 +1024,58 @@ export default function Home() {
                 </div>
               </div>
               <div className="relative mt-8 border-t border-white/10 pt-6">
-                <p className="mb-3 text-[14px] font-semibold text-[#5EDBC4]">책 소개 영상</p>
-                <YouTubeVideo id="dp4SKO7zJmo" title="Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문 소개" />
-                <a href={YOUTUBE_CHANNEL} target="_blank" rel="noreferrer" className="mt-3 inline-block text-[14px] font-semibold text-[#C9D3DE] underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white">
-                  이츠코딩 유튜브 채널
-                </a>
+                <p className="mb-3 text-[14px] font-semibold text-[#5EDBC4]">저자 강연</p>
+                <YouTubeVideo id={BOOK_TALK.id} start={BOOK_TALK.start} title={BOOK_TALK.title} />
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-semibold">
+                  <a href="#examples" className="text-[#5EDBC4] hover:text-white">
+                    책 속 실무 예제 5가지 보기
+                  </a>
+                  <a href={YOUTUBE_CHANNEL} target="_blank" rel="noreferrer" className="text-[#C9D3DE] underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white">
+                    이츠코딩 유튜브 채널
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* EXAMPLES: 책 속 실무 예제 */}
+      <section id="examples" className="scroll-mt-20 max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
+        <SectionHead title="책 속 실무 예제 5가지" sub="《Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문》에서 직접 만든 결과물입니다. 영상으로 확인해 보세요" />
+        <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          {EXAMPLES.map((x, i) => (
+            <li key={x.id} className="flex flex-col rounded-xl border border-[#E2E8EC] bg-white p-3 shadow-[0_1px_2px_rgba(11,26,42,.05),0_14px_34px_-18px_rgba(11,26,42,.22)]">
+              <YouTubeVideo id={x.id} start={x.start} title={x.title} />
+              <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
+                <p className="flex items-center gap-2 text-[13.5px] font-bold">
+                  <span className="tabular-nums text-[#8A98A8]">예제 {i + 1}</span>
+                  <span className="rounded-full bg-[#E3F7F3] px-2.5 py-0.5 text-[#0F7A6F]">{x.tag}</span>
+                </p>
+                <h3 className="mt-2.5 text-[19px] font-extrabold tracking-[-0.02em]">{x.title}</h3>
+                <p className="mt-2 text-[15px] leading-[1.7] text-[#4A5566]">{x.desc}</p>
+                {x.link && (
+                  <a href={x.link[1]} className="mt-auto pt-4 inline-flex items-center gap-1 self-start text-[14.5px] font-bold text-[#0F7A6F] hover:text-[#0B1A2A]">
+                    {x.link[0]}
+                    <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+          <li className="flex flex-col justify-center rounded-xl border border-dashed border-[#C9D3D1] bg-[#F4F9F8] p-7">
+            <p className="text-[19px] font-extrabold leading-snug tracking-[-0.02em]">책으로 익히고,<br />라이브 강의로 실무에 붙입니다</p>
+            <p className="mt-3 text-[15px] leading-[1.7] text-[#4A5566]">온라인 라이브 강의에서는 책 예제보다 더 자세히, 실제 화면(UI)까지 함께 만듭니다.</p>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14.5px] font-bold">
+              <a href="/rag" className="text-[#0F7A6F] hover:text-[#0B1A2A]">컨설팅 교육 보기</a>
+              <a href={YOUTUBE_CHANNEL} target="_blank" rel="noreferrer" className="text-[#4A5566] underline underline-offset-4 decoration-[#B9C1CC] hover:text-[#0B1A2A]">유튜브 채널</a>
+            </div>
+          </li>
+        </ol>
+      </section>
+
       {/* HISTORY */}
-      <section id="history" className="scroll-mt-20 max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
+      <section id="history" className="scroll-mt-20 border-t border-[#E2E8EC] max-w-[1160px] xl:max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <SectionHead title="이츠코딩 히스토리" sub="현장 개발자에서 교육센터, 학교를 거쳐 콘텐츠 개발과 기업 컨설팅까지" />
         {(() => {
           const Era = ({ g, first }) => (
